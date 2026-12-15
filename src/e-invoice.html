@@ -1,0 +1,1462 @@
+<!--
+  ZAMZAM FUEL — E-INVOICE DETAILS PAGE
+  WHERE: the "e-invoice" page → Page Settings → Scripts → HEAD Scripts box
+  HOW:   click in the box → Ctrl+A → Delete → paste ALL of this → Save → Publish
+  Sends each filled form, with its attachments, to accounts@zamzamfuel.ae through FormSubmit.
+  To change the email address, change it in the one line marked "SEND TO" below.
+-->
+<meta name="robots" content="noindex, nofollow">
+<style id="zz-ei-css">
+.zz-ei{--a:#F2B705;--f:#FF7A1A;--bg:#070D18;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.12);--tx:#E8EDF4;--mu:rgba(232,237,244,.7);--err:#FF8A7A;--ok:#5BE38A;
+  color:var(--tx);width:100vw;margin-left:calc(50% - 50vw);box-sizing:border-box;padding:56px 20px 80px;font-family:'Barlow',system-ui,sans-serif}
+.zz-ei *{box-sizing:border-box}
+.zz-ei-in{max-width:760px;margin:0 auto}
+.zz-ei-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.zz-ei .zz-ei-eb{margin:0 0 10px;font-weight:600;font-size:13px;letter-spacing:.2em !important;text-transform:uppercase !important;color:var(--a)}
+.zz-ei h1{margin:0 0 10px;font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1;text-transform:uppercase;color:#fff}
+.zz-ei .zz-ei-lead{margin:0;max-width:34em;font-size:17px;line-height:1.6;color:var(--mu)}
+.zz-ei-lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.zz-ei-lang button{min-height:40px;padding:0 16px;border:0;background:transparent;color:var(--mu);font:600 15px 'Barlow',system-ui,sans-serif;cursor:pointer}
+.zz-ei-lang button[aria-pressed=true]{background:var(--a);color:#0B2545}
+.zz-ei-steps{display:flex;gap:8px;margin:0 0 18px;padding:0;list-style:none;flex-wrap:wrap}
+.zz-ei-steps li{font-size:13px;color:var(--mu);padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.zz-ei-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px}
+.zz-ei-card h2{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.zz-ei-card h2 span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--a);color:#0B2545;font-size:16px}
+.zz-ei-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.zz-ei-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.zz-ei-f.w{grid-column:1/-1}
+.zz-ei [hidden]{display:none !important}
+.zz-ei label,.zz-ei .zz-ei-q{font-weight:600;font-size:15px;color:#fff}
+.zz-ei label i,.zz-ei .zz-ei-q i{font-style:normal;color:var(--a)}
+.zz-ei label small{font-weight:400;color:var(--mu)}
+.zz-ei input[type=text],.zz-ei input[type=email],.zz-ei input[type=tel],.zz-ei select{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(7,13,24,.75);color:#fff;font:500 16px 'Barlow',system-ui,sans-serif;outline:none;appearance:none;-webkit-appearance:none}
+.zz-ei select{background-image:linear-gradient(45deg,transparent 50%,#F2B705 50%),linear-gradient(135deg,#F2B705 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+[dir=rtl] .zz-ei select{background-position:20px 22px,14px 22px;padding-right:14px;padding-left:38px}
+.zz-ei select option{background:#0B1626;color:#fff}
+.zz-ei input:focus,.zz-ei select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(242,183,5,.2)}
+.zz-ei input::placeholder{color:rgba(232,237,244,.38)}
+.zz-ei .zz-ei-help{margin:0;font-size:13.5px;line-height:1.45;color:var(--mu)}
+.zz-ei .zz-ei-bad input,.zz-ei .zz-ei-bad select,.zz-ei .zz-ei-bad .zz-ei-drop{border-color:var(--err) !important}
+.zz-ei .zz-ei-er{display:none;margin:0;font-size:13.5px;color:var(--err)}
+.zz-ei .zz-ei-bad .zz-ei-er{display:block}
+.zz-ei-seg{display:flex;gap:8px;flex-wrap:wrap}
+.zz-ei-seg button{flex:1 1 140px;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(7,13,24,.75);color:var(--tx);font:600 16px 'Barlow',system-ui,sans-serif;cursor:pointer}
+.zz-ei-seg button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#0B2545}
+.zz-ei-tin{display:none;grid-column:1/-1;padding:14px 16px;border-radius:12px;border:1px solid rgba(91,227,138,.45);background:rgba(91,227,138,.08)}
+.zz-ei-tin.on{display:block}
+.zz-ei-tin p{margin:0;font-size:15px;line-height:1.6;color:var(--tx)}
+.zz-ei-tin b{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-size:20px;letter-spacing:.04em;color:var(--ok)}
+.zz-ei-drop{position:relative;display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.25);background:rgba(7,13,24,.6);cursor:pointer}
+.zz-ei-drop:hover,.zz-ei-drop:focus-within{border-color:var(--a)}
+.zz-ei-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.zz-ei-drop svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--a);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zz-ei-drop span{font-size:15px;color:var(--mu);overflow-wrap:anywhere}
+.zz-ei-drop.has{border-style:solid;border-color:rgba(91,227,138,.55)}
+.zz-ei-drop.has span{color:#fff}
+.zz-ei-chk{display:flex;gap:12px;align-items:flex-start;font-weight:500 !important;line-height:1.5}
+.zz-ei-chk input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#F2B705}
+.zz-ei-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:8px;border:0;border-radius:14px;background:linear-gradient(90deg,#F2B705,#FF7A1A);color:#0B2545;font:700 18px 'Barlow',system-ui,sans-serif;cursor:pointer}
+.zz-ei-send[disabled]{opacity:.6;cursor:wait}
+.zz-ei .zz-ei-note{margin:12px 0 0;text-align:center;font-size:13.5px;color:var(--mu)}
+.zz-ei-hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;overflow:hidden}
+.zz-ei-done{text-align:center;padding:48px 24px}
+.zz-ei-done > svg{width:64px;height:64px;fill:none;stroke:var(--ok);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zz-ei-done h2{justify-content:center;margin-top:12px}
+.zz-ei-done p{margin:0 auto;max-width:30em;font-size:17px;line-height:1.6;color:var(--mu)}
+.zz-ei :is(button,input,select,a):focus-visible{outline:2px solid #7FD4FF;outline-offset:2px}
+[dir=rtl] .zz-ei,[dir=rtl] .zz-ei *{font-family:'Cairo','Barlow',system-ui,sans-serif !important;letter-spacing:normal !important}
+[dir=rtl] .zz-ei h1{line-height:1.25;text-transform:none}
+[dir=rtl] .zz-ei-card h2{text-transform:none}
+.zz-ei [dir=ltr]{unicode-bidi:isolate}
+/* the builder styles labels, buttons and headings with its own font; these lines win over it */
+html body .zz-ei :is(div,section,form,label,button,span,p,h1,h2,input,select,option,small,b,i,a,em,strong){font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal !important;text-transform:none !important}
+html body .zz-ei :is(h1,h2,label,p,span){border:0 !important;box-shadow:none !important;margin-top:0}
+html body .zz-ei :is(h1,h2){padding:0 !important;background:none !important}
+html body .zz-ei h1,html body .zz-ei h1 *{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;text-transform:uppercase !important;letter-spacing:0 !important}
+html body .zz-ei .zz-ei-card h2,html body .zz-ei .zz-ei-card h2 *{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;text-transform:uppercase !important;letter-spacing:.02em !important}
+html body .zz-ei .zz-ei-eb{text-transform:uppercase !important;letter-spacing:.2em !important}
+html body .zz-ei .zz-ei-tin b{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;letter-spacing:.04em !important}
+html body .zz-ei label,html body .zz-ei .zz-ei-q{font-size:15px !important;font-weight:600 !important;color:#fff !important;margin:0 !important;padding:0 !important;line-height:1.35 !important}
+html body .zz-ei label small{font-weight:400 !important;color:var(--mu) !important}
+html body .zz-ei label.zz-ei-chk{font-weight:500 !important;line-height:1.5 !important}
+html body .zz-ei .zz-ei-seg button,html body .zz-ei .zz-ei-lang button{font-size:16px !important;font-weight:600 !important;line-height:1.2 !important}
+html body .zz-ei .zz-ei-lang button{font-size:15px !important}
+html body .zz-ei .zz-ei-send{font-size:18px !important;font-weight:700 !important;background:linear-gradient(90deg,#F2B705,#FF7A1A) !important;color:#0B2545 !important;border:0 !important}
+html body .zz-ei input::placeholder{font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal !important;text-transform:none !important}
+html body .zz-ei input[type=checkbox]{-webkit-appearance:checkbox !important;appearance:auto !important;display:inline-block !important;position:static !important;opacity:1 !important;width:22px !important;height:22px !important;min-height:0 !important;margin:1px 0 0 !important;accent-color:#F2B705}
+html body .zz-ei .zz-ei-chk::before,html body .zz-ei .zz-ei-chk::after{display:none !important}
+html body .zz-ei input,html body .zz-ei select{font-size:16px !important;font-weight:500 !important;margin:0 !important}
+html body .zz-ei[dir=rtl] :is(div,section,form,label,button,span,p,h1,h2,input,select,option,small,b,i,a,em,strong),html body .zz-ei[dir=rtl] h1,html body .zz-ei[dir=rtl] .zz-ei-card h2,html body .zz-ei[dir=rtl] .zz-ei-eb{font-family:'Cairo','Barlow',system-ui,sans-serif !important;letter-spacing:normal !important;text-transform:none !important}
+html body .zz-ei [dir=ltr],html body .zz-ei[dir=rtl] [dir=ltr]{font-family:'Barlow',system-ui,sans-serif !important}
+/* phase buttons and document reading */
+html body .zz-ei .zz-ei-phase button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:76px;padding:12px 16px;text-align:start}
+html body .zz-ei .zz-ei-phase button b{font-size:17px !important;font-weight:700 !important;color:inherit !important}
+html body .zz-ei .zz-ei-phase button small{font-size:13.5px !important;font-weight:500 !important;line-height:1.35 !important;color:inherit !important;opacity:.85}
+.zz-ei-scan{grid-column:1/-1;padding:14px 16px;border-radius:12px;border:1px solid rgba(242,183,5,.4);background:rgba(242,183,5,.08)}
+html body .zz-ei .zz-ei-scan p{margin:0;font-size:15px !important;line-height:1.5 !important;color:var(--tx) !important}
+.zz-ei-scan.ok{border-color:rgba(91,227,138,.45);background:rgba(91,227,138,.08)}
+.zz-ei-bar{height:4px;margin-top:10px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.zz-ei-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F2B705,#FF7A1A);transition:width .3s}
+.zz-ei .zz-ei-auto input,.zz-ei .zz-ei-auto select{border-color:rgba(91,227,138,.6) !important}
+html body .zz-ei .zz-ei-tag{display:none;font-size:12.5px !important;font-weight:600 !important;color:var(--ok) !important}
+.zz-ei .zz-ei-auto .zz-ei-tag{display:inline}
+/* tabs: send your details / our details */
+.zz-ei-tabs{display:flex;gap:8px;margin:0 0 22px;padding:6px;border-radius:16px;border:1px solid var(--line);background:rgba(7,13,24,.6)}
+html body .zz-ei .zz-ei-tabs button{flex:1 1 0;min-height:52px;padding:0 12px;border:0;border-radius:11px;background:transparent;color:var(--mu);font-size:16px !important;font-weight:700 !important;cursor:pointer}
+html body .zz-ei .zz-ei-tabs button[aria-selected=true]{background:var(--a);color:#0B2545}
+/* our details */
+.zz-ei-us{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zz-ei-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,13,24,.6)}
+.zz-ei-row.w{grid-column:1/-1}
+.zz-ei-row div{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body .zz-ei .zz-ei-row small{font-size:12.5px !important;color:var(--mu) !important;text-transform:uppercase !important;letter-spacing:.08em !important}
+html body .zz-ei .zz-ei-row b{font-size:17px !important;font-weight:600 !important;color:#fff !important;overflow-wrap:anywhere}
+html body .zz-ei .zz-ei-row b.k{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-size:21px !important;letter-spacing:.03em !important;color:var(--ok) !important}
+html body .zz-ei .zz-ei-cp{flex:none;min-width:44px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--tx);font-size:13.5px !important;font-weight:600 !important;cursor:pointer}
+html body .zz-ei .zz-ei-cp:hover{border-color:var(--a)}
+html body .zz-ei .zz-ei-cp.ok{border-color:var(--ok);color:var(--ok)}
+.zz-ei-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+html body .zz-ei .zz-ei-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 200px;min-height:52px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff !important;font-size:16px !important;font-weight:700 !important;text-decoration:none !important;cursor:pointer}
+html body .zz-ei .zz-ei-btn.p{background:linear-gradient(90deg,#F2B705,#FF7A1A) !important;border:0;color:#0B2545 !important}
+.zz-ei-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html body .zz-ei .zz-ei-doc{position:relative;display:block;padding:0;border-radius:14px;border:1px solid var(--line);background:#fff;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3}
+.zz-ei-doc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+html body .zz-ei .zz-ei-doc span{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(0deg,rgba(7,13,24,.95),rgba(7,13,24,.6));color:#fff !important;font-size:15px !important;font-weight:700 !important;text-align:start}
+.zz-ei-view{position:fixed;inset:0;z-index:100060;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(4,8,15,.94)}
+.zz-ei-view.on{display:flex}
+.zz-ei-view img{max-width:min(100%,900px);max-height:calc(100vh - 110px);border-radius:8px;background:#fff}
+.zz-ei-view div{display:flex;gap:10px}
+@media (max-width:640px){.zz-ei-us,.zz-ei-docs{grid-template-columns:minmax(0,1fr)}.zz-ei-row.w{grid-column:auto}}
+@media (max-width:640px){.zz-ei{padding:36px 16px 64px}.zz-ei-grid{grid-template-columns:minmax(0,1fr)}.zz-ei-card{padding:18px}}
+/* ===== animations (v6) ===== */
+@property --zzang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.zz-ei{position:relative}
+.zz-ei-in{position:relative;z-index:1}
+.zz-ei-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.zz-ei-bg .gl{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:zzEiDrift 18s ease-in-out infinite alternate}
+.zz-ei-bg .g1{width:520px;height:520px;background:rgba(242,183,5,.2);left:-160px;top:-120px}
+.zz-ei-bg .g2{width:600px;height:600px;background:rgba(255,122,26,.15);right:-220px;top:35%;animation-delay:-6s}
+.zz-ei-bg .g3{width:480px;height:480px;background:rgba(56,189,248,.11);left:15%;bottom:-200px;animation-delay:-11s}
+@keyframes zzEiDrift{to{transform:translate(80px,60px) scale(1.15)}}
+.zz-ei-bg .st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:zzEiTw ease-in-out infinite alternate}
+.zz-ei-bg .st.g{width:3px;height:3px;background:#F2B705;box-shadow:0 0 6px #F2B705}
+@keyframes zzEiTw{from{opacity:.1}to{opacity:.9}}
+.zz-ei-bg .sh{position:absolute;width:130px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));opacity:0;transform:rotate(-20deg);animation:zzEiShoot 9s ease-in infinite}
+@keyframes zzEiShoot{0%{opacity:0;transform:translate(0,0) rotate(-20deg)}2%{opacity:1}9%{opacity:0;transform:translate(-380px,138px) rotate(-20deg)}100%{opacity:0;transform:translate(-380px,138px) rotate(-20deg)}}
+.zz-ei-bg .city{position:absolute;left:0;bottom:0;width:100%;height:170px;opacity:.4}
+.zz-ei-bg .city i{position:absolute;width:2px;height:2px;background:#F2B705;border-radius:1px;animation:zzEiTw 2.5s ease-in-out infinite alternate}
+.zz-ei-bg .sp{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#F2B705;box-shadow:0 0 6px #F2B705;animation:zzEiRise linear infinite}
+@keyframes zzEiRise{from{transform:translateY(0);opacity:0}10%{opacity:.8}to{transform:translateY(-110vh);opacity:0}}
+html body .zz-ei h1{background:linear-gradient(90deg,#fff 0%,#fff 40%,#F2B705 50%,#fff 60%,#fff 100%) !important;background-size:250% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;animation:zzEiShine 5s 1s linear infinite}
+@keyframes zzEiShine{to{background-position:-250% 0}}
+.zz-ei-top{animation:zzEiUp .8s both}
+@keyframes zzEiUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* fuel gauge */
+.zz-ei-gauge{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(7,12,22,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.zz-ei-gauge svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zz-ei-gauge > div{flex:1;min-width:0}
+.zz-ei-gbar{position:relative;height:14px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+.zz-ei-gbar i{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0;border-radius:9px;background:linear-gradient(90deg,#F2B705,#FF7A1A);box-shadow:0 0 18px rgba(242,183,5,.55);transition:width .8s cubic-bezier(.2,.9,.2,1)}
+.zz-ei-gbar i::after{content:"";position:absolute;inset:0;border-radius:9px;background:repeating-linear-gradient(110deg,rgba(255,255,255,.3) 0 8px,transparent 8px 22px);animation:zzEiFlow 1s linear infinite}
+@keyframes zzEiFlow{to{background-position:44px 0}}
+html body .zz-ei .zz-ei-gauge small{display:block;margin-top:3px !important;font-size:12.5px !important;color:var(--mu) !important}
+html body .zz-ei .zz-ei-gauge b{min-width:54px;text-align:end;font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-size:21px !important;color:var(--a) !important}
+.zz-ei-gauge.full .zz-ei-gbar i{background:linear-gradient(90deg,#5BE38A,#9BF5C0);box-shadow:0 0 22px rgba(91,227,138,.6)}
+html body .zz-ei .zz-ei-gauge.full b{color:var(--ok) !important}
+/* cards */
+.zz-ei-card{position:relative;background:rgba(14,21,36,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1),border-color .4s,box-shadow .4s}
+.zz-ei-rise{opacity:0;transform:translateY(40px) scale(.98)}
+.zz-ei-rise.in{opacity:1;transform:none}
+.zz-ei-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--zzang),transparent 0 70%,#F2B705 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;animation:zzEiSpin 4s linear infinite;pointer-events:none}
+.zz-ei-card:focus-within::before{opacity:1}
+@keyframes zzEiSpin{to{--zzang:360deg}}
+.zz-ei-card.zz-ei-ok{border-color:rgba(91,227,138,.4);box-shadow:0 0 0 1px rgba(91,227,138,.15),0 18px 40px rgba(0,0,0,.25)}
+.zz-ei-card h2 span{position:relative;transition:background .4s,transform .6s}
+.zz-ei-card h2 span svg{position:absolute;width:17px;height:17px;fill:none;stroke:#06281b;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;opacity:0}
+.zz-ei-ok h2 span{background:var(--ok) !important;transform:rotate(360deg)}
+html body .zz-ei .zz-ei-ok h2 span em{opacity:0}
+.zz-ei-ok h2 span svg{opacity:1;animation:zzEiDraw .5s .3s forwards}
+html body .zz-ei .zz-ei-card h2 span em{font-style:normal;transition:opacity .3s}
+@keyframes zzEiDraw{to{stroke-dashoffset:0}}
+/* fields */
+.zz-ei input[type=text],.zz-ei input[type=email],.zz-ei input[type=tel],.zz-ei select{transition:border-color .25s,box-shadow .25s,background-color .25s}
+.zz-ei input:hover,.zz-ei select:hover{border-color:rgba(255,255,255,.26)}
+.zz-ei input:focus,.zz-ei select:focus{box-shadow:0 0 0 4px rgba(242,183,5,.14),0 0 24px rgba(242,183,5,.14);background-color:rgba(10,15,28,.95)}
+.zz-ei .zz-ei-auto input,.zz-ei .zz-ei-auto select{animation:zzEiFlash 1.2s}
+@keyframes zzEiFlash{0%{box-shadow:0 0 0 0 rgba(91,227,138,.55);background-color:rgba(91,227,138,.16)}100%{box-shadow:0 0 0 10px rgba(91,227,138,0)}}
+html body .zz-ei .zz-ei-auto .zz-ei-tag{display:inline-block !important;padding:2px 9px !important;border-radius:20px;background:rgba(91,227,138,.1);border:1px solid rgba(91,227,138,.35) !important;animation:zzEiPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes zzEiPop{from{transform:scale(0)}}
+.zz-ei .zz-ei-bad input,.zz-ei .zz-ei-bad select,.zz-ei .zz-ei-bad .zz-ei-drop,.zz-ei .zz-ei-bad .zz-ei-seg,.zz-ei .zz-ei-bad .zz-ei-box{animation:zzEiShake .45s}
+@keyframes zzEiShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* uploads */
+.zz-ei-drop{overflow:hidden;border-color:transparent !important;transition:transform .25s,background-color .3s}
+.zz-ei-drop::before{content:"";position:absolute;inset:0;border-radius:12px;padding:1.5px;background:repeating-linear-gradient(90deg,#F2B705 0 10px,transparent 10px 20px);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.6;animation:zzEiMarch 1.2s linear infinite;pointer-events:none}
+@keyframes zzEiMarch{to{background-position:20px 0}}
+.zz-ei-drop:hover{transform:translateY(-3px);background-color:rgba(242,183,5,.06)}
+.zz-ei-drop.has::before{background:var(--ok);animation:none;opacity:.75}
+.zz-ei-bad .zz-ei-drop::before{background:var(--err);animation:none;opacity:1}
+.zz-ei-drop .zz-ei-laser{position:absolute;left:0;right:0;top:0;height:3px;background:#F2B705;box-shadow:0 0 14px 4px rgba(242,183,5,.8);opacity:0;pointer-events:none}
+.zz-ei-drop.scan .zz-ei-laser{opacity:1;animation:zzEiLaser 1s ease-in-out infinite alternate}
+@keyframes zzEiLaser{to{top:calc(100% - 3px)}}
+.zz-ei-scan{animation:zzEiUp .4s}
+html body .zz-ei .zz-ei-scan p{display:flex;align-items:center;gap:10px}
+.zz-ei-spin{flex:none;width:18px;height:18px;border-radius:50%;border:3px solid rgba(242,183,5,.25);border-top-color:#F2B705;animation:zzEiRot .8s linear infinite}
+@keyframes zzEiRot{to{transform:rotate(360deg)}}
+.zz-ei-scan.ok p::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%2306281b' stroke-width='3.4' fill='none'/%3E%3C/svg%3E") center/13px no-repeat;animation:zzEiPop .4s}
+/* two-way switches */
+html body .zz-ei .zz-ei-seg.zz-ei-two{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:4px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(7,13,24,.75)}
+html body .zz-ei .zz-ei-two button{position:relative;z-index:1;min-height:44px;border:0 !important;background:transparent !important;border-radius:10px;color:var(--tx) !important;transition:color .3s}
+html body .zz-ei .zz-ei-two button[aria-pressed=true]{color:#0B2545 !important}
+.zz-ei-pill{position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:10px;background:linear-gradient(90deg,#F2B705,#FFCF3F);box-shadow:0 6px 20px rgba(242,183,5,.3);opacity:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.zz-ei-two.on .zz-ei-pill{opacity:1}
+.zz-ei-two.r .zz-ei-pill{transform:translateX(100%)}
+.zz-ei[dir=rtl] .zz-ei-two.r .zz-ei-pill{transform:translateX(-100%)}
+/* phase cards */
+html body .zz-ei .zz-ei-phase button{position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s,background-color .3s}
+html body .zz-ei .zz-ei-phase button:hover{transform:translateY(-4px);border-color:rgba(242,183,5,.55)}
+html body .zz-ei .zz-ei-phase button[aria-pressed=true]{transform:translateY(-4px);box-shadow:0 0 0 1px #F2B705,0 14px 34px rgba(242,183,5,.25)}
+html body .zz-ei .zz-ei-phase button[aria-pressed=true]::after{content:"";position:absolute;top:12px;inset-inline-end:12px;width:22px;height:22px;border-radius:50%;background:#0B2545 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%23F2B705' stroke-width='3.4' fill='none'/%3E%3C/svg%3E") center/14px no-repeat;animation:zzEiPop .45s cubic-bezier(.3,1.8,.5,1)}
+.zz-ei-rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:zzEiRip .7s ease-out forwards;pointer-events:none}
+@keyframes zzEiRip{to{transform:scale(4);opacity:0}}
+/* TIN box opens smoothly */
+.zz-ei-tin{display:grid !important;grid-template-rows:0fr;padding:0 16px;border-color:transparent;opacity:0;margin-bottom:-16px;transition:grid-template-rows .5s cubic-bezier(.2,.9,.2,1),padding .5s,opacity .4s,margin .5s,border-color .4s}
+.zz-ei-tin > p{overflow:hidden;min-height:0}
+.zz-ei-tin.on{grid-template-rows:1fr;padding:14px 16px;border-color:rgba(91,227,138,.45);opacity:1;margin-bottom:0}
+/* confirm tick */
+html body .zz-ei label.zz-ei-chk{position:relative;align-items:center;cursor:pointer;user-select:none}
+html body .zz-ei input[type=checkbox]{position:absolute !important;opacity:0 !important;width:1px !important;height:1px !important;margin:0 !important;pointer-events:none}
+.zz-ei-box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;transition:.3s}
+.zz-ei-box svg{width:16px;height:16px;fill:none;stroke:#0B2545;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+.zz-ei-chk input:checked + .zz-ei-box{background:#F2B705;border-color:#F2B705;transform:scale(1.08);box-shadow:0 0 16px rgba(242,183,5,.45)}
+.zz-ei-chk input:checked + .zz-ei-box svg{stroke-dashoffset:0}
+.zz-ei-chk input:focus-visible + .zz-ei-box{outline:2px solid #7FD4FF;outline-offset:2px}
+.zz-ei-bad .zz-ei-box{border-color:var(--err)}
+html body .zz-ei .zz-ei-box{border:2px solid rgba(255,255,255,.45) !important}
+html body .zz-ei .zz-ei-chk input:checked + .zz-ei-box{border-color:#F2B705 !important}
+html body .zz-ei .zz-ei-bad .zz-ei-box{border-color:var(--err) !important}
+/* send button */
+html body .zz-ei .zz-ei-send{position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(255,122,26,.3);transition:transform .25s,box-shadow .25s;font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-size:22px !important;letter-spacing:.06em !important;text-transform:uppercase !important}
+.zz-ei-send::after{content:"";position:absolute;top:0;bottom:0;left:-80px;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:zzEiSweep 3s 1s infinite}
+@keyframes zzEiSweep{0%{left:-80px}35%,100%{left:110%}}
+.zz-ei-send:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(255,122,26,.45)}
+.zz-ei-send:active{transform:scale(.97)}
+.zz-ei-send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.zz-ei-send:hover svg{transform:translateX(6px)}
+.zz-ei[dir=rtl] .zz-ei-send svg{transform:scaleX(-1)}
+.zz-ei[dir=rtl] .zz-ei-send:hover svg{transform:scaleX(-1) translateX(6px)}
+/* sending overlay and thank-you */
+.zz-ei-ov{position:fixed;inset:0;z-index:100040;display:grid;place-items:center;padding:20px;background:rgba(4,7,13,0);pointer-events:none;transition:background .6s;font-family:'Barlow',system-ui,sans-serif}
+.zz-ei-ov.on{background:#04070d;pointer-events:auto}
+.zz-ei-ov{overflow-y:auto;align-items:safe center}
+html.zz-ei-busy .zz-ei *,html.zz-ei-busy .zz-ei *::before,html.zz-ei-busy .zz-ei *::after{animation-play-state:paused !important}
+html.zz-ei-busy .zz-ei-card,html.zz-ei-busy .zz-ei-gauge{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.zz-ei-ov .bx{text-align:center;opacity:0;transform:scale(.85);transition:.6s cubic-bezier(.2,1.3,.4,1)}
+.zz-ei-ov.on .bx{opacity:1;transform:none}
+.zz-ei-tank{position:relative;width:200px;height:200px;margin:0 auto}
+.zz-ei-tank .rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.zz-ei-tank circle{fill:none;stroke-width:9}
+.zz-ei-tank .c0{stroke:rgba(255,255,255,.08)}
+.zz-ei-tank .c1{stroke:#F2B705;stroke-linecap:round;stroke-dasharray:565;stroke-dashoffset:565;transition:stroke .5s}
+.zz-ei-tank .lq{position:absolute;inset:18px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.03)}
+.zz-ei-tank .w{position:absolute;left:-50%;width:200%;height:200%;top:100%;background:linear-gradient(180deg,rgba(242,183,5,.85),rgba(255,122,26,.85));border-radius:42%;animation:zzEiRot 3.5s linear infinite}
+.zz-ei-tank .w2{background:rgba(242,183,5,.35);border-radius:40%;animation-duration:5s}
+.zz-ei-tank .v{position:absolute;inset:0;display:grid;place-items:center;font:700 46px 'Barlow Condensed','Arial Narrow',sans-serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.zz-ei-tank .tk{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.zz-ei-tank .tk svg{width:96px;height:96px;fill:none;stroke:#06281b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.zz-ei-tank.ok .w{top:-8% !important;background:linear-gradient(180deg,#5BE38A,#22b56a)}
+.zz-ei-tank.ok .w2{top:-8% !important;background:rgba(91,227,138,.45)}
+.zz-ei-tank.ok .c1{stroke:#5BE38A;stroke-dashoffset:0 !important}
+.zz-ei-tank.ok .v{opacity:0}
+.zz-ei-tank.ok .tk{opacity:1}
+.zz-ei-tank.ok .tk svg{animation:zzEiDraw .6s .15s forwards}
+.zz-ei-tank.ok{animation:zzEiBoom .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes zzEiBoom{40%{transform:scale(1.12)}}
+.zz-ei-ov .ms{margin-top:26px;min-height:30px;font-size:20px;font-weight:600;color:#cfd7e4}
+.zz-ei-ov .ms span{display:inline-block;animation:zzEiUp .4s}
+.zz-ei-ov .dots i{font-style:normal;animation:zzEiDot 1.2s infinite}
+.zz-ei-ov .dots i:nth-child(2){animation-delay:.2s}.zz-ei-ov .dots i:nth-child(3){animation-delay:.4s}
+@keyframes zzEiDot{0%,60%,100%{opacity:.2}30%{opacity:1}}
+html body .zz-ei-ov :is(p,span,div,em,i){font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal !important;text-transform:none !important}
+html body .zz-ei-ov[dir=rtl] :is(p,span,div,em,i){font-family:'Cairo','Barlow',system-ui,sans-serif !important}
+.zz-ei-ov .sl{max-width:340px;margin:10px auto 0;font-size:14px;line-height:1.5;color:rgba(232,237,244,.6);animation:zzEiUp .5s}
+html body .zz-ei .zz-ei-done{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:30px 10px 60px}
+html body .zz-ei .zz-ei-done h2{display:block;margin:26px 0 10px !important;font-size:clamp(34px,6vw,52px) !important;line-height:1.05 !important;animation:zzEiUp .6s .2s both}
+html body .zz-ei .zz-ei-done h2 span{color:var(--ok) !important;background:none !important;width:auto;height:auto;display:inline;border-radius:0;font-size:inherit !important}
+html body .zz-ei .zz-ei-done p{animation:zzEiUp .6s .35s both}
+.zz-ei-road{position:fixed;left:0;right:0;bottom:44px;height:70px;z-index:100041;pointer-events:none;overflow:hidden}
+.zz-ei-truck{position:absolute;bottom:0;left:-260px;width:240px;animation:zzEiDrive 3.4s .4s cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes zzEiDrive{to{left:110%}}
+.zz-ei-truck .wh{transform-box:fill-box;transform-origin:center;animation:zzEiRot .5s linear infinite}
+.zz-ei-fx{position:fixed;inset:0;z-index:100042;pointer-events:none}
+/* ===== sending journey (tanker across Dubai) ===== */
+.zz-ei-ov .bx{width:100%;max-width:860px}
+.zt{text-align:center;color:#E8EDF4}
+.zt-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;text-align:start}
+html body .zt .zt-eb{display:block;font-size:12px !important;font-weight:600 !important;letter-spacing:.2em !important;text-transform:uppercase !important;color:#F2B705 !important;margin:0 !important}
+html body .zt .zt-ttl{display:block;font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:700 !important;font-size:clamp(26px,5vw,40px) !important;line-height:1 !important;text-transform:uppercase !important;letter-spacing:0 !important;color:#fff !important;margin:6px 0 0 !important}
+.zt-km{text-align:end;flex:none}
+html body .zt .zt-km b{display:block;font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:700 !important;font-size:clamp(30px,6vw,46px) !important;line-height:1 !important;color:#F2B705 !important;font-variant-numeric:tabular-nums}
+html body .zt .zt-km small{font-size:13px !important;color:rgba(232,237,244,.6) !important}
+.zt-scene{position:relative;height:280px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#060B18 0%,#0B1530 55%,#1a1430 100%);box-shadow:0 30px 80px rgba(0,0,0,.6);direction:ltr}
+.zt-dawn{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,122,26,0) 30%,rgba(255,122,26,.35) 85%,rgba(242,183,5,.5) 100%);opacity:0;transition:opacity 1s}
+.zt-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:ztTw ease-in-out infinite alternate}
+@keyframes ztTw{from{opacity:.15}to{opacity:.95}}
+.zt-moon{position:absolute;top:22px;right:60px;width:34px;height:34px;border-radius:50%;box-shadow:inset -9px 4px 0 0 #F9E7B0;filter:drop-shadow(0 0 10px rgba(249,231,176,.5))}
+.zt-lay{position:absolute;left:0;bottom:0;display:flex;width:max-content;animation:ztPan linear infinite}
+.zt-lay svg{flex:none;display:block}
+@keyframes ztPan{to{transform:translateX(-50%)}}
+.zt-far{bottom:64px;opacity:.45;animation-duration:60s}
+.zt-mid{bottom:58px;animation-duration:26s}
+.zt-road{position:absolute;left:0;right:0;bottom:0;height:64px;background:#0d1220;border-top:2px solid #2a3550}
+.zt-ln{position:absolute;left:0;top:30px;height:4px;width:200%;background:repeating-linear-gradient(90deg,#F2B705 0 40px,transparent 40px 90px);opacity:.75;animation:ztLane .6s linear infinite}
+@keyframes ztLane{to{transform:translateX(-90px)}}
+.zt-lamps{position:absolute;left:0;bottom:0;height:140px;width:3520px;animation:ztLamps 3.2s linear infinite}
+.zt-lamps i{position:absolute;bottom:62px;width:3px;height:64px;background:#2e3a55}
+.zt-lamps i::after{content:"";position:absolute;top:-4px;left:-8px;width:18px;height:6px;border-radius:3px;background:#FFD66B;box-shadow:0 0 22px 8px rgba(255,214,107,.35)}
+@keyframes ztLamps{to{transform:translateX(-220px)}}
+.zt-truck{position:absolute;left:50%;bottom:22px;width:300px;margin-left:-170px;animation:ztBob .5s ease-in-out infinite alternate;transition:left 2.4s cubic-bezier(.3,.1,.2,1)}
+@keyframes ztBob{to{transform:translateY(-2px)}}
+.zt-truck .wh{transform-box:fill-box;transform-origin:center;animation:ztSpin .45s linear infinite}
+@keyframes ztSpin{to{transform:rotate(360deg)}}
+.zt-truck .wave{animation:ztWv 1.6s linear infinite}
+@keyframes ztWv{to{transform:translateX(-40px)}}
+.zt-beam{position:absolute;left:calc(50% + 120px);bottom:36px;width:190px;height:60px;background:linear-gradient(90deg,rgba(255,236,170,.35),rgba(255,236,170,0));clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);transition:left 2.4s cubic-bezier(.3,.1,.2,1)}
+.zt-puff{position:absolute;bottom:40px;width:12px;height:12px;border-radius:50%;background:rgba(200,210,230,.35);animation:ztPuff 1.2s ease-out forwards}
+@keyframes ztPuff{to{transform:translate(-70px,-30px) scale(3);opacity:0}}
+.zt-doc{position:absolute;width:30px;height:38px;border-radius:4px;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.4);opacity:0}
+.zt-doc::before{content:"";position:absolute;left:5px;right:5px;top:8px;height:3px;background:#c9d1dd;box-shadow:0 7px 0 #c9d1dd,0 14px 0 #c9d1dd,0 21px 0 #F2B705}
+.zt-doc.go{animation:ztFly 1.3s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes ztFly{0%{opacity:0;transform:translate(0,0) rotate(-20deg) scale(1.3)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(10deg) scale(.4)}}
+.zt-hq{position:absolute;bottom:62px;right:-260px;width:240px;transition:right 2.4s cubic-bezier(.3,.1,.2,1)}
+.zt-chk{position:absolute;right:calc(8% + 93px);bottom:72px;z-index:2;width:54px;height:54px;border-radius:50%;background:#5BE38A;display:grid;place-items:center;transform:scale(0);box-shadow:0 0 30px rgba(91,227,138,.6)}
+.zt-chk svg{width:30px;height:30px;fill:none;stroke:#06281b;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.zt.arrived .zt-hq{right:8%}
+.zt.arrived .zt-truck{left:38%}
+.zt.arrived .zt-beam{left:calc(38% + 120px)}
+.zt.arrived .zt-dawn{opacity:1}
+.zt.arrived :is(.zt-lay,.zt-ln,.zt-lamps,.zt-truck,.zt-truck .wh){animation-play-state:paused !important}
+.zt.landed .zt-chk{animation:ztPop .5s cubic-bezier(.3,1.7,.5,1) forwards}
+.zt.landed .zt-chk svg{animation:ztDraw .5s .3s forwards}
+@keyframes ztPop{to{transform:scale(1)}}
+@keyframes ztDraw{to{stroke-dashoffset:0}}
+.zt-route{position:relative;margin:22px 6px 0;height:8px;border-radius:6px;background:rgba(255,255,255,.08);direction:ltr}
+.zt[dir=rtl] .zt-route{direction:rtl}
+.zt-rf{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0;border-radius:6px;background:linear-gradient(90deg,#F2B705,#FF7A1A);box-shadow:0 0 14px rgba(242,183,5,.5)}
+.zt-me{position:absolute;top:50%;inset-inline-start:0;width:22px;height:22px;margin:-11px -11px 0;border-radius:50%;background:#F2B705;box-shadow:0 0 0 5px rgba(242,183,5,.25),0 0 16px #F2B705}
+.zt-stops{display:flex;justify-content:space-between;margin-top:14px}
+html body .zt .zt-stops span{flex:1;font-size:13px !important;color:rgba(232,237,244,.45) !important;transition:color .4s}
+.zt-stops span:first-child{text-align:start}.zt-stops span:last-child{text-align:end}
+html body .zt .zt-stops span.on{color:#F2B705 !important;font-weight:600 !important}
+html body .zt .zt-stops span.ok{color:#5BE38A !important}
+.zt-fact{position:relative;margin:22px auto 0;max-width:560px;min-height:76px;padding:14px 18px;padding-inline-start:58px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);text-align:start}
+.zt-fact::before{content:"";position:absolute;inset-inline-start:16px;top:50%;width:28px;height:28px;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2B705' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z' fill='%23F2B705' fill-opacity='.18'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(242,183,5,.5))}
+html body .zt .zt-fact small{display:block;font-size:11.5px !important;letter-spacing:.15em !important;text-transform:uppercase !important;color:#F2B705 !important;font-weight:600 !important;margin-bottom:3px}
+html body .zt .zt-fact p{margin:0 !important;font-size:15.5px !important;line-height:1.45 !important;color:#E8EDF4 !important;transition:opacity .4s,transform .4s}
+.zt-fact p.out{opacity:0;transform:translateY(8px)}
+html body .zt .zt-msg{margin:16px 0 0 !important;font-size:15px !important;color:rgba(232,237,244,.65) !important;min-height:22px}
+html body .zt .zt-slow{margin:8px auto 0 !important;max-width:380px;font-size:13.5px !important;line-height:1.5 !important;color:rgba(232,237,244,.5) !important}
+.zt-thanks{display:none;margin-top:20px}
+html body .zt a.zt-home{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:14px;background:linear-gradient(90deg,#F2B705,#FF7A1A) !important;color:#0B2545 !important;font-family:'Barlow',system-ui,sans-serif !important;font-size:17px !important;font-weight:700 !important;text-decoration:none !important;box-shadow:0 14px 34px rgba(255,122,26,.35);transition:transform .25s,box-shadow .25s}
+html body .zt[dir=rtl] a.zt-home{font-family:'Cairo','Barlow',sans-serif !important}
+html body .zt a.zt-home:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(255,122,26,.5)}
+.zt-home svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.zt.landed .zt-thanks{display:block;animation:zzEiUp .6s}
+.zt.landed :is(.zt-fact,.zt-msg,.zt-slow){display:none}
+html body .zt .zt-thanks h2{display:block !important;margin:0 !important;font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:700 !important;font-size:clamp(30px,6vw,48px) !important;line-height:1.05 !important;text-transform:uppercase !important;color:#fff !important;letter-spacing:0 !important}
+html body .zt .zt-thanks h2 span{color:#5BE38A !important;background:none !important;width:auto !important;height:auto !important;display:inline !important;font-size:inherit !important}
+html body .zt .zt-thanks p{margin:10px auto 0 !important;max-width:30em;font-size:17px !important;line-height:1.6 !important;color:rgba(232,237,244,.7) !important}
+html body .zt[dir=rtl] :is(.zt-ttl,.zt-thanks h2,.zt-eb,.zt-fact small){font-family:'Cairo','Barlow',sans-serif !important;letter-spacing:normal !important;text-transform:none !important}
+html body .zz-ei-ov :is(div,p,span,b,small,em,i,h2,strong){font-family:'Barlow',system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+html body .zz-ei-ov[dir=rtl] :is(div,p,span,b,small,em,i,h2,strong){font-family:'Cairo','Barlow',system-ui,sans-serif}
+html body .zz-ei .zz-ei-done.zt-wrap{padding:10px 0 40px !important;background:transparent !important;border:0 !important}
+@media (max-width:600px){.zt-scene{height:230px}.zt-truck{width:230px;margin-left:-130px}.zt-hq{width:180px}.zt-chk{right:calc(8% + 64px);bottom:62px}.zt-top{flex-direction:column;align-items:flex-start}.zt-km{text-align:start}.zt-beam{left:calc(50% + 90px);width:130px}.zt.arrived .zt-beam{left:calc(38% + 90px)}}
+@media (prefers-reduced-motion:reduce){.zt *{animation:none !important;transition:none !important}}
+/* submission view with copy buttons */
+.zz-ei-sub .zz-ei-row b{font-family:'Barlow',system-ui,sans-serif}
+@media (max-width:900px){.zz-ei-road{bottom:76px}}
+@media (max-width:640px){.zz-ei-gauge{top:8px;padding:10px 12px}.zz-ei-tank{width:170px;height:170px}.zz-ei-tank .v{font-size:38px}}
+@media (prefers-reduced-motion:reduce){.zz-ei *,.zz-ei *::before,.zz-ei *::after,.zz-ei-ov *,.zz-ei-road *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}.zz-ei-bg,.zz-ei-road{display:none}.zz-ei-rise{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  if (window.__zzEi) return; window.__zzEi = true;
+
+  var GOOGLE = 'https://script.google.com/macros/s/AKfycbx-uVGWUgTlgA1ArFKjojd6VOsdI-Gt7n391zBg3IkwAmpMxTIM4QA5lzUEhqgE53KSig/exec';   /* GOOGLE: the Google web app link (ends in /exec). Empty = send through FormSubmit only */
+  var SEND_TO = 'accounts@zamzamfuel.ae';   /* SEND TO: the address that receives each form */
+  var PAGE = 'https://zamzamfuel.ae/e-invoice';
+  var MAX_MB = 9.5;                          /* FormSubmit allows about 10 MB of files per form */
+
+  var EMIRATES = [
+    ['Dubai', 'دبي'], ['Abu Dhabi', 'أبوظبي'], ['Sharjah', 'الشارقة'], ['Ajman', 'عجمان'],
+    ['Umm Al Quwain', 'أم القيوين'], ['Ras Al Khaimah', 'رأس الخيمة'], ['Fujairah', 'الفجيرة']
+  ];
+  /* licensing authorities by emirate: [English, Arabic] */
+  var AUTH = {
+    mainland: {
+      'Dubai': [['Department of Economy and Tourism (DET, formerly DED)', 'دائرة الاقتصاد والسياحة في دبي']],
+      'Abu Dhabi': [['Abu Dhabi Department of Economic Development (ADDED)', 'دائرة التنمية الاقتصادية - أبوظبي']],
+      'Sharjah': [['Sharjah Economic Development Department (SEDD)', 'دائرة التنمية الاقتصادية - الشارقة']],
+      'Ajman': [['Ajman Department of Economic Development', 'دائرة التنمية الاقتصادية - عجمان']],
+      'Umm Al Quwain': [['Umm Al Quwain Department of Economic Development', 'دائرة التنمية الاقتصادية - أم القيوين']],
+      'Ras Al Khaimah': [['Ras Al Khaimah Department of Economic Development (RAK DED)', 'دائرة التنمية الاقتصادية - رأس الخيمة']],
+      'Fujairah': [['Fujairah Department of Industry and Economy', 'دائرة الصناعة والاقتصاد - الفجيرة']]
+    },
+    freezone: {
+      'Dubai': ['Jebel Ali Free Zone (JAFZA)', 'Dubai Multi Commodities Centre (DMCC)', 'Dubai Airport Free Zone (DAFZ)', 'Dubai South Free Zone',
+        'Dubai Silicon Oasis (DTEC)', 'International Free Zone Authority (IFZA)', 'Meydan Free Zone',
+        'Dubai Development Authority (Internet City, Media City, Knowledge Park and others)', 'Dubai CommerCity',
+        'Dubai Healthcare City Authority', 'Dubai World Trade Centre Authority', 'Dubai International Financial Centre (DIFC)', 'Dubai Maritime City'],
+      'Abu Dhabi': ['Abu Dhabi Global Market (ADGM)', 'Khalifa Economic Zones Abu Dhabi (KEZAD)', 'Masdar City Free Zone', 'twofour54', 'Abu Dhabi Airports Free Zone'],
+      'Sharjah': ['Sharjah Airport International Free Zone (SAIF Zone)', 'Hamriyah Free Zone', 'Sharjah Media City (Shams)', 'Sharjah Publishing City Free Zone', 'Sharjah Research, Technology and Innovation Park'],
+      'Ajman': ['Ajman Free Zone', 'Ajman Media City Free Zone'],
+      'Umm Al Quwain': ['Umm Al Quwain Free Trade Zone'],
+      'Ras Al Khaimah': ['Ras Al Khaimah Economic Zone (RAKEZ)'],
+      'Fujairah': ['Fujairah Free Zone', 'Creative City Fujairah']
+    }
+  };
+
+  var T = {
+    en: {
+      eb: 'UAE e-invoicing', h1: 'Your company details', lead: 'UAE e-invoicing needs a few details about your company so our invoices reach you correctly. It takes about 3 minutes.',
+      steps: ['1 Company', '2 Tax', '3 Address', '4 Contact', '5 Documents'],
+      s1: 'Company', s2: 'Tax registration', s3: 'Address', s4: 'Contact person', s5: 'Documents',
+      name: 'Company legal name', nameH: 'Exactly as written on your trade licence.',
+      loc: 'Business location', main: 'Mainland', fz: 'Free Zone',
+      emirate: 'Emirate', pick: 'Select…', auth: 'Licensing authority', pickEm: 'Select the emirate first', other: 'Other (type it)', otherPh: 'Name of the licensing authority',
+      lic: 'Trade licence number', exp: 'Trade licence expiry date', expBad: 'Please write the date as dd/mm/yyyy, for example 31/12/2027.', expOld: 'This date has passed. Please check that your trade licence is still valid.',
+      vat: 'Is your company registered for VAT?', yes: 'Yes, we have a TRN', no: 'No',
+      trn: 'TRN (Tax Registration Number)', trnH: '15 digits, from your VAT certificate. You can paste it with spaces or dashes.',
+      tinOk: 'Your TIN is filled in automatically: ', tinAddr: 'Your e-invoice address: ',
+      tin: 'TIN, if you have one', tinH: '10 digits, given by the FTA for e-invoicing. Leave it empty if you do not have one.',
+      street: 'Building and street', streetPh: 'e.g. Office 12, Al Khail Building, Al Quoz 3',
+      city: 'City / area', po: 'PO Box',
+      person: 'Full name', mobile: 'Mobile number', email: 'Accounts email', emailH: 'We contact you here if anything is missing.',
+      licDoc: 'Trade licence', vatDoc: 'VAT certificate', drop: 'Tap to choose a PDF or photo', optional: '(optional)', ifVat: '(if VAT registered)',
+      docsLead: 'Start here. We read your documents and fill in most of the form for you.',
+      reading: 'Reading your documents…', readingP: 'Reading your documents… ', filledN: function(n){ return 'We filled in ' + n + ' details from your documents. Please check them below.'; },
+      filledNone: 'We could not read the details from this file. Please type them in below.', fromDoc: 'From your document',
+      gauge: function(p){ return 'Fill the tank — your form is ' + p + '% done'; }, gaugeFull: 'Tank full — ready to send!',
+      sendSteps: ['Packing your details…', 'Attaching your documents…', 'Sending to ZamZam accounts…', 'Almost there — confirming with our server'], sendSlow: 'Large documents can take a little longer. Please keep this page open.',
+      phase: 'Your e-invoicing phase', p1: 'Phase 1', p1d: 'Annual revenue AED 50 million or more · starts 1 January 2027',
+      p2: 'Phase 2', p2d: 'Annual revenue below AED 50 million · starts 1 July 2027',
+      confirm: 'I confirm these details match our trade licence and tax certificate.',
+      send: 'Send details', sending: 'Sending…', note: 'Your details go only to the ZamZam Fuel accounts team.',
+      req: 'Please fill this in.', trnBad: 'A TRN has exactly 15 digits. This one has ', digits: ' digits.', tinBad: 'A TIN has exactly 10 digits.',
+      emailBad: 'Please check this email address.', mobBad: 'Please check this mobile number.', fileReq: 'Please attach this document.',
+      big: 'The files are too large together. Please keep them under 9 MB in total, for example by sending photos instead of scans.',
+      fileType: 'Please choose a PDF or a photo (JPG or PNG).', conf: 'Please tick to confirm.',
+      doneH: 'Thank you', doneT: 'Thank you, ', doneP: 'Your details are with our accounts team. You are all set for e-invoicing with ZamZam Fuel.',
+      again: 'Send details for another company',
+      tabSend: 'Send your details', tabUs: 'Our e-invoice details', h1Us: 'Our e-invoice details', leadUs: 'Our tax numbers, e-invoice address and documents, ready to copy.',
+      usH: 'ZamZam Fuel e-invoicing details', usLead: 'Use these details to send e-invoices to ZamZam Fuel.',
+      copy: 'Copy', copied: 'Copied', copyAll: 'Copy all details', docsH: 'Our documents', open: 'Open full size', close: 'Close'
+    },
+    ar: {
+      eb: 'الفوترة الإلكترونية في الإمارات', h1: 'بيانات شركتكم', lead: 'تتطلب الفوترة الإلكترونية في الإمارات بعض بيانات شركتكم لتصلكم فواتيرنا بشكل صحيح. يستغرق ذلك 3 دقائق تقريباً.',
+      steps: ['1 الشركة', '2 الضريبة', '3 العنوان', '4 التواصل', '5 المستندات'],
+      s1: 'الشركة', s2: 'التسجيل الضريبي', s3: 'العنوان', s4: 'الشخص المسؤول', s5: 'المستندات',
+      name: 'الاسم القانوني للشركة', nameH: 'كما هو مكتوب في الرخصة التجارية تماماً.',
+      loc: 'موقع النشاط', main: 'البر الرئيسي', fz: 'منطقة حرة',
+      emirate: 'الإمارة', pick: 'اختر…', auth: 'جهة الترخيص', pickEm: 'اختر الإمارة أولاً', other: 'أخرى (اكتبها)', otherPh: 'اسم جهة الترخيص',
+      lic: 'رقم الرخصة التجارية', exp: 'تاريخ انتهاء الرخصة التجارية', expBad: 'يرجى كتابة التاريخ بصيغة يوم/شهر/سنة، مثال 31/12/2027.', expOld: 'هذا التاريخ قد مضى. يرجى التأكد من سريان الرخصة التجارية.',
+      vat: 'هل شركتكم مسجلة في ضريبة القيمة المضافة؟', yes: 'نعم، لدينا رقم تسجيل ضريبي', no: 'لا',
+      trn: 'رقم التسجيل الضريبي (TRN)', trnH: '15 رقماً من شهادة ضريبة القيمة المضافة. يمكن لصقه مع المسافات أو الشرطات.',
+      tinOk: 'تم إدخال رقم التعريف الضريبي تلقائياً: ', tinAddr: 'عنوان الفوترة الإلكترونية: ',
+      tin: 'رقم التعريف الضريبي (TIN) إن وجد', tinH: '10 أرقام تمنحها الهيئة الاتحادية للضرائب للفوترة الإلكترونية. اتركه فارغاً إن لم يكن لديكم.',
+      street: 'المبنى والشارع', streetPh: 'مثال: مكتب 12، بناية الخيل، القوز 3',
+      city: 'المدينة / المنطقة', po: 'صندوق البريد',
+      person: 'الاسم الكامل', mobile: 'رقم الهاتف المتحرك', email: 'بريد الحسابات', emailH: 'نتواصل معكم عليه إذا نقص شيء.',
+      licDoc: 'الرخصة التجارية', vatDoc: 'شهادة ضريبة القيمة المضافة', drop: 'اضغط لاختيار ملف PDF أو صورة', optional: '(اختياري)', ifVat: '(إن كنتم مسجلين في الضريبة)',
+      docsLead: 'ابدأوا من هنا. نقرأ مستنداتكم ونعبّئ معظم النموذج تلقائياً.',
+      reading: 'جارٍ قراءة مستنداتكم…', readingP: 'جارٍ قراءة مستنداتكم… ', filledN: function(n){ return 'عبّأنا ' + n + ' من البيانات من مستنداتكم. يرجى مراجعتها أدناه.'; },
+      filledNone: 'لم نتمكن من قراءة البيانات من هذا الملف. يرجى كتابتها أدناه.', fromDoc: 'من مستنداتكم',
+      gauge: function(p){ return 'املأ الخزان — اكتمل ' + p + '% من النموذج'; }, gaugeFull: 'الخزان ممتلئ — جاهز للإرسال!',
+      sendSteps: ['جارٍ تجهيز بياناتكم…', 'جارٍ إرفاق مستنداتكم…', 'جارٍ الإرسال إلى حسابات زمزم…', 'اقتربنا — جارٍ التأكيد مع الخادم'], sendSlow: 'قد تستغرق المستندات الكبيرة وقتاً أطول قليلاً. يرجى إبقاء هذه الصفحة مفتوحة.',
+      phase: 'مرحلة الفوترة الإلكترونية', p1: 'المرحلة الأولى', p1d: 'إيرادات سنوية 50 مليون درهم أو أكثر · تبدأ 1 يناير 2027',
+      p2: 'المرحلة الثانية', p2d: 'إيرادات سنوية أقل من 50 مليون درهم · تبدأ 1 يوليو 2027',
+      confirm: 'أؤكد أن هذه البيانات مطابقة للرخصة التجارية والشهادة الضريبية.',
+      send: 'إرسال البيانات', sending: 'جارٍ الإرسال…', note: 'تصل بياناتكم إلى فريق الحسابات في زمزم للوقود فقط.',
+      req: 'يرجى تعبئة هذا الحقل.', trnBad: 'رقم التسجيل الضريبي 15 رقماً بالضبط. الرقم المدخل فيه ', digits: ' رقماً.', tinBad: 'رقم التعريف الضريبي 10 أرقام بالضبط.',
+      emailBad: 'يرجى التحقق من البريد الإلكتروني.', mobBad: 'يرجى التحقق من رقم الهاتف.', fileReq: 'يرجى إرفاق هذا المستند.',
+      big: 'حجم الملفات كبير. يرجى أن يكون المجموع أقل من 9 ميغابايت، مثلاً بإرسال صور بدل الملفات الممسوحة.',
+      fileType: 'يرجى اختيار ملف PDF أو صورة (JPG أو PNG).', conf: 'يرجى التأشير للتأكيد.',
+      doneH: 'شكراً لكم', doneT: 'شكراً، ', doneP: 'وصلت بياناتكم إلى فريق الحسابات. أصبحتم جاهزين للفوترة الإلكترونية مع زمزم للوقود.',
+      again: 'إرسال بيانات شركة أخرى',
+      tabSend: 'أرسل بياناتكم', tabUs: 'بيانات الفوترة الخاصة بنا', h1Us: 'بيانات الفوترة الخاصة بنا', leadUs: 'أرقامنا الضريبية وعنوان الفوترة الإلكترونية ووثائقنا، جاهزة للنسخ.',
+      usH: 'بيانات الفوترة الإلكترونية لزمزم للوقود', usLead: 'استخدموا هذه البيانات لإرسال الفواتير الإلكترونية إلى زمزم للوقود.',
+      copy: 'نسخ', copied: 'تم النسخ', copyAll: 'نسخ كل البيانات', docsH: 'وثائقنا', open: 'فتح بالحجم الكامل', close: 'إغلاق'
+    }
+  };
+
+  var FILES = 'https://files.saasuae.gositebuilder.com/';
+  /* our company details: [label EN, label AR, value, copy?, big?, wide?, value in Arabic (optional)] */
+  var US = [
+    ['Company legal name', 'الاسم القانوني', 'ZAMZAM FUEL SUPPLY SERVICES L.L.C', 1, 0, 1],
+    ['Name in Arabic', 'الاسم بالعربية', 'زمزم لتعهدات التموين بالوقود و المحروقات ذ.م.م', 1, 0, 1],
+    ['TRN', 'رقم التسجيل الضريبي', '100261236200003', 1, 1, 0],
+    ['TIN', 'رقم التعريف الضريبي', '1002612362', 1, 1, 0],
+    ['E-invoice address (Peppol)', 'عنوان الفوترة الإلكترونية', '0235:1002612362', 1, 1, 1],
+    ['Trade licence', 'الرخصة التجارية', '778801', 1, 0, 0],
+    ['Licensing authority', 'جهة الترخيص', 'Department of Economy and Tourism, Dubai', 0, 0, 0],
+    ['Business location', 'موقع النشاط', 'Mainland, Dubai', 0, 0, 0],
+    ['E-invoicing phase', 'مرحلة الفوترة الإلكترونية', 'Phase 2 · from 1 July 2027', 0, 0, 0, 'المرحلة الثانية · من 1 يوليو 2027'],
+    ['Address', 'العنوان', '36 27 C St, Ras Al Khor Industrial Area 2, Dubai, UAE', 1, 0, 0],
+    ['PO Box', 'صندوق البريد', '9982', 1, 0, 0],
+    ['Contact person', 'الشخص المسؤول', 'Hashmat Hussain', 0, 0, 0],
+    ['Mobile', 'الجوال', '+971 54 525 2988', 1, 0, 0],
+    ['Accounts email', 'بريد الحسابات', 'accounts@zamzamfuel.ae', 1, 0, 0],
+    ['Phone', 'الهاتف', '+971 4 323 6339', 1, 0, 0]
+  ];
+  /* documents shown on the page (the same files as on the Home page) */
+  var DOCS = [
+    ['Trade licence', 'الرخصة التجارية', '01/b1/01b1b690-d968-49dd-b86e-e89e31370280.jpg'],
+    ['VAT certificate', 'شهادة ضريبة القيمة المضافة', '47/05/4705b1be-d45f-46f1-a090-679480cbb798.jpg']
+  ];
+  var tab = /[?&]tab=ours/.test(location.search) ? 'ours' : 'send';
+
+  var lang = /[?&]lang=ar/.test(location.search) || /^\/ar/.test(location.pathname) ? 'ar' : 'en';
+  var state = { loc: '', vat: '', phase: '' };
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+  var MOTION = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>';
+
+  function field(id, label, input, opts){
+    opts = opts || {};
+    return '<div class="zz-ei-f' + (opts.wide ? ' w' : '') + '" id="f-' + id + '"' + (opts.hidden ? ' hidden' : '') + '>'
+      + '<label for="' + id + '">' + label + (opts.req === false ? ' <small>' + T[lang].optional + '</small>' : ' <i aria-hidden="true">*</i>') + ' <span class="zz-ei-tag">· ' + T[lang].fromDoc + '</span></label>'
+      + input + (opts.help ? '<p class="zz-ei-help" id="' + id + '-h">' + opts.help + '</p>' : '')
+      + '<p class="zz-ei-er" id="' + id + '-e" role="alert"></p></div>';
+  }
+  function text(id, name, ph, extra){
+    return '<input type="text" id="' + id + '" name="' + name + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + (extra || '') + '>';
+  }
+
+  function html(){
+    var t = T[lang];
+    var em = '<option value="">' + t.pick + '</option>' + EMIRATES.map(function(e){ return '<option value="' + e[0] + '">' + (lang === 'ar' ? e[1] : e[0]) + '</option>'; }).join('');
+    return '<div class="zz-ei-in">'
+      + '<div class="zz-ei-top"><div><p class="zz-ei-eb">' + t.eb + '</p><h1 id="zzH1">' + (tab === 'ours' ? t.h1Us : t.h1) + '</h1><p class="zz-ei-lead" id="zzLead">' + (tab === 'ours' ? t.leadUs : t.lead) + '</p></div>'
+      + '<div class="zz-ei-lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="' + (lang === 'en') + '">English</button><button type="button" data-l="ar" lang="ar" aria-pressed="' + (lang === 'ar') + '">العربية</button></div></div>'
+      + '<div class="zz-ei-tabs" role="tablist"><button type="button" role="tab" id="zzTabSend" aria-controls="zzPanSend" aria-selected="' + (tab === 'send') + '" data-tab="send">' + t.tabSend + '</button>'
+      + '<button type="button" role="tab" id="zzTabUs" aria-controls="zzPanUs" aria-selected="' + (tab === 'ours') + '" data-tab="ours">' + t.tabUs + '</button></div>'
+      + '<div id="zzPanUs" role="tabpanel" aria-labelledby="zzTabUs"' + (tab === 'ours' ? '' : ' hidden') + '>' + ours() + '</div>'
+      + '<div id="zzPanSend" role="tabpanel" aria-labelledby="zzTabSend"' + (tab === 'send' ? '' : ' hidden') + '>'
+      + '<div class="zz-ei-gauge" id="zzGauge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h4"></path></svg><div><div class="zz-ei-gbar"><i id="zzGFill"></i></div><small id="zzGTxt"></small></div><b id="zzGPct">0%</b></div>'
+      + '<form id="zzEiForm" action="https://formsubmit.co/' + SEND_TO + '" method="POST" enctype="multipart/form-data" novalidate>'
+      + '<input type="hidden" name="_subject" id="zzEiSubject" value="E-invoicing details">'
+      + '<input type="hidden" name="_template" value="box">'
+      + '<input type="hidden" name="_captcha" value="false">'
+      + '<input type="hidden" name="_next" value="' + PAGE + '?sent=1' + (lang === 'ar' ? '&lang=ar' : '') + '">'
+      + '<div class="zz-ei-hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>'
+      + '<input type="hidden" name="Business location" id="zzLoc"><input type="hidden" name="VAT registered" id="zzVat"><input type="hidden" name="E-invoicing phase" id="zzPhase">'
+      + '<input type="hidden" name="TIN" id="zzTinOut"><input type="hidden" name="E-invoice address (Peppol)" id="zzPeppol"><input type="hidden" name="Form language" value="' + (lang === 'ar' ? 'Arabic' : 'English') + '">'
+
+      /* 1 documents: read them and fill the form */
+      + '<section class="zz-ei-card zz-ei-rise" aria-labelledby="h1s"><h2 id="h1s"><span><em>1</em>' + TICK + '</span>' + t.s5 + '</h2><p class="zz-ei-help" style="margin:-8px 0 16px;font-size:15px">' + t.docsLead + '</p><div class="zz-ei-grid">'
+      + '<div class="zz-ei-f" id="f-zzDocLic"><label for="zzDocLic">' + t.licDoc + ' <i aria-hidden="true">*</i></label><div class="zz-ei-drop"><i class="zz-ei-laser"></i>' + UP + '<span>' + t.drop + '</span><input type="file" id="zzDocLic" name="Trade licence file" accept=".pdf,image/jpeg,image/png,image/*"></div><p class="zz-ei-er" role="alert"></p></div>'
+      + '<div class="zz-ei-f" id="f-zzDocVat"><label for="zzDocVat">' + t.vatDoc + ' <small>' + t.ifVat + '</small></label><div class="zz-ei-drop"><i class="zz-ei-laser"></i>' + UP + '<span>' + t.drop + '</span><input type="file" id="zzDocVat" name="VAT certificate file" accept=".pdf,image/jpeg,image/png,image/*"></div><p class="zz-ei-er" role="alert"></p></div>'
+      + '<div class="zz-ei-scan" id="zzScan" aria-live="polite" hidden></div>'
+      + '</div></section>'
+
+      /* 2 company */
+      + '<section class="zz-ei-card zz-ei-rise" aria-labelledby="h2s"><h2 id="h2s"><span><em>2</em>' + TICK + '</span>' + t.s1 + '</h2><div class="zz-ei-grid">'
+      + field('zzName', t.name, text('zzName', 'Company legal name', '', ' autocomplete="organization" dir="auto"'), { wide: true, help: t.nameH })
+      + '<div class="zz-ei-f w" id="f-zzLocSeg"><span class="zz-ei-q" id="zzLocQ">' + t.loc + ' <i aria-hidden="true">*</i></span><div class="zz-ei-seg zz-ei-two" role="group" aria-labelledby="zzLocQ"><i class="zz-ei-pill"></i>'
+      + '<button type="button" data-loc="Mainland" aria-pressed="false">' + t.main + '</button><button type="button" data-loc="Free Zone" aria-pressed="false">' + t.fz + '</button></div><p class="zz-ei-er" role="alert"></p></div>'
+      + field('zzEm', t.emirate, '<select id="zzEm" name="Emirate">' + em + '</select>')
+      + field('zzAuth', t.auth, '<select id="zzAuth" name="Licensing authority" disabled><option value="">' + t.pickEm + '</option></select>')
+      + field('zzAuthO', t.auth, text('zzAuthO', 'Licensing authority (other)', t.otherPh), { wide: true, hidden: true })
+      + field('zzLic', t.lic, text('zzLic', 'Trade licence number', '', ' dir="ltr" autocomplete="off"'))
+      + field('zzExp', t.exp, text('zzExp', 'Trade licence expiry (dd/mm/yyyy)', 'dd/mm/yyyy', ' inputmode="numeric" dir="ltr" autocomplete="off" maxlength="10"'))
+      + '</div></section>'
+
+      /* 3 tax and e-invoicing phase */
+      + '<section class="zz-ei-card zz-ei-rise" aria-labelledby="h3s"><h2 id="h3s"><span><em>3</em>' + TICK + '</span>' + t.s2 + '</h2><div class="zz-ei-grid">'
+      + '<div class="zz-ei-f w" id="f-zzVatSeg"><span class="zz-ei-q" id="zzVatQ">' + t.vat + ' <i aria-hidden="true">*</i></span><div class="zz-ei-seg zz-ei-two" role="group" aria-labelledby="zzVatQ"><i class="zz-ei-pill"></i>'
+      + '<button type="button" data-vat="Yes" aria-pressed="false">' + t.yes + '</button><button type="button" data-vat="No" aria-pressed="false">' + t.no + '</button></div><p class="zz-ei-er" role="alert"></p></div>'
+      + field('zzTrn', t.trn, text('zzTrn', 'TRN', '100 1234 5678 9012', ' inputmode="numeric" dir="ltr" autocomplete="off"'), { wide: true, hidden: true, help: t.trnH })
+      + '<div class="zz-ei-tin" id="zzTinBox" aria-live="polite"><p>' + t.tinOk + '<b dir="ltr" id="zzTinShow"></b><br>' + t.tinAddr + '<b dir="ltr" id="zzPeppolShow"></b></p></div>'
+      + field('zzTin', t.tin, text('zzTin', 'TIN (entered)', '1001234567', ' inputmode="numeric" dir="ltr" autocomplete="off"'), { wide: true, hidden: true, req: false, help: t.tinH })
+      + '<div class="zz-ei-f w" id="f-zzPhaseSeg"><span class="zz-ei-q" id="zzPhaseQ">' + t.phase + ' <i aria-hidden="true">*</i></span><div class="zz-ei-seg zz-ei-phase" role="group" aria-labelledby="zzPhaseQ">'
+      + '<button type="button" data-phase="Phase 1" aria-pressed="false"><b>' + t.p1 + '</b><small>' + t.p1d + '</small></button>'
+      + '<button type="button" data-phase="Phase 2" aria-pressed="false"><b>' + t.p2 + '</b><small>' + t.p2d + '</small></button></div><p class="zz-ei-er" role="alert"></p></div>'
+      + '</div></section>'
+
+      /* 4 address */
+      + '<section class="zz-ei-card zz-ei-rise" aria-labelledby="h4s"><h2 id="h4s"><span><em>4</em>' + TICK + '</span>' + t.s3 + '</h2><div class="zz-ei-grid">'
+      + field('zzStreet', t.street, text('zzStreet', 'Address (building and street)', t.streetPh, ' autocomplete="street-address" dir="auto"'), { wide: true })
+      + field('zzCity', t.city, text('zzCity', 'City / area', '', ' autocomplete="address-level2" dir="auto"'))
+      + field('zzPo', t.po, text('zzPo', 'PO Box', '', ' inputmode="numeric" dir="ltr"'))
+      + '</div></section>'
+
+      /* 5 contact and send */
+      + '<section class="zz-ei-card zz-ei-rise" aria-labelledby="h5s"><h2 id="h5s"><span><em>5</em>' + TICK + '</span>' + t.s4 + '</h2><div class="zz-ei-grid">'
+      + field('zzPerson', t.person, text('zzPerson', 'Contact person', '', ' autocomplete="name" dir="auto"'), { wide: true })
+      + field('zzMob', t.mobile, '<input type="tel" id="zzMob" name="Mobile" placeholder="+971 50 123 4567" inputmode="tel" autocomplete="tel" dir="ltr">')
+      + field('zzMail', t.email, '<input type="email" id="zzMail" name="email" placeholder="accounts@company.ae" autocomplete="email" dir="ltr">', { help: t.emailH })
+      + '<div class="zz-ei-f w" id="f-zzConf"><label class="zz-ei-chk"><input type="checkbox" id="zzConf" name="Confirmed" value="Yes"><span class="zz-ei-box">' + TICK + '</span><span>' + t.confirm + '</span></label><p class="zz-ei-er" role="alert"></p></div>'
+      + '</div><button type="submit" class="zz-ei-send" id="zzEiSend"><span>' + t.send + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><p class="zz-ei-note">' + t.note + '</p></section>'
+      + '</form></div></div>'
+      + '<div class="zz-ei-view" id="zzView" role="dialog" aria-modal="true" aria-label="' + t.docsH + '"><img alt=""><div><a class="zz-ei-btn p" id="zzViewOpen" target="_blank" rel="noopener">' + t.open + '</a><button type="button" class="zz-ei-btn" id="zzViewClose">' + t.close + '</button></div></div>';
+  }
+
+  function val(u){ return lang === 'ar' && u[6] ? u[6] : u[2]; }
+  function ours(){
+    var t = T[lang];
+    return '<section class="zz-ei-card"><h2>' + t.usH + '</h2><p class="zz-ei-help" style="margin:-8px 0 16px;font-size:15px">' + t.usLead + '</p><div class="zz-ei-us">'
+      + US.map(function(u, i){
+          return '<div class="zz-ei-row' + (u[5] ? ' w' : '') + '"><div><small>' + (lang === 'ar' ? u[1] : u[0]) + '</small><b' + (u[4] ? ' class="k"' : '') + ' dir="' + (/[\u0600-\u06FF]/.test(val(u)) ? 'rtl' : 'ltr') + '">' + esc(val(u)) + '</b></div>'
+            + (u[3] ? '<button type="button" class="zz-ei-cp" data-cp="' + i + '">' + t.copy + '</button>' : '') + '</div>';
+        }).join('')
+      + '</div><div class="zz-ei-acts"><button type="button" class="zz-ei-btn p" id="zzCopyAll">' + t.copyAll + '</button></div></section>'
+      + '<section class="zz-ei-card"><h2>' + t.docsH + '</h2><div class="zz-ei-docs">'
+      + DOCS.map(function(d){ return '<button type="button" class="zz-ei-doc" data-doc="' + d[2] + '"><img src="' + FILES + d[2] + '" alt="' + esc(lang === 'ar' ? d[1] : d[0]) + '" loading="lazy"><span>' + (lang === 'ar' ? d[1] : d[0]) + '</span></button>'; }).join('')
+      + '</div></section>';
+  }
+
+  function done(){
+    return '<div class="zz-ei-in"><div class="zz-ei-card zz-ei-done zt-wrap">' + tripHtml(true) + '</div></div>';
+  }
+
+  /* moving background: glows, grid and rising sparks */
+  function bg(){
+    var st = '', i;
+    for (i = 0; i < 130; i++) st += '<i class="st' + (Math.random() < .18 ? ' g' : '') + '" style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 92).toFixed(1) + '%;animation-duration:' + (1.5 + Math.random() * 3).toFixed(1) + 's;animation-delay:-' + (Math.random() * 3).toFixed(1) + 's"></i>';
+    var sh = MOTION ? [[8, 72, 2], [34, 88, 5.5], [61, 60, 8], [82, 80, 11]].map(function(x){ return '<i class="sh" style="top:' + x[0] + '%;left:' + x[1] + '%;animation-delay:' + x[2] + 's"></i>'; }).join('') : '';
+    /* Dubai skyline, with Burj Khalifa in the middle; small lit windows twinkle */
+    var lights = '';
+    for (i = 0; i < 26; i++) lights += '<i style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;bottom:' + (8 + Math.random() * 40).toFixed(0) + 'px;animation-delay:-' + (Math.random() * 2.5).toFixed(1) + 's"></i>';
+    var city = '<div class="city"><svg viewBox="0 0 1440 170" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path fill="#0E1A2E" stroke="rgba(242,183,5,.35)" stroke-width="1" d="M0 170V130h60V110h30v20h40V90h25v40h50V115h35v15h45V80h20V50l8-25 8 25v30h20v50h40V105h30v25h60V120h40V95h35v35h70V112h30v18h50V70h18V40h6l6-15 6 15h6v30h18v60h60V116h40v14h55V100h20V60l12-8 12 8v40h20v30h30V70h10V40h6V12l4-12 4 12v28h6v30h10v60h45V85l40-15 40 15v45h50V108h35v22h60V120h40V90h30v40h70V115h40v15h45V105h25v25h50V125h40V170Z"></path></svg>' + lights + '</div>';
+    return '<div class="zz-ei-bg" aria-hidden="true"><i class="gl g1"></i><i class="gl g2"></i><i class="gl g3"></i>' + st + sh + city + '</div>';
+  }
+
+  /* ===== the sending journey: a ZamZam tanker drives the customer's details across Dubai ===== */
+  var TRIP = {
+    en: { eb: 'Sending your details', ttl: 'Your details are on the way', arrived: 'Delivered to ZamZam accounts', home: 'Back to Home', km: 'to ZamZam accounts', unit: 'km', factH: 'Did you know?', hq: 'ZAMZAM ACCOUNTS', done: 'Delivered!',
+      stops: ['Details packed', 'Documents loaded', 'On the road', 'Delivered'],
+      steps: ['Packing your details…', 'Loading your documents into the tanker…', 'Driving to ZamZam accounts…', 'Almost there — the gate is opening…'],
+      marks: ['Burj Khalifa', 'Burj Al Arab', 'Dubai Frame', 'Museum of the Future'],
+      facts: ['UAE e-invoices travel through the Peppol network — a secure highway for invoices.', 'Your TIN is simply the first 10 digits of your TRN.', 'Phase 1 of UAE e-invoicing starts on 1 January 2027, Phase 2 on 1 July 2027.', 'ZamZam tankers deliver diesel anywhere in Dubai.', 'Outside Dubai? Bring your tanker to our Ras Al Khor yard, open 6 AM to 9 PM every day.', 'With e-invoicing, your invoices arrive straight in your system — no more lost paper.'] },
+    ar: { eb: 'جارٍ إرسال بياناتكم', ttl: 'بياناتكم في الطريق', arrived: 'وصلت إلى حسابات زمزم', home: 'العودة إلى الرئيسية', km: 'إلى حسابات زمزم', unit: 'كم', factH: 'هل تعلم؟', hq: 'حسابات زمزم', done: 'تم التسليم!',
+      stops: ['تجهيز البيانات', 'تحميل المستندات', 'في الطريق', 'تم التسليم'],
+      steps: ['جارٍ تجهيز بياناتكم…', 'جارٍ تحميل مستنداتكم في الصهريج…', 'في الطريق إلى حسابات زمزم…', 'اقتربنا — البوابة تُفتح…'],
+      marks: ['برج خليفة', 'برج العرب', 'إطار دبي', 'متحف المستقبل'],
+      facts: ['تنتقل الفواتير الإلكترونية في الإمارات عبر شبكة Peppol — طريق سريع وآمن للفواتير.', 'رقم التعريف الضريبي (TIN) هو أول 10 أرقام من رقم التسجيل الضريبي (TRN).', 'تبدأ المرحلة الأولى من الفوترة الإلكترونية في 1 يناير 2027، والمرحلة الثانية في 1 يوليو 2027.', 'صهاريج زمزم توصل الديزل إلى أي مكان في دبي.', 'خارج دبي؟ أحضروا صهريجكم إلى ساحتنا في رأس الخور، مفتوحة يومياً من 6 صباحاً حتى 9 مساءً.', 'مع الفوترة الإلكترونية تصل فواتيركم مباشرة إلى نظامكم — لا أوراق ضائعة بعد اليوم.'] }
+  };
+  function tripHtml(thanks){
+    var r = TRIP[lang], t = T[lang], who = '';
+    try { who = sessionStorage.getItem('zzEiName') || ''; } catch (e) {}
+    var wh = function(x){ return '<g class="wh"><circle cx="' + x + '" cy="96" r="15" fill="#0c1222" stroke="#9aa4b6" stroke-width="4"></circle><path d="M' + x + ' 84v24M' + (x - 12) + ' 96h24" stroke="#9aa4b6" stroke-width="2.5"></path></g>'; };
+    return '<div class="zt" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">'
+      + '<div class="zt-top"><div><span class="zt-eb">' + r.eb + '</span><span class="zt-ttl">' + r.ttl + '</span></div><div class="zt-km"><b class="zt-kmv" dir="ltr">12.0 ' + r.unit + '</b><small>' + r.km + '</small></div></div>'
+      + '<div class="zt-scene" aria-hidden="true"><div class="zt-dawn"></div><div class="zt-stars"></div><div class="zt-moon"></div><div class="zt-lay zt-far"></div><div class="zt-lay zt-mid"></div><div class="zt-lamps"></div><div class="zt-road"><div class="zt-ln"></div></div>'
+      + '<svg class="zt-hq" viewBox="0 0 240 180"><rect x="20" y="40" width="200" height="140" rx="6" fill="#132040" stroke="#F2B705" stroke-opacity=".6"></rect><rect x="20" y="30" width="200" height="16" rx="4" fill="#F2B705"></rect><text x="120" y="43" text-anchor="middle" font-family="Barlow Condensed,Cairo,Arial Narrow,Arial" font-weight="700" font-size="13" fill="#0B1220">' + r.hq + '</text>'
+      + '<g fill="#FFD66B" opacity=".85"><rect x="40" y="62" width="26" height="18" rx="2"></rect><rect x="80" y="62" width="26" height="18" rx="2"></rect><rect x="134" y="62" width="26" height="18" rx="2"></rect><rect x="174" y="62" width="26" height="18" rx="2"></rect><rect x="40" y="96" width="26" height="18" rx="2"></rect><rect x="174" y="96" width="26" height="18" rx="2"></rect></g><rect x="92" y="110" width="56" height="70" rx="3" fill="#0a1226" stroke="#F2B705" stroke-opacity=".5"></rect></svg>'
+      + '<div class="zt-beam"></div>'
+      + '<svg class="zt-truck" viewBox="0 0 300 120"><defs><clipPath id="ztClip"><rect x="10" y="22" width="188" height="62" rx="31"></rect></clipPath><linearGradient id="ztFuel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC21A"></stop><stop offset="1" stop-color="#FF7A1A"></stop></linearGradient></defs>'
+      + '<rect x="10" y="22" width="188" height="62" rx="31" fill="#1b2744"></rect><g clip-path="url(#ztClip)"><rect class="zt-liq" x="0" y="84" width="220" height="70" fill="url(#ztFuel)"></rect><path class="wave zt-wave" d="M0 84 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 v8 h-240z" fill="#FFD54A"></path></g>'
+      + '<rect x="10" y="22" width="188" height="62" rx="31" fill="none" stroke="#F2B705" stroke-width="2"></rect><text x="104" y="60" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial" font-weight="700" font-size="20" fill="#fff" stroke="#0b1220" stroke-width="3" style="paint-order:stroke">ZAMZAM FUEL</text>'
+      + '<rect x="70" y="14" width="40" height="10" rx="3" fill="#2a3550"></rect><path d="M204 34h48l30 32v22h-78z" fill="#e8edf5"></path><path d="M214 42h34l20 22h-54z" fill="#7FD4FF" opacity=".75"></path><rect x="4" y="84" width="284" height="8" rx="4" fill="#2a3550"></rect><circle cx="286" cy="78" r="4" fill="#FFE9A8"></circle>'
+      + wh(52) + wh(150) + wh(252) + '</svg>'
+      + '<div class="zt-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div></div>'
+      + '<div class="zt-route"><div class="zt-rf"></div><div class="zt-me"></div></div>'
+      + '<div class="zt-stops">' + r.stops.map(function(s){ return '<span>' + s + '</span>'; }).join('') + '</div>'
+      + '<div class="zt-fact"><small>' + r.factH + '</small><p></p></div><p class="zt-msg" role="status"></p>'
+      + '<div class="zt-thanks">' + (thanks ? '<h2>' + (who ? esc(t.doneT) + '<span>' + esc(who) + '</span>' : t.doneH) + '</h2><p>' + t.doneP + '</p><p style="margin-top:24px"><a class="zt-home" href="' + (lang === 'ar' ? '/ar' : '/') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"></path></svg>' + r.home + '</a></p>' : '') + '</div>'
+      + '</div>';
+  }
+  /* fills the scene and returns controls for it */
+  function trip(el){
+    var r = TRIP[lang], q = function(c){ return el.querySelector(c); }, i, html = '';
+    for (i = 0; i < 70; i++) html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 55).toFixed(1) + '%;animation-duration:' + (1.5 + Math.random() * 3).toFixed(1) + 's;animation-delay:-' + (Math.random() * 3).toFixed(1) + 's"></i>';
+    q('.zt-stars').innerHTML = html;
+    var far = '<svg width="1600" height="120" viewBox="0 0 1600 120"><path fill="#16223f" d="M0 120V80h50V60h30v20h40V50h25v70h30V70h35v50h45V40h20V20l8-12 8 12v20h20v80h40V75h30v45h60V60h40v60h35V85h70v35h30V55h18V25h12v30h18v65h60V70h40v50h55V45h30v75h45V65l40-12 40 12v55h50V78h35v42h60V60h40v60h30V85h70v35h40V70h45v50h25V50h25v70h50V90h40v30h50V65h40V120Z"></path></svg>';
+    q('.zt-far').innerHTML = far + far;
+    var mid = '<svg width="1400" height="190" viewBox="0 0 1400 190"><g fill="#1d2b4f" stroke="#F2B705" stroke-opacity=".35">'
+      + '<path d="M120 190V120h14V80h10V40h6V8l3-8 3 8v32h6v40h10v40h14v70z"></path><path d="M380 190V70q0-40 40-60v180z M420 10v180h40V120q-10-70-40-110z"></path><path d="M640 190V70h90v120h-18V88h-54v102z"></path>'
+      + '<path fill-rule="evenodd" d="M900 190v-30q-40-10-40-60q0-50 60-60q60 10 60 60q0 50-40 60v30z M900 100a20 30 0 1 0 40 0a20 30 0 1 0 -40 0z"></path><path d="M1120 190V90h30V60h20v130zM1190 190V110h36v80zM1250 190V75l25-20 25 20v115z"></path></g>'
+      + '<g font-family="Barlow,Cairo,Arial" font-size="11" fill="rgba(242,183,5,.6)" text-anchor="middle"><text x="153" y="186">' + r.marks[0] + '</text><text x="420" y="186">' + r.marks[1] + '</text><text x="685" y="186">' + r.marks[2] + '</text><text x="920" y="186">' + r.marks[3] + '</text></g>'
+      + '<g fill="#FFD66B" opacity=".6"><rect x="1125" y="100" width="4" height="4"></rect><rect x="1135" y="120" width="4" height="4"></rect><rect x="1200" y="130" width="4" height="4"></rect><rect x="1262" y="95" width="4" height="4"></rect><rect x="1280" y="140" width="4" height="4"></rect></g></svg>';
+    q('.zt-mid').innerHTML = mid + mid;
+    html = ''; for (i = 0; i < 16; i++) html += '<i style="left:' + (i * 220 + 60) + 'px"></i>'; q('.zt-lamps').innerHTML = html;
+
+    var fi = Math.floor(Math.random() * r.facts.length), timers = [], k = -1;
+    function fact(){ var p = q('.zt-fact p'); p.classList.add('out'); setTimeout(function(){ p.textContent = r.facts[fi++ % r.facts.length]; p.classList.remove('out'); }, 400); }
+    function puff(){
+      var e = document.createElement('i'), sc = q('.zt-scene').getBoundingClientRect(), tr = q('.zt-truck').getBoundingClientRect();
+      e.className = 'zt-puff'; e.style.left = (tr.left - sc.left + 2) + 'px'; q('.zt-scene').appendChild(e); setTimeout(function(){ e.remove(); }, 1300);
+    }
+    var api = {
+      set: function(v){
+        v = Math.max(0, Math.min(100, v));
+        var y = 84 - 62 * v / 100;
+        q('.zt-liq').setAttribute('y', y); q('.zt-wave').setAttribute('transform', 'translate(0,' + (y - 84) + ')');
+        q('.zt-rf').style.width = v + '%'; q('.zt-me').style.insetInlineStart = v + '%';
+        q('.zt-kmv').textContent = (12 * (1 - v / 100)).toFixed(1) + ' ' + r.unit;
+        var n = v >= 100 ? 4 : v < 10 ? 0 : v < 25 ? 1 : v < 85 ? 2 : 3;
+        if (n !== k) { k = n; q('.zt-msg').textContent = n === 4 ? r.done : r.steps[n];
+          [].forEach.call(q('.zt-stops').children, function(s, i){ s.className = i < n ? 'ok' : i === n ? 'on' : ''; }); }
+      },
+      start: function(){
+        if (!MOTION) { fact(); return; }
+        fact(); timers.push(setInterval(fact, 5000)); timers.push(setInterval(puff, 450));
+      },
+      docs: function(){
+        if (!MOTION) return;
+        var sc = q('.zt-scene'), b = sc.getBoundingClientRect(), tr = q('.zt-truck').getBoundingClientRect();
+        [-120, 120].forEach(function(dx, i){
+          var e = document.createElement('div'); e.className = 'zt-doc';
+          e.style.left = (b.width / 2 + dx) + 'px'; e.style.top = '20px';
+          e.style.setProperty('--dx', (tr.left - b.left + tr.width * .3 - b.width / 2 - dx) + 'px');
+          e.style.setProperty('--dy', (tr.top - b.top - 10) + 'px');
+          sc.appendChild(e);
+          setTimeout(function(){ e.classList.add('go'); }, 250 + i * 400);
+          setTimeout(function(){ e.remove(); }, 2300);
+        });
+      },
+      stop: function(){ timers.forEach(clearInterval); timers = []; },
+      /* fill the last part quickly, pull up at the accounts building, then the tick */
+      arrive: function(from, cb){
+        api.stop();
+        if (!q('.zt-fact p').textContent) q('.zt-fact p').textContent = r.facts[fi++ % r.facts.length];
+        var v = from, done = function(){
+          el.classList.add('arrived');
+          setTimeout(function(){ el.classList.add('landed'); q('.zt-eb').textContent = r.done; q('.zt-ttl').textContent = r.arrived; cb && cb(); }, MOTION ? 2300 : 0);
+        };
+        if (!MOTION) { api.set(100); done(); return; }
+        if (!timers.length) timers.push(setInterval(puff, 450));
+        var tm = setInterval(function(){ v += 1.2; api.set(v); if (v >= 100) { clearInterval(tm); api.stop(); done(); } }, 20);
+      }
+    };
+    return api;
+  }
+
+  /* while the browser uploads the form: the tanker drives; it keeps moving until FormSubmit replies */
+  var sendTrip = null;
+  function sendingShow(){
+    var t = T[lang], ov = document.createElement('div');
+    ov.className = 'zz-ei-ov'; ov.id = 'zzOv';
+    ov.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    ov.innerHTML = '<div class="bx">' + tripHtml(true) + '</div>';
+    document.body.appendChild(ov);
+    document.documentElement.classList.add('zz-ei-busy');   /* pause the page's own animations */
+    requestAnimationFrame(function(){ ov.classList.add('on'); });
+    var tr = trip(ov.querySelector('.zt')); sendTrip = tr;
+    tr.set(0); tr.start(); setTimeout(tr.docs, 300);
+    var v = 0, t0 = Date.now(), slow = false, last = -1;
+    var timer = setInterval(function(){
+      v += v < 20 ? 1 : v < 80 ? .25 : (99.4 - v) * .004;
+      tr.set(v);
+      var f = Math.floor(v); if (f !== last) { last = f; try { sessionStorage.setItem('zzEiPct', String(f)); } catch (x) {} }
+      if (!slow && Date.now() - t0 > 25000) { slow = true; var n = document.createElement('p'); n.className = 'zt-slow'; n.textContent = t.sendSlow; ov.querySelector('.zt-msg').after(n); }
+    }, 60);
+    ov._stop = function(){ clearInterval(timer); tr.stop(); };
+    ov._finish = function(){ clearInterval(timer); try { sessionStorage.removeItem('zzEiPct'); } catch (x) {} tr.arrive(v, burst); };
+  }
+  function sendingHide(){
+    var ov = $('zzOv'); if (!ov) return;
+    ov._stop && ov._stop(); ov.remove(); document.documentElement.classList.remove('zz-ei-busy');
+    var out = $('zzOut'); if (out) out.remove();
+    [].forEach.call(document.querySelectorAll('[data-zzoff]'), function(e){ e.disabled = false; e.removeAttribute('data-zzoff'); });
+    var b = $('zzEiSend'); if (b) { b.disabled = false; b.innerHTML = '<span>' + T[lang].send + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>'; }
+    if (state.vat === 'Yes' && $('zzTrn')) $('zzTrn').disabled = false;
+    if ($('zzTin')) $('zzTin').disabled = false; if ($('zzAuthO')) $('zzAuthO').disabled = false;
+  }
+  window.addEventListener('pageshow', function(e){ if (e.persisted) sendingHide(); });
+
+  /* thank-you page: the tanker carries on from where it was, arrives, tick and confetti */
+  function celebrate(){
+    var el = root.querySelector('.zt'); if (!el) return;
+    var from = 85;
+    try { var s = +sessionStorage.getItem('zzEiPct'); if (s) from = Math.max(60, Math.min(99, s)); sessionStorage.removeItem('zzEiPct'); } catch (x) {}
+    var tr = trip(el); tr.set(from);
+    setTimeout(function(){ tr.arrive(from, burst); }, MOTION ? 250 : 0);
+  }
+
+  function burst(){
+    if (!MOTION) return;
+    var c = document.createElement('canvas'); c.className = 'zz-ei-fx'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+    var g = c.getContext('2d'), tank = document.querySelector('.zt-chk') || root, r = tank.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, parts = [];
+    var cols = ['#F2B705', '#FF7A1A', '#5BE38A', '#ffffff', '#38bdf8'];
+    for (var i = 0; i < 160; i++) { var a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 9;
+      parts.push({ x: x0, y: y0, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, s: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[i % 5], l: 1, d: i % 4 === 0 }); }
+    (function fr(){
+      g.clearRect(0, 0, c.width, c.height);
+      var alive = false;
+      parts.forEach(function(p){
+        p.vy += .18; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l -= .008;
+        if (p.l <= 0) return; alive = true;
+        g.save(); g.globalAlpha = p.l; g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c;
+        if (p.d) { g.beginPath(); g.moveTo(0, -p.s); g.quadraticCurveTo(p.s * .8, p.s * .2, 0, p.s * .7); g.quadraticCurveTo(-p.s * .8, p.s * .2, 0, -p.s); g.fill(); }
+        else g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        g.restore();
+      });
+      if (alive) requestAnimationFrame(fr); else c.remove();
+    })();
+  }
+
+  /* fuel gauge: how much of the form is done; finished sections get a green tick */
+  function gauge(){
+    if (!$('zzGauge')) return;
+    var v = function(id){ var el = $(id); return !!(el && String(el.value).trim()); };
+    var file = function(id){ var el = $(id); return !!(el && el.files && el.files[0]); };
+    var auth = v('zzAuth') && ($('zzAuth').value !== 'Other' || v('zzAuthO'));
+    var tax = state.vat === 'Yes' ? digits($('zzTrn').value).length === 15 : state.vat === 'No';
+    var secs = [
+      [file('zzDocLic'), state.vat !== 'Yes' || file('zzDocVat')],
+      [v('zzName'), !!state.loc, v('zzEm'), auth, v('zzLic'), !!dateNorm($('zzExp').value)],
+      [!!state.vat, tax, !!state.phase],
+      [v('zzStreet'), v('zzCity'), v('zzPo')],
+      [v('zzPerson'), v('zzMob'), v('zzMail'), $('zzConf').checked]
+    ];
+    var all = [].concat.apply([], secs), n = all.filter(Boolean).length, p = Math.round(n / all.length * 100);
+    $('zzGFill').style.width = p + '%'; $('zzGPct').textContent = p + '%';
+    $('zzGauge').classList.toggle('full', p === 100);
+    $('zzGTxt').textContent = p === 100 ? T[lang].gaugeFull : T[lang].gauge(p);
+    var cards = root.querySelectorAll('#zzEiForm .zz-ei-card');
+    secs.forEach(function(sx, i){ if (cards[i]) cards[i].classList.toggle('zz-ei-ok', sx.every(Boolean)); });
+  }
+
+  /* digits that spin into place */
+  function roll(el, txt){
+    if (!MOTION) { el.textContent = txt; return; }
+    var i = 0, tm = setInterval(function(){
+      i++; el.textContent = txt.split('').map(function(c, k){ return k < i || !/\d/.test(c) ? c : Math.floor(Math.random() * 10); }).join('');
+      if (i >= txt.length) clearInterval(tm);
+    }, 35);
+  }
+
+  /* fields filled from the documents are typed in one after another */
+  var typing = [];
+  function typeQueue(ids){
+    if (!MOTION) return;
+    var list = ids.map(function(id){ var el = $(id); return el && el.tagName === 'INPUT' ? [el, el.value] : null; }).filter(Boolean);
+    list.forEach(function(x){ x[0].value = ''; });
+    typing = list;
+    (function next(){
+      var it = typing.shift(); if (!it) { gauge(); return; }
+      var el = it[0], txt = it[1], i = 0, step = Math.max(1, Math.ceil(txt.length / 16));
+      if (el.value) { next(); return; }   /* the customer already typed here */
+      var tm = setInterval(function(){
+        if (el.value.length !== Math.min(i, txt.length) ) { clearInterval(tm); if (!el.value) el.value = txt; next(); return; }
+        i += step; el.value = txt.slice(0, i);
+        if (i >= txt.length) { clearInterval(tm); el.value = txt; if (el.id === 'zzTrn') trnUpdate(); gauge(); setTimeout(next, 90); }
+      }, 28);
+    })();
+  }
+
+  var root;
+  function render(){
+    document.documentElement.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    if (/^#copy=/.test(location.hash)) { lang = 'en'; root.setAttribute('dir', 'ltr'); root.innerHTML = bg() + subView(); subWire(); return; }
+    if (/[?&]sent=1/.test(location.search)) { root.innerHTML = bg() + done(); celebrate(); return; }
+    root.innerHTML = bg() + html();
+    wire();
+  }
+
+  function $(id){ return document.getElementById(id); }
+  function digits(s){ return String(s || '').replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/\D/g, ''); }
+  function setErr(id, msg){
+    var f = $('f-' + id); if (!f) return;
+    if (msg && f.classList.contains('zz-ei-bad')) { f.classList.remove('zz-ei-bad'); void f.offsetWidth; }
+    f.classList.toggle('zz-ei-bad', !!msg);
+    var e = f.querySelector('.zz-ei-er'); if (e) e.textContent = msg || '';
+  }
+  function show(id, on){ var f = $('f-' + id); if (f) f.hidden = !on; }
+
+  function fillAuth(){
+    var t = T[lang], em = $('zzEm').value, sel = $('zzAuth'), cur = sel.value;
+    if (!em || !state.loc) { sel.disabled = true; sel.innerHTML = '<option value="">' + (em ? T[lang].pick : t.pickEm) + '</option>'; show('zzAuthO', false); return; }
+    var list = state.loc === 'Mainland' ? AUTH.mainland[em].map(function(a){ return [a[0], lang === 'ar' ? a[1] : a[0]]; })
+                                         : AUTH.freezone[em].map(function(a){ return [a, a]; });
+    sel.disabled = false;
+    sel.innerHTML = '<option value="">' + t.pick + '</option>' + list.map(function(a){ return '<option value="' + esc(a[0]) + '">' + esc(a[1]) + '</option>'; }).join('')
+      + '<option value="Other">' + t.other + '</option>';
+    if (list.length === 1 && state.loc === 'Mainland') sel.value = list[0][0];
+    else if ([].some.call(sel.options, function(o){ return o.value === cur; })) sel.value = cur;
+    show('zzAuthO', sel.value === 'Other');
+  }
+
+  function trnUpdate(){
+    var d = digits($('zzTrn').value), box = $('zzTinBox');
+    if (d.length === 15) {
+      var tin = d.slice(0, 10);
+      if (!box.classList.contains('on') || $('zzTinShow').getAttribute('data-v') !== tin) { $('zzTinShow').setAttribute('data-v', tin); roll($('zzTinShow'), tin); roll($('zzPeppolShow'), '0235:' + tin); }
+      box.classList.add('on'); setErr('zzTrn', '');
+    } else box.classList.remove('on');
+    return d;
+  }
+
+  function wire(){
+    var t = T[lang], form = $('zzEiForm');
+    [].forEach.call(root.querySelectorAll('.zz-ei-lang button'), function(b){
+      b.addEventListener('click', function(){ if (b.getAttribute('data-l') === lang) return; var keep = snapshot(); lang = b.getAttribute('data-l'); render(); restore(keep); });
+    });
+    [].forEach.call(root.querySelectorAll('[data-loc]'), function(b){
+      b.addEventListener('click', function(){ state.loc = b.getAttribute('data-loc'); segSync(); setErr('zzLocSeg', ''); fillAuth(); });
+    });
+    [].forEach.call(root.querySelectorAll('[data-vat]'), function(b){
+      b.addEventListener('click', function(){ state.vat = b.getAttribute('data-vat'); segSync(); setErr('zzVatSeg', ''); });
+    });
+    [].forEach.call(root.querySelectorAll('[data-phase]'), function(b){
+      b.addEventListener('click', function(){ state.phase = b.getAttribute('data-phase'); segSync(); setErr('zzPhaseSeg', ''); });
+    });
+    $('zzEm').addEventListener('change', function(){
+      var em = this.value, c = $('zzCity'); setErr('zzEm', '');
+      if (em && (!c.value || c.getAttribute('data-auto') === '1')) { var e = EMIRATES.filter(function(x){ return x[0] === em; })[0]; c.value = lang === 'ar' ? e[1] : e[0]; c.setAttribute('data-auto', '1'); setErr('zzCity', ''); }
+      fillAuth();
+    });
+    $('zzAuth').addEventListener('change', function(){ setErr('zzAuth', ''); show('zzAuthO', this.value === 'Other'); });
+    $('zzCity').addEventListener('input', function(){ this.removeAttribute('data-auto'); });
+    $('zzTrn').addEventListener('input', trnUpdate);
+    $('zzTrn').addEventListener('paste', function(){ var el = this; setTimeout(function(){ el.value = digits(el.value); trnUpdate(); }, 0); });
+    $('zzTrn').addEventListener('blur', function(){ var d = digits(this.value); if (d) this.value = d; trnUpdate(); });
+    $('zzTin').addEventListener('blur', function(){ var d = digits(this.value); if (d) this.value = d; });
+    ['zzName', 'zzLic', 'zzExp', 'zzStreet', 'zzCity', 'zzPo', 'zzPerson', 'zzMob', 'zzMail', 'zzAuthO', 'zzTin'].forEach(function(id){
+      $(id).addEventListener('input', function(){ setErr(id, ''); var f = $('f-' + id); if (f) f.classList.remove('zz-ei-auto'); });
+    });
+    $('zzConf').addEventListener('change', function(){ setErr('zzConf', ''); });
+    /* expiry date: slashes are added while typing, any pasted date is turned into dd/mm/yyyy */
+    var exp = $('zzExp');
+    exp.addEventListener('input', function(e){
+      if (e.inputType && /^delete/.test(e.inputType)) return;
+      var v = this.value;
+      if (/[a-z]|\d{4}[\/\-.]/i.test(v)) return;
+      var d = digits(v).slice(0, 8);
+      this.value = d.length > 4 ? d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4) : d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+    });
+    exp.addEventListener('blur', expCheck);
+    exp.addEventListener('paste', function(){ var el = this; setTimeout(function(){ var n = dateNorm(el.value); if (n) el.value = n; expCheck(); }, 0); });
+    ['zzDocLic', 'zzDocVat'].forEach(function(id){
+      $(id).addEventListener('change', function(){ setErr(id, ''); fileLabel(this); var inp = this, f = inp.files && inp.files[0]; if (f) readDoc(f, id === 'zzDocVat' ? 'vat' : 'lic'); shrink(inp); });
+    });
+    form.addEventListener('submit', submit);
+    segSync();
+    /* animations */
+    form.addEventListener('input', gauge); form.addEventListener('change', gauge); form.addEventListener('click', function(){ setTimeout(gauge, 0); });
+    gauge();
+    var cards = root.querySelectorAll('.zz-ei-rise');
+    if (window.IntersectionObserver && MOTION) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 });
+      [].forEach.call(cards, function(c, i){ c.style.transitionDelay = (i < 2 ? .15 + i * .12 : 0) + 's'; io.observe(c); setTimeout(function(){ c.style.transitionDelay = ''; }, 1500); });
+    } else [].forEach.call(cards, function(c){ c.classList.add('in'); });
+    [].forEach.call(root.querySelectorAll('.zz-ei-phase button'), function(b){
+      b.addEventListener('click', function(e){
+        if (!MOTION) return;
+        var r = b.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height);
+        s.className = 'zz-ei-rip'; s.style.width = s.style.height = d + 'px';
+        s.style.left = ((e.clientX || r.left + r.width / 2) - r.left - d / 2) + 'px'; s.style.top = ((e.clientY || r.top + r.height / 2) - r.top - d / 2) + 'px';
+        b.appendChild(s); setTimeout(function(){ s.remove(); }, 700);
+      });
+    });
+    [].forEach.call(root.querySelectorAll('[data-tab]'), function(b){
+      b.addEventListener('click', function(){
+        tab = b.getAttribute('data-tab');
+        [].forEach.call(root.querySelectorAll('[data-tab]'), function(x){ x.setAttribute('aria-selected', x === b); });
+        $('zzPanUs').hidden = tab !== 'ours'; $('zzPanSend').hidden = tab !== 'send';
+        $('zzH1').textContent = tab === 'ours' ? t.h1Us : t.h1; $('zzLead').textContent = tab === 'ours' ? t.leadUs : t.lead;
+      });
+    });
+    function copy(txt, btn){
+      var ok = function(){ if (!btn) return; var o = btn.textContent; btn.textContent = t.copied; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = o; btn.classList.remove('ok'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function(){ legacy(txt); ok(); });
+      else { legacy(txt); ok(); }
+    }
+    function legacy(txt){ var a = document.createElement('textarea'); a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) {} a.remove(); }
+    [].forEach.call(root.querySelectorAll('[data-cp]'), function(b){ b.addEventListener('click', function(){ copy(US[+b.getAttribute('data-cp')][2], b); }); });
+    $('zzCopyAll').addEventListener('click', function(){ copy(US.map(function(u){ return u[0] + ': ' + u[2]; }).join('\n'), this); });
+    var view = $('zzView');
+    [].forEach.call(root.querySelectorAll('[data-doc]'), function(b){
+      b.addEventListener('click', function(){ var u = FILES + b.getAttribute('data-doc'); view.querySelector('img').src = u; view.querySelector('img').alt = b.querySelector('span').textContent; $('zzViewOpen').href = u; view.classList.add('on'); $('zzViewClose').focus(); });
+    });
+    var shut = function(){ view.classList.remove('on'); };
+    $('zzViewClose').addEventListener('click', shut);
+    view.addEventListener('click', function(e){ if (e.target === view) shut(); });
+    view.addEventListener('keydown', function(e){ if (e.key === 'Escape') shut(); });
+  }
+
+  function segSync(){
+    [].forEach.call(root.querySelectorAll('[data-loc]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-loc') === state.loc); });
+    [].forEach.call(root.querySelectorAll('[data-vat]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-vat') === state.vat); });
+    [].forEach.call(root.querySelectorAll('[data-phase]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-phase') === state.phase); });
+    [['zzLocQ', state.loc, 'Free Zone'], ['zzVatQ', state.vat, 'No']].forEach(function(x){
+      var sg = root.querySelector('[aria-labelledby="' + x[0] + '"]'); if (!sg) return;
+      sg.classList.toggle('on', !!x[1]); sg.classList.toggle('r', x[1] === x[2]);
+    });
+    show('zzTrn', state.vat === 'Yes'); show('zzTin', state.vat === 'No');
+    if (state.vat !== 'Yes') $('zzTinBox').classList.remove('on'); else trnUpdate();
+  }
+
+  function fileLabel(input){
+    var drop = input.parentNode, span = drop.querySelector('span'), f = input.files && input.files[0];
+    drop.classList.toggle('has', !!f);
+    span.textContent = f ? f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB' : T[lang].drop;
+  }
+
+  /* ===== read the uploaded documents and fill the form =====
+     PDFs are read with PDF.js; photos and scanned PDFs with Tesseract (text recognition in the browser).
+     Both load only when someone uploads a file. Nothing leaves the browser until the form is sent. */
+  var LIB = {
+    pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+    pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+    ocr: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+    ocrWorker: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+    ocrCore: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+    ocrLang: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int'
+  };
+  var loaded = {};
+  function load(src){
+    if (!loaded[src]) loaded[src] = new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    return loaded[src];
+  }
+  var jobs = 0, texts = { lic: '', vat: '' };
+  function scanMsg(html, cls){ var el = $('zzScan'); if (!el) return; el.hidden = false; el.className = 'zz-ei-scan' + (cls ? ' ' + cls : ''); el.innerHTML = html; }
+  function progress(p){ var i = $('zzScan') && $('zzScan').querySelector('.zz-ei-bar i'); if (i) i.style.width = Math.round(p * 100) + '%'; }
+
+  function readDoc(file, kind){
+    var t = T[lang]; jobs++;
+    var drop = $(kind === 'vat' ? 'zzDocVat' : 'zzDocLic').parentNode; drop.classList.add('scan');
+    scanMsg('<p><i class="zz-ei-spin"></i>' + t.reading + '</p><div class="zz-ei-bar"><i></i></div>');
+    textOf(file).then(function(txt){ texts[kind] = txt || ''; }, function(){ texts[kind] = ''; }).then(function(){
+      drop.classList.remove('scan');
+      if (--jobs > 0) return;
+      var n = autofill(texts.lic, texts.vat);
+      gauge();
+      scanMsg('<p>' + (n ? t.filledN(n) : t.filledNone) + '</p>', n ? 'ok' : '');
+    });
+  }
+
+  function textOf(file){
+    if (/pdf/i.test(file.type) || /\.pdf$/i.test(file.name)) return pdfText(file);
+    if (/^image\//.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name)) return imageToCanvas(file).then(ocr);
+    return Promise.resolve('');
+  }
+  function pdfText(file){
+    return load(LIB.pdf).then(function(){
+      var lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = LIB.pdfWorker;
+      return file.arrayBuffer().then(function(buf){ return lib.getDocument({ data: buf }).promise; });
+    }).then(function(pdf){
+      var pages = [], n = Math.min(pdf.numPages, 2);
+      for (var i = 1; i <= n; i++) pages.push(pdf.getPage(i));
+      return Promise.all(pages).then(function(ps){
+        return Promise.all(ps.map(function(p){ return p.getTextContent().then(linesOf); })).then(function(all){
+          var txt = all.join('\n');
+          if (txt.replace(/\s/g, '').length > 60) { progress(1); return txt; }
+          /* a scanned PDF: draw the first page and recognise it */
+          var vp = ps[0].getViewport({ scale: 2 }), c = document.createElement('canvas');
+          c.width = vp.width; c.height = vp.height;
+          return ps[0].render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function(){ return ocr(c); });
+        });
+      });
+    });
+  }
+  /* PDF text comes in pieces: put pieces on the same line back together, top to bottom */
+  function linesOf(tc){
+    var rows = [];
+    tc.items.forEach(function(it){
+      if (!it.str || !it.str.trim()) return;
+      var y = Math.round(it.transform[5] / 3), x = it.transform[4], row = null;
+      for (var i = 0; i < rows.length; i++) if (Math.abs(rows[i].y - y) <= 1) { row = rows[i]; break; }
+      if (!row) { row = { y: y, parts: [] }; rows.push(row); }
+      row.parts.push({ x: x, s: it.str });
+    });
+    rows.sort(function(a, b){ return b.y - a.y; });
+    return rows.map(function(r){ r.parts.sort(function(a, b){ return a.x - b.x; }); return r.parts.map(function(p){ return p.s; }).join('  '); }).join('\n');
+  }
+  function imageToCanvas(file){
+    return new Promise(function(ok, no){
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var k = Math.min(1, 2200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); no(); };
+      img.src = url;
+    });
+  }
+  function ocr(canvas){
+    return load(LIB.ocr).then(function(){
+      return window.Tesseract.recognize(canvas, 'eng', {
+        workerPath: LIB.ocrWorker, corePath: LIB.ocrCore, langPath: LIB.ocrLang,
+        logger: function(m){ if (m.status === 'recognizing text') progress(m.progress); }
+      });
+    }).then(function(r){ return (r && r.data && r.data.text) || ''; });
+  }
+
+  /* which licensing authority, from words on the licence: [pattern, emirate, location, name in our list] */
+  var AUTH_FIND = [
+    [/jebel\s*ali\s*free|jafza/i, 'Dubai', 'Free Zone', 'Jebel Ali Free Zone (JAFZA)'],
+    [/multi\s*commodities|\bdmcc\b/i, 'Dubai', 'Free Zone', 'Dubai Multi Commodities Centre (DMCC)'],
+    [/airport\s*free\s*zone|\bdafz/i, 'Dubai', 'Free Zone', 'Dubai Airport Free Zone (DAFZ)'],
+    [/dubai\s*south/i, 'Dubai', 'Free Zone', 'Dubai South Free Zone'],
+    [/silicon\s*oasis|\bdtec\b|\bdsoa\b/i, 'Dubai', 'Free Zone', 'Dubai Silicon Oasis (DTEC)'],
+    [/international\s*free\s*zone\s*authority|\bifza\b/i, 'Dubai', 'Free Zone', 'International Free Zone Authority (IFZA)'],
+    [/meydan/i, 'Dubai', 'Free Zone', 'Meydan Free Zone'],
+    [/dubai\s*development\s*authority|internet\s*city|media\s*city|knowledge\s*park|tecom/i, 'Dubai', 'Free Zone', 'Dubai Development Authority (Internet City, Media City, Knowledge Park and others)'],
+    [/commercity/i, 'Dubai', 'Free Zone', 'Dubai CommerCity'],
+    [/healthcare\s*city/i, 'Dubai', 'Free Zone', 'Dubai Healthcare City Authority'],
+    [/world\s*trade\s*cent/i, 'Dubai', 'Free Zone', 'Dubai World Trade Centre Authority'],
+    [/\bdifc\b|international\s*financial\s*cent/i, 'Dubai', 'Free Zone', 'Dubai International Financial Centre (DIFC)'],
+    [/maritime\s*city/i, 'Dubai', 'Free Zone', 'Dubai Maritime City'],
+    [/\badgm\b|abu\s*dhabi\s*global\s*market/i, 'Abu Dhabi', 'Free Zone', 'Abu Dhabi Global Market (ADGM)'],
+    [/kezad|khalifa\s*economic\s*zones?/i, 'Abu Dhabi', 'Free Zone', 'Khalifa Economic Zones Abu Dhabi (KEZAD)'],
+    [/masdar/i, 'Abu Dhabi', 'Free Zone', 'Masdar City Free Zone'],
+    [/twofour54/i, 'Abu Dhabi', 'Free Zone', 'twofour54'],
+    [/abu\s*dhabi\s*airports?\s*free/i, 'Abu Dhabi', 'Free Zone', 'Abu Dhabi Airports Free Zone'],
+    [/saif\s*zone|sharjah\s*airport\s*international\s*free/i, 'Sharjah', 'Free Zone', 'Sharjah Airport International Free Zone (SAIF Zone)'],
+    [/hamriyah/i, 'Sharjah', 'Free Zone', 'Hamriyah Free Zone'],
+    [/\bshams\b|sharjah\s*media\s*city/i, 'Sharjah', 'Free Zone', 'Sharjah Media City (Shams)'],
+    [/publishing\s*city/i, 'Sharjah', 'Free Zone', 'Sharjah Publishing City Free Zone'],
+    [/research,?\s*technology\s*and\s*innovation/i, 'Sharjah', 'Free Zone', 'Sharjah Research, Technology and Innovation Park'],
+    [/ajman\s*free\s*zone/i, 'Ajman', 'Free Zone', 'Ajman Free Zone'],
+    [/ajman\s*media\s*city/i, 'Ajman', 'Free Zone', 'Ajman Media City Free Zone'],
+    [/umm\s*al\s*quwain\s*free\s*trade|uaq\s*ftz/i, 'Umm Al Quwain', 'Free Zone', 'Umm Al Quwain Free Trade Zone'],
+    [/rakez|ras\s*al\s*khaimah\s*economic\s*zone/i, 'Ras Al Khaimah', 'Free Zone', 'Ras Al Khaimah Economic Zone (RAKEZ)'],
+    [/fujairah\s*free\s*zone/i, 'Fujairah', 'Free Zone', 'Fujairah Free Zone'],
+    [/creative\s*city/i, 'Fujairah', 'Free Zone', 'Creative City Fujairah'],
+    [/economy\s*(and|&)\s*tourism|dubai\s*economy|department\s*of\s*economic\s*development[\s\S]{0,40}dubai|dubai[\s\S]{0,40}department\s*of\s*economic|\bdubai\s*ded\b/i, 'Dubai', 'Mainland', 'Department of Economy and Tourism (DET, formerly DED)'],
+    [/abu\s*dhabi[\s\S]{0,40}economic\s*development|\badded\b/i, 'Abu Dhabi', 'Mainland', 'Abu Dhabi Department of Economic Development (ADDED)'],
+    [/sharjah[\s\S]{0,40}economic\s*development|\bsedd\b/i, 'Sharjah', 'Mainland', 'Sharjah Economic Development Department (SEDD)'],
+    [/ajman[\s\S]{0,40}economic\s*development/i, 'Ajman', 'Mainland', 'Ajman Department of Economic Development'],
+    [/umm\s*al\s*quwain[\s\S]{0,40}economic\s*development/i, 'Umm Al Quwain', 'Mainland', 'Umm Al Quwain Department of Economic Development'],
+    [/ras\s*al\s*khaimah[\s\S]{0,40}economic\s*development|rak\s*ded/i, 'Ras Al Khaimah', 'Mainland', 'Ras Al Khaimah Department of Economic Development (RAK DED)'],
+    [/fujairah[\s\S]{0,40}(industry\s*and\s*economy|economic)/i, 'Fujairah', 'Mainland', 'Fujairah Department of Industry and Economy']
+  ];
+
+  function clean(s){ return String(s || '').replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/[|_]+/g, ' ').replace(/[ \t]+/g, ' ').trim(); }
+  /* the value after a label: on the same line, or on the next line */
+  function after(txt, re, ok){
+    var lines = txt.split(/\n/).map(clean);
+    for (var i = 0; i < lines.length; i++) {
+      var m = lines[i].match(re); if (!m) continue;
+      var rest = clean(lines[i].slice(m.index + m[0].length).replace(/^[\s:.\-–~/|]+/, ''));
+      rest = rest.replace(/\s{2,}.*$/, '').replace(/[\u0600-\u06FF].*$/, '').trim();
+      if (rest && (!ok || ok(rest))) return rest;
+      var nx = clean((lines[i + 1] || '').replace(/[\u0600-\u06FF].*$/, '').replace(/^[\s:.\-–~/|]+/, ''));
+      if (nx && (!ok || ok(nx))) return nx;
+    }
+    return '';
+  }
+  /* an address may run onto the next line; drop letters that are misread Arabic at the end of a line */
+  function tidy(line){
+    var w = line.split(' ');
+    while (w.length > 1 && (/^[a-z]+\W*$/.test(w[w.length - 1]) || (w[w.length - 1].replace(/\W/g, '').length <= 3 && !/^\d+,?$/.test(w[w.length - 1])))) w.pop();
+    return w.join(' ');
+  }
+  function address(txt, ok){
+    var lines = txt.split(/\n/).map(clean), re = /ad+ress(\s*(and|&)\s*con\w*(\s*details?)?)?/i;
+    for (var i = 0; i < lines.length; i++) {
+      var m = lines[i].match(re); if (!m) continue;
+      var parts = [], rest = clean(lines[i].slice(m.index + m[0].length).replace(/^[\s:.\-–~/|]+/, '').replace(/[\u0600-\u06FF].*$/, ''));
+      if (rest && ok(rest)) parts.push(tidy(rest));
+      for (var k = i + 1; k < Math.min(lines.length, i + 3); k++) {
+        var nx = clean(lines[k].replace(/[\u0600-\u06FF].*$/, ''));
+        if (!nx || !ok(nx) || /^(effective|tax|first|vat|start|licen|issue|expiry|phone|tel)\b/i.test(nx) || /^\+?\d[\d\s-]{7,}$/.test(nx)) break;
+        if (!parts.length || /,|\b(dubai|abu dhabi|sharjah|ajman|umm al quwain|ras al khaimah|fujairah|industrial|area|street|road|building)\b/i.test(nx)) parts.push(tidy(nx)); else break;
+        if (parts.length >= 2) break;
+      }
+      if (parts.length) return parts.join(' ');
+    }
+    return '';
+  }
+  /* any date (31/12/2027, 31-12-2027, 2027-12-31, 31 Dec 2027) → dd/mm/yyyy, or '' if it is not a real date */
+  var MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  function dateParts(str){
+    str = clean(str);
+    var c = [
+      [/(\d{4})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{1,2})/, 1, 2, 0],
+      [/(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4})/, 3, 2, 1],
+      [/(\d{1,2})[\s\-.\/]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s\-.,\/]*(\d{4})/i, 3, 2, 1],
+      [/^\s*(\d{2})(\d{2})(\d{4})\s*$/, 3, 2, 1]
+    ].map(function(x){ var m = str.match(x[0]); return m ? { m: m, y: +m[x[1]], mo: isNaN(+m[x[2]]) ? MON[m[x[2]].toLowerCase()] : +m[x[2]], d: +m[x[3] || 3] } : null; })
+     .filter(Boolean).sort(function(a, b){ return a.m.index - b.m.index; });
+    if (!c.length) return null;
+    var m = c[0].m, d = c[0].d, mo = c[0].mo, y = c[0].y;
+    var dt = new Date(y, mo - 1, d);
+    if (y < 1990 || y > 2100 || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return { d: d, m: mo, y: y, t: dt.getTime(), at: m.index };
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function dateNorm(str){ var p = dateParts(str); return p ? pad(p.d) + '/' + pad(p.m) + '/' + p.y : ''; }
+  function expCheck(){
+    var el = $('zzExp'), v = el.value.trim(), t = T[lang], help = $('zzExp-h');
+    if (!v) return;
+    var p = dateParts(v);
+    if (!p) { setErr('zzExp', t.expBad); return; }
+    el.value = pad(p.d) + '/' + pad(p.m) + '/' + p.y; setErr('zzExp', '');
+    var f = $('f-zzExp'), old = p.t < Date.now() - 864e5, note = f.querySelector('.zz-ei-warn');
+    if (old && !note) { note = document.createElement('p'); note.className = 'zz-ei-help zz-ei-warn'; note.style.color = '#F2B705'; f.insertBefore(note, f.querySelector('.zz-ei-er')); }
+    if (note) { note.textContent = old ? t.expOld : ''; note.hidden = !old; }
+  }
+  /* the expiry date on a licence: the date after an "expiry" label, else the latest date on it */
+  function findExpiry(txt){
+    if (!txt) return '';
+    var lines = txt.split(/\n/).map(clean), re = /(expiry|expiration|expires|exp\.?)\s*(date)?|valid\s*(until|till|up\s*to|to)|date\s*of\s*expiry/i;
+    var all = function(line){ var out = [], rest = line, off = 0, p; while (rest && (p = dateParts(rest))) { out.push(p); var cut = rest.slice(p.at).search(/\d{4}/); rest = rest.slice(p.at + cut + 4); } return out; };
+    for (var i = 0; i < lines.length; i++) {
+      var m = lines[i].match(re); if (!m) continue;
+      var after = all(lines[i].slice(m.index + m[0].length));
+      if (after.length) return pad(after[0].d) + '/' + pad(after[0].m) + '/' + after[0].y;
+      var nx = all(lines[i + 1] || '');
+      if (nx.length) {
+        var before = lines[i].slice(0, m.index), k = /issue|start|from/i.test(before) && nx.length > 1 ? 1 : 0;   /* "Issue Date  Expiry Date" header with both dates below */
+        return pad(nx[k].d) + '/' + pad(nx[k].m) + '/' + nx[k].y;
+      }
+    }
+    var best = null;
+    lines.forEach(function(l){ all(l).forEach(function(p){ if (!best || p.t > best.t) best = p; }); });
+    return best && best.y >= new Date().getFullYear() - 1 ? pad(best.d) + '/' + pad(best.m) + '/' + best.y : '';
+  }
+
+  function guess(lic, vat){
+    var all = lic + '\n' + vat, g = {};
+    /* TRN: 15 digits, starting 100; prefer the one next to its label */
+    var flat = clean(all).replace(/(\d)[\s-](?=\d)/g, '$1');
+    var m = flat.match(/(?:TRN|Tax\s*Registration\s*(?:Number|No\.?))\D{0,40}(1\d{14})(?!\d)/i) || flat.match(/(?:^|\D)(100\d{12})(?!\d)/);
+    if (m) g.trn = m[1];
+    /* company legal name */
+    var nm = after(vat, /legal\s*name(\s*of\s*(the\s*)?entity)?(\s*\(?\s*english\s*\)?)?/i, function(v){ return /[a-z]{2}/i.test(v) && v.length > 2 && !/arabic|legal\s*name|entity/i.test(v); })
+          || after(lic, /(company|legal|trade)\s*name(\s*\(?\s*english\s*\)?)?/i, function(v){ return /[a-z]{2}/i.test(v) && v.length > 2; });
+    if (nm) {
+      nm = nm.replace(/([A-Z])(L\.L\.C|LLC|FZE|FZCO)\b/, '$1 $2');
+      nm = nm.split(/\s\(/)[0];
+      var suf = nm.match(/^[\s\S]*\b(L\.?\s?L\.?\s?C\.?|LLC|FZE|FZCO|FZ-?LLC|EST\.?|ESTABLISHMENT|PJSC|PSC|LTD\.?|LIMITED)(?![A-Z])/i);
+      g.name = (suf ? suf[0] : nm.split(/\s\(|\s{2,}/)[0]).replace(/[^\w&.,'()\- ]+$/, '').trim();
+    }
+    /* trade licence number */
+    var ln = after(lic || all, /(licen[cs]e|license)\s*(no|number|#)\.?/i, function(v){ return /\d{3,}/.test(v) && v.length < 30; });
+    if (ln) g.lic = (ln.match(/[A-Z0-9][A-Z0-9\-\/]*\d[A-Z0-9\-\/]*/i) || [''])[0];
+    /* licensing authority */
+    var src = lic || all;
+    for (var i = 0; i < AUTH_FIND.length; i++) if (AUTH_FIND[i][0].test(src)) { g.em = AUTH_FIND[i][1]; g.loc = AUTH_FIND[i][2]; g.auth = AUTH_FIND[i][3]; break; }
+    /* address and PO Box */
+    var po = clean(all).match(/P\.?\s*O\.?\s*Box\s*(?:No\.?)?\s*[:#.\-]?\s*(\d{2,7})/i);
+    if (po) g.po = po[1];
+    var isAd = function(v){ return /[a-z]{3}/i.test(v) && !/^(phone|tel|mobile|fax|e-?mail|website)/i.test(v); };
+    var ad = address(vat, isAd) || address(lic, isAd);
+    if (ad) {
+      ad = ad.replace(/P\.?\s*O\.?\s*Box\s*[:#.\-]?\s*\d+[,\s]*/i, '').replace(/[,\s]+$/, '').trim();
+      var seen = {};
+      ad = ad.split(/\s*,\s*/).filter(function(p){ var k = p.toLowerCase(); if (!p || seen[k]) return false; seen[k] = 1; return true; }).join(', ');
+      if (ad.length > 3) g.street = ad;
+    }
+    if (!g.em) EMIRATES.forEach(function(e){ if (!g.em && new RegExp('\\b' + e[0].replace(/ /g, '\\s*') + '\\b', 'i').test(ad || all)) g.em = e[0]; });
+    if (g.em) g.city = g.em;
+    g.exp = findExpiry(lic);
+    return g;
+  }
+  function mark(id){ var f = $('f-' + id); if (f) { f.classList.add('zz-ei-auto'); setErr(id, ''); } }
+  function put(id, v){ var el = $(id); if (!el || !v || el.value.trim()) return 0; el.value = v; mark(id); return 1; }
+  function autofill(lic, vat){
+    var g = guess(lic || '', vat || ''), n = 0;
+    n += put('zzName', g.name);
+    if (g.loc && !state.loc) { state.loc = g.loc; n++; }
+    if (g.em && !$('zzEm').value) { $('zzEm').value = g.em; mark('zzEm'); n++; }
+    segSync(); fillAuth();
+    if (g.auth && !$('zzAuth').value) { $('zzAuth').value = g.auth; if ($('zzAuth').value === g.auth) { mark('zzAuth'); n++; } }
+    n += put('zzLic', g.lic);
+    if (put('zzExp', g.exp)) { n++; setTimeout(expCheck, 0); }
+    if (g.trn) { if (!state.vat) state.vat = 'Yes'; segSync(); if (state.vat === 'Yes' && put('zzTrn', g.trn)) { n++; trnUpdate(); } }
+    n += put('zzStreet', g.street);
+    if (g.city) { var c = $('zzCity'); if (!c.value.trim() || c.getAttribute('data-auto') === '1') { var e = EMIRATES.filter(function(x){ return x[0] === g.city; })[0]; c.value = lang === 'ar' ? e[1] : e[0]; c.removeAttribute('data-auto'); mark('zzCity'); n++; } }
+    n += put('zzPo', g.po);
+    typeQueue(['zzName', 'zzLic', 'zzExp', 'zzTrn', 'zzStreet', 'zzCity', 'zzPo'].filter(function(id){ var f = $('f-' + id); return f && f.classList.contains('zz-ei-auto') && !f.hidden; }));
+    return n;
+  }
+  window.__zzEiGuess = guess;   /* for testing */
+
+  /* large photos are made smaller in the browser, so the form stays under the 10 MB limit */
+  function shrink(input){
+    var f = input.files && input.files[0];
+    if (!f || !/^image\/(jpeg|png|webp)/.test(f.type) || f.size < 1.2 * 1048576 || !window.DataTransfer) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function(){
+      var k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(b){
+        if (!b || b.size >= f.size) return;
+        try { var dt = new DataTransfer(); dt.items.add(new File([b], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })); input.files = dt.files; fileLabel(input); } catch (e) {}
+      }, 'image/jpeg', 0.82);
+    };
+    img.src = url;
+  }
+
+  function snapshot(){
+    var k = {}; ['zzName', 'zzEm', 'zzAuth', 'zzAuthO', 'zzLic', 'zzExp', 'zzTrn', 'zzTin', 'zzStreet', 'zzCity', 'zzPo', 'zzPerson', 'zzMob', 'zzMail'].forEach(function(id){ var el = $(id); if (el) k[id] = el.value; });
+    return k;
+  }
+  function restore(k){
+    segSync();
+    if (k.zzEm) { $('zzEm').value = k.zzEm; fillAuth(); }
+    Object.keys(k).forEach(function(id){ if (id !== 'zzEm' && $(id)) $(id).value = k[id]; });
+    if (k.zzAuth) { $('zzAuth').value = k.zzAuth; show('zzAuthO', k.zzAuth === 'Other'); }
+    trnUpdate();
+  }
+
+  /* the email to the accounts team: details in a fixed, easy order, plus a link that opens them with Copy buttons */
+  function emailRows(trn, tin){
+    var v = function(id){ var el = $(id); return el ? el.value.trim() : ''; };
+    var em = v('zzEm'), auth = v('zzAuth') === 'Other' ? v('zzAuthO') : v('zzAuth');
+    var addr = [v('zzStreet'), v('zzCity'), em, 'UAE'].filter(function(x, i, a){ return x && a.indexOf(x) === i; }).join(', ');
+    return [
+      ['Company Name', v('zzName')],
+      ['Company Address', addr],
+      ['PO Box', v('zzPo')],
+      ['TRN', state.vat === 'Yes' ? trn : 'Not VAT registered'],
+      ['TIN', tin || 'Not provided'],
+      ['Peppol ID', tin ? '0235:' + tin : 'Not provided'],
+      ['Issuing Authority', auth],
+      ['Trade Licence Number', v('zzLic')],
+      ['Trade Licence Expiry', v('zzExp')],
+      ['Business Location', state.loc],
+      ['Emirate', em],
+      ['City / Area', v('zzCity')],
+      ['VAT Registered', state.vat],
+      ['E-invoicing Phase', state.phase],
+      ['Contact Person', v('zzPerson')],
+      ['Mobile', v('zzMob')],
+      ['email', v('zzMail')]
+    ];
+  }
+  function b64(str){ return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64(str){ str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
+  var lastRows = [], lastLink = '';
+  function emailOrder(trn, tin){
+    var form = $('zzEiForm'), rows = emailRows(trn, tin), old = $('zzOut'); if (old) old.remove();
+    var link = PAGE + '#copy=' + b64(JSON.stringify(rows));
+    rows = [['COPY BUTTONS - tap this link', link]].concat(rows, [['Form Language', lang === 'ar' ? 'Arabic' : 'English']]);
+    /* the original fields step aside; the email lists these hidden copies in this order */
+    [].forEach.call(form.querySelectorAll('[name]'), function(el){
+      if (/^_/.test(el.name) || el.type === 'file' || el.disabled) return;
+      el.disabled = true; el.setAttribute('data-zzoff', '1');
+    });
+    lastRows = rows; lastLink = link;
+    var box = document.createElement('div'); box.id = 'zzOut'; box.hidden = true;
+    rows.forEach(function(r){ var i = document.createElement('input'); i.type = 'hidden'; i.name = r[0].replace(/ /g, '\u00a0'); i.value = r[1] || '—'; box.appendChild(i); });
+    var after = form.querySelector('.zz-ei-hp'); form.insertBefore(box, after.nextSibling);
+  }
+
+  /* the page that opens from "Open with Copy buttons" in the email */
+  function subView(){
+    var rows = [];
+    try { rows = JSON.parse(unb64(location.hash.slice(6))); } catch (e) { rows = []; }
+    if (!rows.length) return '<div class="zz-ei-in"><div class="zz-ei-card"><p>This link is not complete. Please open it again from the email.</p></div></div>';
+    var name = (rows[0] && rows[0][1]) || '';
+    return '<div class="zz-ei-in zz-ei-sub"><div class="zz-ei-top"><div><p class="zz-ei-eb">E-invoicing details received</p><h1>' + esc(name) + '</h1><p class="zz-ei-lead">Tap Copy next to any detail, or copy everything at once.</p></div></div>'
+      + '<section class="zz-ei-card"><div class="zz-ei-us">'
+      + rows.map(function(r, i){ var wide = /Address|Name|Authority/.test(r[0]); var key = /^(TRN|TIN|Peppol ID)$/.test(r[0]);
+          return '<div class="zz-ei-row' + (wide ? ' w' : '') + '"><div><small>' + esc(r[0] === 'email' ? 'Email' : r[0]) + '</small><b' + (key ? ' class="k"' : '') + ' dir="auto">' + esc(r[1] || '—') + '</b></div><button type="button" class="zz-ei-cp" data-i="' + i + '">Copy</button></div>'; }).join('')
+      + '</div><div class="zz-ei-acts"><button type="button" class="zz-ei-btn p" id="zzSubAll">Copy all details</button></div></section></div>';
+  }
+  function subWire(){
+    var rows = []; try { rows = JSON.parse(unb64(location.hash.slice(6))); } catch (e) {}
+    var copy = function(txt, btn){
+      var ok = function(){ var o = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = o; btn.classList.remove('ok'); }, 1500); };
+      var legacy = function(){ var a = document.createElement('textarea'); a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) {} a.remove(); ok(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, legacy); else legacy();
+    };
+    [].forEach.call(root.querySelectorAll('[data-i]'), function(b){ b.addEventListener('click', function(){ copy(rows[+b.getAttribute('data-i')][1], b); }); });
+    var all = $('zzSubAll'); if (all) all.addEventListener('click', function(){ copy(rows.map(function(r){ return (r[0] === 'email' ? 'Email' : r[0]) + ': ' + r[1]; }).join('\n'), all); });
+  }
+
+  function submit(e){
+    var t = T[lang], first = null, bad = function(id, msg){ setErr(id, msg); if (!first) first = $('f-' + id); };
+    var need = function(id){ if (!$(id).value.trim()) bad(id, t.req); };
+    need('zzName');
+    if (!state.loc) bad('zzLocSeg', t.req);
+    need('zzEm');
+    if (!$('zzAuth').value) bad('zzAuth', t.req); else if ($('zzAuth').value === 'Other') need('zzAuthO');
+    need('zzLic');
+    var ex = dateNorm($('zzExp').value);
+    if (!$('zzExp').value.trim()) bad('zzExp', t.req); else if (!ex) bad('zzExp', t.expBad); else $('zzExp').value = ex;
+    if (!state.vat) bad('zzVatSeg', t.req);
+    if (!state.phase) bad('zzPhaseSeg', t.req);
+    var trn = '', tin = '';
+    if (state.vat === 'Yes') {
+      trn = digits($('zzTrn').value);
+      if (!trn) bad('zzTrn', t.req); else if (trn.length !== 15) bad('zzTrn', t.trnBad + trn.length + t.digits); else tin = trn.slice(0, 10);
+    } else if (state.vat === 'No') {
+      tin = digits($('zzTin').value);
+      if (tin && tin.length !== 10) { bad('zzTin', t.tinBad); tin = ''; }
+    }
+    need('zzStreet'); need('zzCity'); need('zzPo'); need('zzPerson');
+    var mob = digits($('zzMob').value); if (!mob) bad('zzMob', t.req); else if (mob.length < 9 || mob.length > 15) bad('zzMob', t.mobBad);
+    var mail = $('zzMail').value.trim(); if (!mail) bad('zzMail', t.req); else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) bad('zzMail', t.emailBad);
+    var files = [['zzDocLic', true], ['zzDocVat', state.vat === 'Yes']], total = 0;
+    files.forEach(function(p){
+      var inp = $(p[0]), f = inp.files && inp.files[0];
+      if (!p[1]) { if (f) { try { inp.value = ''; } catch (x) {} } return; }
+      if (!f) bad(p[0], t.fileReq);
+      else if (!/pdf|jpe?g|png|webp|heic|heif/i.test(f.type + f.name)) bad(p[0], t.fileType);
+      else total += f.size;
+    });
+    if (!first && total > MAX_MB * 1048576) bad('zzDocLic', t.big);
+    if (!$('zzConf').checked) bad('zzConf', t.conf);
+    if (first) {
+      e.preventDefault();
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var foc = first.querySelector('input:not([type=hidden]),select,button'); if (foc) setTimeout(function(){ try { foc.focus({ preventScroll: true }); } catch (x) {} }, 300);
+      return;
+    }
+    /* clean values for the email */
+    if (trn) $('zzTrn').value = trn;
+    if (state.vat === 'No') $('zzTin').value = tin;
+    $('zzLoc').value = state.loc; $('zzVat').value = state.vat; $('zzPhase').value = state.phase;
+    $('zzTinOut').value = tin || 'Not provided';
+    $('zzPeppol').value = tin ? '0235:' + tin : 'Not provided';
+    $('zzEiSubject').value = 'E-invoicing details: ' + $('zzName').value.trim();
+    try {
+      sessionStorage.setItem('zzEiName', $('zzName').value.trim());
+    } catch (x) {}
+    if ($('zzAuth').value !== 'Other') $('zzAuthO').disabled = true;
+    if (state.vat !== 'Yes') $('zzTrn').disabled = true;
+    if (state.vat !== 'No') $('zzTin').disabled = true;
+    if (state.vat === 'No' && !tin) $('zzTin').disabled = true;
+    typing = [];
+    emailOrder(trn, tin);
+    var b = $('zzEiSend'); b.disabled = true; b.textContent = t.sending;
+    sendingShow();
+    if (GOOGLE) { e.preventDefault(); sendGoogle(); }
+  }
+
+  /* send to Google (fast); if Google does not answer, the same form goes to FormSubmit instead */
+  function sendGoogle(){
+    var form = $('zzEiForm'), done = false;
+    var fallback = function(){ if (done) return; done = true; HTMLFormElement.prototype.submit.call(form); };
+    var files = [['Trade licence', 'zzDocLic'], ['VAT certificate', 'zzDocVat']].map(function(x){ var i = $(x[1]); return i && !i.disabled && i.files && i.files[0] ? [x[0], i.files[0]] : null; }).filter(Boolean);
+    Promise.all(files.map(function(x){
+      return new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok({ label: x[0], name: x[1].name, type: x[1].type, data: String(r.result).split(',')[1] }); }; r.onerror = no; r.readAsDataURL(x[1]); });
+    })).then(function(list){
+      var hp = form.querySelector('[name=_honey]');
+      var body = JSON.stringify({ rows: lastRows.slice(1), link: lastLink, files: list, lang: lang, hp: hp ? hp.value : '' });
+      var ctl = window.AbortController ? new AbortController() : null;
+      var tm = setTimeout(function(){ if (ctl) ctl.abort(); fallback(); }, 45000);
+      return fetch(GOOGLE, { method: 'POST', body: body, redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ clearTimeout(tm); if (done) return; if (j && j.ok) { done = true; var ov = $('zzOv'); if (ov && ov._finish) ov._finish(); } else fallback(); });
+    }).catch(fallback);
+  }
+
+  /* place the form under the site header */
+  var tries = 0;
+  (function mount(){
+    if (!document.body) return setTimeout(mount, 50);
+    var nav = document.querySelector('.bk-extendednavigation, .bk-branding');
+    if (!nav && ++tries < 60) return setTimeout(mount, 100);
+    if (document.querySelector('.zz-ei')) return;
+    root = document.createElement('div'); root.className = 'zz-ei';
+    var zone = nav;   /* the top-level header section: the one that sits directly in the page body */
+    while (zone && zone.parentElement && zone.parentElement !== document.body) zone = zone.parentElement;
+    if (zone && zone.parentElement === document.body) document.body.insertBefore(root, zone.nextSibling); else document.body.insertBefore(root, document.body.firstChild);
+    render();
+  })();
+})();
+</script>

@@ -1,0 +1,573 @@
+<!--
+  ZAMZAM FUEL — PASTE 3 of 3 — THE WHOLE NEW HOME PAGE + ANIMATIONS
+  WHERE: Home Page Settings → Scripts tab → HEAD Scripts box
+  HOW:   Ctrl+A → Delete (empty it) → paste ALL of this → Save.
+         Leave the BODY Scripts box on that same tab EMPTY (that box breaks scripts).
+  It automatically: hides the old slideshow, removes the old sections you added before,
+  and builds the new Home page (hero, stats, quote calculator, generator calculator,
+  industries, gallery, FAQ, closing band). Nothing else to delete or add.
+-->
+<link rel="alternate" hreflang="en" href="https://zamzamfuel.ae/">
+<link rel="alternate" hreflang="ar" href="https://zamzamfuel.ae/ar">
+<link rel="alternate" hreflang="x-default" href="https://zamzamfuel.ae/">
+<style id="zz-home-css">
+.zz-home{display:block;width:100%}
+.zz-home-on .bk-responsiveslideshow{display:none !important}
+.zz-home-on .row:not(.zz-head-row):has(.bk-embed){display:none !important}
+/* native Text / Heading widgets added below the new sections (real HTML Google reads instantly) */
+.zz-home ~ .bk-zone .row.row--style-light{border-top:1px solid rgba(255,255,255,.06)}
+.zz-home ~ .bk-zone .row.row--style-light .row__container{max-width:1180px !important;margin:0 auto !important;padding:64px 24px !important;box-sizing:border-box}
+.zz-home ~ .bk-zone .row.row--style-light :is(p,li,span,a,div){font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal !important}
+.zz-home ~ .bk-zone .row.row--style-light :is(p,li){font-size:17px !important;line-height:1.75 !important;color:rgba(232,237,244,.78) !important;max-width:860px}
+.zz-home ~ .bk-zone .row.row--style-light :is(h1,h2,h3){font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;text-transform:uppercase !important;letter-spacing:.01em !important;color:#fff !important;line-height:1.05 !important;margin:0 0 14px !important}
+.zz-home ~ .bk-zone .row.row--style-light h1{font-size:clamp(30px,4.2vw,46px) !important;font-weight:800 !important}
+.zz-home ~ .bk-zone .row.row--style-light :is(h2,h3){font-size:clamp(22px,2.6vw,30px) !important;font-weight:700 !important;margin-top:24px !important}
+.zz-home ~ .bk-zone .row.row--style-light h1::before{content:"";display:block;width:26px;height:3px;background:#F2B705;margin-bottom:16px}
+.zz-home ~ .bk-zone .row.row--style-light :is(div,span,font,td){color:rgba(232,237,244,.82) !important}
+.zz-home ~ .bk-zone .row.row--style-light [class*="body"]{font-size:17px !important;line-height:1.75 !important}
+.zz-home ~ .bk-zone .row.row--style-light :is(h1,h2,h3) *{color:#fff !important}
+.zz-home ~ .bk-zone .row.row--style-light a{color:#F2B705 !important}
+.zz-home-on .zz-nav-x .extendednavigation__item-name{white-space:nowrap}
+.zz-head-row .row__container{min-height:0 !important;height:auto !important;padding-top:14px !important;padding-bottom:14px !important}
+
+.zz-hero{--amber:#F2B705;--fire:#FF7A1A;position:relative;min-height:min(88vh,820px);display:flex;align-items:center;overflow:hidden;color:#fff;box-sizing:border-box;
+margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important;width:auto !important;max-width:none !important;background:#070D18}
+.zz-hero *{box-sizing:border-box;font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal;text-transform:none}
+.row__container:has(.zz-hero){padding-top:0 !important;padding-bottom:0 !important}
+.zz-hero .zz-slides{position:absolute;inset:0}
+.zz-hero .zz-slide{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.zz-hero .zz-slide.on{opacity:1;animation:zzKen 9s ease-out forwards}
+@keyframes zzKen{from{transform:scale(1.04)}to{transform:scale(1.14)}}
+.zz-hero .zz-shade{position:absolute;inset:0;background:
+linear-gradient(90deg,rgba(7,13,24,.95) 0%,rgba(7,13,24,.82) 38%,rgba(7,13,24,.35) 70%,rgba(7,13,24,.2) 100%),
+linear-gradient(0deg,#070D18 0%,rgba(7,13,24,0) 30%),
+radial-gradient(900px 400px at 20% 110%,rgba(255,122,26,.35),transparent 70%)}
+.zz-hero .zz-in{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:110px 24px 90px}
+.zz-hero .zz-eb{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:13px;letter-spacing:.16em !important;text-transform:uppercase !important;color:var(--amber);margin:0 0 18px}
+.zz-hero .zz-eb::before{content:"";width:28px;height:3px;background:var(--amber)}
+.zz-hero h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800;font-size:clamp(42px,7vw,88px);line-height:.95;margin:0 0 20px;text-transform:uppercase !important;letter-spacing:.005em !important;color:#fff;max-width:820px}
+.zz-hero h1 span{font-family:inherit !important;background:linear-gradient(90deg,#F2B705,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zz-hero .zz-lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:rgba(232,237,244,.82);max-width:560px;margin:0 0 32px}
+.zz-hero .zz-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
+.zz-hero .zz-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none !important;transition:transform .15s, box-shadow .2s}
+.zz-hero .zz-btn:hover{transform:translateY(-2px)}
+.zz-hero .zz-p{background:linear-gradient(90deg,#F2B705,#FF9A1F);color:#0B2545 !important;box-shadow:0 12px 40px -10px rgba(255,140,30,.7)}
+.zz-hero .zz-s{background:rgba(255,255,255,.08);color:#fff !important;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.zz-hero .zz-s svg{width:20px;height:20px;fill:#25D366}
+.zz-hero .zz-row{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.zz-hero .zz-price{text-decoration:none !important;color:#fff !important;transition:border-color .2s,transform .15s;display:flex;align-items:center;gap:16px;padding:14px 20px 14px 16px;border-radius:14px;background:rgba(7,13,24,.6);border:1px solid rgba(242,183,5,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 40px -10px rgba(242,183,5,.4)}
+.zz-hero a.zz-price:hover{border-color:#F2B705;transform:translateY(-2px)}
+.zz-hero .zz-gr .zz-st{color:var(--amber);font-size:14px;letter-spacing:.08em !important;margin-right:6px}
+html.zz-ar .zz-hero .zz-gr .zz-st{margin-right:0;margin-left:6px}
+.zz-hero .zz-dot{width:10px;height:10px;border-radius:50%;background:#2EE27A;box-shadow:0 0 0 0 rgba(46,226,122,.6);animation:zzLive 2s infinite;flex:none}
+@keyframes zzLive{0%{box-shadow:0 0 0 0 rgba(46,226,122,.6)}70%{box-shadow:0 0 0 10px rgba(46,226,122,0)}100%{box-shadow:0 0 0 0 rgba(46,226,122,0)}}
+.zz-hero .zz-pl{font-size:12.5px;color:rgba(232,237,244,.7);text-transform:uppercase !important;letter-spacing:.1em !important;line-height:1.3}
+.zz-hero .zz-pv{font-family:'Barlow Condensed',sans-serif !important;font-weight:800;font-size:30px;line-height:1;color:#fff}
+.zz-hero .zz-pv small{font-family:inherit !important;font-size:15px;color:var(--amber);font-weight:700}
+.zz-hero .zz-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zz-hero .zz-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:500;color:rgba(255,255,255,.9)}
+.zz-hero .zz-chip svg{width:15px;height:15px;fill:none;stroke:var(--amber);stroke-width:2.6}
+.zz-hero .zz-bars{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;z-index:2;display:flex;gap:6px}
+.zz-hero .zz-bars button{width:28px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.25);padding:0;cursor:pointer}
+.zz-hero .zz-bars button.on{background:var(--amber)}
+.zz-hero .zz-anim{opacity:0;transform:translateY(18px);animation:zzUp .8s ease forwards}
+@keyframes zzUp{to{opacity:1;transform:none}}
+@media (max-width:640px){
+.zz-hero{min-height:auto}
+.zz-hero .zz-in{padding:72px 16px 64px}
+.zz-hero .zz-shade{background:linear-gradient(0deg,#070D18 0%,rgba(7,13,24,.88) 45%,rgba(7,13,24,.55) 100%)}
+.zz-hero .zz-btn{width:100%;justify-content:center}
+.zz-hero .zz-price{width:100%}
+.zz-hero .zz-bars{display:none}
+}
+@media (prefers-reduced-motion:reduce){.zz-hero .zz-slide.on{animation:none}.zz-hero .zz-anim{animation:none;opacity:1;transform:none}.zz-hero .zz-dot{animation:none}}
+.zz-stats{--navy:#0B2545;--deep:#06172E;--amber:#F2B705;font-family:'Barlow',system-ui,sans-serif;background:
+linear-gradient(135deg,var(--deep) 0%,var(--navy) 60%,#123a68 100%);color:#fff;padding:56px 24px;position:relative;overflow:hidden;box-sizing:border-box}
+.zz-stats *{box-sizing:border-box}
+.zz-stats::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.025) 22px 44px);pointer-events:none}
+.zz-stats .zz-in{max-width:1180px;margin:0 auto;position:relative}
+.zz-stats .zz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--amber);margin:0 0 10px}
+.zz-stats .zz-eyebrow::before{content:"";width:26px;height:3px;background:var(--amber)}
+.zz-stats h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 36px;max-width:760px;color:#fff;text-transform:uppercase;letter-spacing:.01em}
+.zz-stats h2 span{color:var(--amber)}
+.zz-stats .zz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.zz-stats .zz-s{padding:26px 22px 8px;border-left:1px solid rgba(255,255,255,.14)}
+.zz-stats .zz-s:first-child{border-left:0;padding-left:0}
+.zz-stats .zz-n{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(44px,5.4vw,64px);line-height:1;color:#fff;display:flex;align-items:baseline;gap:4px}
+.zz-stats .zz-n small{font-size:.45em;color:var(--amber);font-weight:700}
+.zz-stats .zz-l{margin-top:8px;font-size:15px;color:rgba(255,255,255,.75);line-height:1.4}
+.zz-stats .zz-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.zz-stats .zz-b{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;background:rgba(255,255,255,.04)}
+.zz-stats .zz-b svg{width:16px;height:16px;fill:none;stroke:var(--amber);stroke-width:2.4}
+@media (max-width:820px){
+.zz-stats .zz-grid{grid-template-columns:1fr 1fr}
+.zz-stats .zz-s{padding:22px 16px 18px}
+.zz-stats .zz-s:nth-child(odd){border-left:0;padding-left:0}
+.zz-stats .zz-s:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+}
+.zz-q{--navy:#0B2545;--deep:#06172E;--amber:#F2B705;--amber-d:#D9A300;--line:#D8E0EA;--soft:#F3F6FA;--ink:#0D1B2A;--mute:#5B6B7F;font-family:'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--soft);padding:64px 24px;box-sizing:border-box;scroll-margin-top:80px}.zz-q *{box-sizing:border-box}.zz-q .zz-in{max-width:1180px;margin:0 auto}.zz-q .zz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#A87E00;margin:0 0 10px}.zz-q .zz-eyebrow::before{content:"";width:26px;height:3px;background:var(--amber)}.zz-q h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px;text-transform:uppercase;color:var(--navy)}.zz-q .zz-sub{font-size:17px;color:var(--mute);margin:0 0 32px;max-width:640px;line-height:1.5}.zz-q .zz-wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}.zz-q .zz-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}.zz-q label,.zz-q .zz-lab{display:block;font-weight:600;font-size:14px;margin:0 0 8px;color:var(--navy)}.zz-q .zz-f{margin-bottom:22px}.zz-q .zz-qty{display:flex;align-items:center;gap:12px}.zz-q .zz-qty input[type=number]{flex:1;min-width:0;font:700 28px/1 'Barlow Condensed',sans-serif;color:var(--navy);border:2px solid var(--line);border-radius:10px;padding:12px 14px;outline:none;transition:border-color .2s}.zz-q .zz-qty input[type=number]:focus{border-color:var(--amber)}.zz-q .zz-seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px;flex:none}.zz-q .zz-seg button{border:0;background:transparent;font:600 14px 'Barlow',sans-serif;padding:10px 14px;border-radius:7px;cursor:pointer;color:var(--mute)}.zz-q .zz-seg button[aria-pressed=true]{background:var(--navy);color:#fff}.zz-q input[type=range]{width:100%;margin-top:14px;accent-color:var(--amber)}.zz-q .zz-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.zz-q .zz-presets button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:500 13px 'Barlow',sans-serif;cursor:pointer;color:var(--ink)}.zz-q .zz-presets button:hover{border-color:var(--amber)}.zz-q .zz-chips{display:flex;flex-wrap:wrap;gap:8px}.zz-q .zz-chips button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font:600 14px 'Barlow',sans-serif;cursor:pointer;color:var(--ink);transition:all .15s}.zz-q .zz-chips button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}.zz-q .zz-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.zz-q select,.zz-q input[type=text],.zz-q input[type=tel],.zz-q input[type=date]{width:100%;font:500 16px 'Barlow',sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;outline:none}.zz-q select:focus,.zz-q input:focus{border-color:var(--amber)}.zz-q .zz-sum{background:linear-gradient(160deg,var(--deep),var(--navy));color:#fff;border:0;position:sticky;top:90px}.zz-q .zz-sum h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 18px;color:var(--amber)}.zz-q .zz-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:15px;color:rgba(255,255,255,.8)}.zz-q .zz-line b{color:#fff;font-weight:600}.zz-q .zz-total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 6px}.zz-q .zz-total span{font-size:15px;color:rgba(255,255,255,.8)}.zz-q .zz-total b{font:800 40px/1 'Barlow Condensed',sans-serif;color:#fff}.zz-q .zz-note{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.5;margin:0 0 20px}.zz-q .zz-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:10px;padding:16px;font:700 17px 'Barlow',sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}.zz-q .zz-btn:hover{transform:translateY(-1px)}.zz-q .zz-wa{background:#25D366;color:#fff}.zz-q .zz-wa:hover{background:#1fbe5b}.zz-q .zz-call{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);margin-top:10px;font-size:15px;padding:13px}.zz-q .zz-btn svg{width:22px;height:22px;fill:currentColor}.zz-q .zz-warn{display:none;margin:10px 0 0;font-size:13px;color:#FFD166}.zz-q .zz-err{border-color:#D62828 !important}.zz-q .zz-rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.zz-q .zz-rin{position:relative;flex:1;min-width:160px}.zz-q .zz-rin span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px;color:#8A9AB0;pointer-events:none}.zz-q .zz-rin input[type=text]{padding-left:52px;font-size:20px;font-weight:700}.zz-q .zz-help{font-size:13.5px;color:#8A9AB0;margin:10px 0 0;line-height:1.5}.zz-q .zz-help a{color:#E0A400;font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}.zz-q .zz-pay{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}.zz-q .zz-pay b{font-size:13px;color:#8A9AB0;font-weight:600;margin-right:4px}.zz-q .zz-hint{display:none;font-size:13px;color:#FFB020;margin:8px 0 0}.zz-q .zz-total b.zz-ask{font-size:26px;color:#F2B705}.zz-q .zz-wrap>*,.zz-q .zz-row>*{min-width:0}.zz-q input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:48px}@media (max-width:900px){.zz-q .zz-wrap{grid-template-columns:minmax(0,1fr)}.zz-q .zz-sum{position:static}}@media (max-width:520px){.zz-q{padding:48px 16px}.zz-q .zz-card{padding:20px}.zz-q .zz-row{grid-template-columns:1fr}.zz-q .zz-qty{flex-wrap:wrap}.zz-q .zz-seg{width:100%}.zz-q .zz-seg button{flex:1}}
+.zz-gen{--amber:#F2B705;--fire:#FF7A1A;--line:rgba(255,255,255,.12);--mute:rgba(232,237,244,.68);color:#E8EDF4;padding:72px 24px;box-sizing:border-box;
+margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important;width:auto !important;max-width:none !important;border-top:1px solid rgba(255,255,255,.06)}
+.zz-gen *{box-sizing:border-box;font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal;text-transform:none}
+.row__container:has(.zz-gen){padding-top:0 !important;padding-bottom:0 !important}
+.zz-gen .zz-in{max-width:1180px;margin:0 auto}
+.zz-gen .zz-eb{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--amber);margin:0 0 10px}
+.zz-gen .zz-eb::before{content:"";width:26px;height:3px;background:var(--amber)}
+.zz-gen h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px;text-transform:uppercase !important;color:#fff}
+.zz-gen .zz-sub{font-size:17px;color:var(--mute);margin:0 0 32px;max-width:660px;line-height:1.5}
+.zz-gen .zz-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:stretch}
+.zz-gen .zz-wrap>*{min-width:0}
+.zz-gen .zz-card{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:28px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.zz-gen .zz-f{margin-bottom:26px}
+.zz-gen .zz-f:last-child{margin-bottom:0}
+.zz-gen .zz-lh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.zz-gen .zz-lab{font-weight:600;font-size:14px;color:#E8EDF4}
+.zz-gen .zz-val{font-family:'Barlow Condensed',sans-serif !important;font-weight:800;font-size:26px;color:var(--amber);line-height:1}
+.zz-gen .zz-val small{font-family:inherit !important;font-size:14px;color:var(--mute);font-weight:600;margin-left:4px}
+.zz-gen input[type=range]{width:100%;accent-color:var(--amber);margin:0}
+.zz-gen .zz-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zz-gen .zz-chips button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#E8EDF4;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;cursor:pointer;transition:all .15s}
+.zz-gen .zz-chips button:hover{border-color:var(--amber)}
+.zz-gen .zz-chips button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#0B2545}
+.zz-gen .zz-num{display:flex;align-items:center;gap:10px}
+.zz-gen .zz-num input{width:120px;background:rgba(7,13,24,.7);color:#fff;border:1.5px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:18px;font-weight:600;outline:none}
+.zz-gen .zz-num input:focus{border-color:var(--amber)}
+.zz-gen .zz-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.zz-gen .zz-res{background:linear-gradient(160deg,rgba(11,37,69,.92),rgba(6,23,46,.92));border:1px solid rgba(242,183,5,.35);box-shadow:0 30px 80px -24px rgba(255,122,26,.4);display:flex;flex-direction:column}
+.zz-gen .zz-res h3{font-family:'Barlow Condensed',sans-serif !important;font-weight:700;font-size:20px;text-transform:uppercase !important;letter-spacing:.06em !important;color:var(--amber);margin:0 0 18px}
+.zz-gen .zz-big{font-family:'Barlow Condensed',sans-serif !important;font-weight:800;font-size:clamp(48px,6vw,68px);line-height:.95;color:#fff}
+.zz-gen .zz-big small{font-family:inherit !important;font-size:22px;color:var(--amber);margin-left:6px}
+.zz-gen .zz-bl{font-size:14px;color:var(--mute);margin:6px 0 18px}
+.zz-gen .zz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.zz-gen .zz-m{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px}
+.zz-gen .zz-m b{display:block;font-family:'Barlow Condensed',sans-serif !important;font-size:22px;color:#fff;font-weight:700;line-height:1.1}
+.zz-gen .zz-m span{font-size:12.5px;color:var(--mute)}
+.zz-gen .zz-gauge{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 6px}
+.zz-gen .zz-gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F2B705,#FF7A1A);border-radius:6px;transition:width .5s ease}
+.zz-gen .zz-gl{font-size:12.5px;color:var(--mute);margin-bottom:18px}
+.zz-gen .zz-acts{display:grid;gap:10px;margin-top:auto}
+.zz-gen .zz-b{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:10px;padding:15px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none !important;transition:transform .15s}
+.zz-gen .zz-b:hover{transform:translateY(-1px)}
+.zz-gen .zz-wa{background:#25D366;color:#fff !important}
+.zz-gen .zz-use{background:transparent;color:#fff !important;border:1.5px solid rgba(255,255,255,.3)}
+.zz-gen .zz-note{font-size:12px;color:rgba(232,237,244,.5);margin:14px 0 0;line-height:1.5}
+@media (max-width:900px){.zz-gen .zz-wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.zz-gen{padding:52px 16px}.zz-gen .zz-card{padding:20px}}
+.zz-ind{--navy:#0B2545;--amber:#F2B705;--line:#D8E0EA;--ink:#0D1B2A;--mute:#5B6B7F;font-family:'Barlow',system-ui,sans-serif;color:var(--ink);background:#fff;padding:72px 24px;box-sizing:border-box}
+.zz-ind *{box-sizing:border-box}
+.zz-ind .zz-in{max-width:1180px;margin:0 auto}
+.zz-ind .zz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#A87E00;margin:0 0 10px}
+.zz-ind .zz-eyebrow::before{content:"";width:26px;height:3px;background:var(--amber)}
+.zz-ind h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 12px;text-transform:uppercase;color:var(--navy)}
+.zz-ind .zz-sub{font-size:17px;color:var(--mute);margin:0 0 36px;max-width:640px;line-height:1.5}
+.zz-ind .zz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.zz-ind .zz-c{position:relative;border:1px solid var(--line);border-radius:14px;padding:26px 24px 24px;background:#fff;transition:transform .2s ease, box-shadow .2s ease, border-color .2s;overflow:hidden}
+.zz-ind .zz-c::after{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--amber);transition:width .3s ease}
+.zz-ind .zz-c:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,37,69,.12);border-color:transparent}
+.zz-ind .zz-c:hover::after{width:100%}
+.zz-ind .zz-ic{width:52px;height:52px;border-radius:12px;background:#FFF6D6;display:grid;place-items:center;margin-bottom:16px}
+.zz-ind .zz-ic svg{width:28px;height:28px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zz-ind h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:23px;margin:0 0 6px;color:var(--navy);text-transform:uppercase;letter-spacing:.02em}
+.zz-ind .zz-c p{margin:0;font-size:15.5px;line-height:1.55;color:var(--mute)}
+.zz-ind .zz-steps{margin-top:72px;background:var(--navy);border-radius:18px;padding:44px 36px;color:#fff;position:relative;overflow:hidden}
+.zz-ind .zz-steps::before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(242,183,5,.25),transparent 70%)}
+.zz-ind .zz-steps h2{color:#fff;margin-bottom:30px}
+.zz-ind ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s;position:relative}
+.zz-ind ol::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 8px,transparent 8px 16px)}
+.zz-ind li{position:relative;counter-increment:s}
+.zz-ind li::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--amber);color:var(--navy);font:800 18px 'Barlow Condensed',sans-serif;margin-bottom:16px;position:relative;box-shadow:0 0 0 6px var(--navy)}
+.zz-ind li b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:21px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+.zz-ind li span{font-size:15px;line-height:1.5;color:rgba(255,255,255,.75)}
+.zz-ind .zz-go{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--amber);color:var(--navy);font-weight:700;font-size:16px;padding:14px 22px;border-radius:10px;text-decoration:none;position:relative}
+.zz-ind .zz-go:hover{background:#ffc928}
+@media (max-width:900px){.zz-ind .zz-grid{grid-template-columns:1fr 1fr}.zz-ind ol{grid-template-columns:1fr 1fr}.zz-ind ol::before{display:none}}
+@media (max-width:560px){.zz-ind{padding:52px 16px}.zz-ind .zz-grid{grid-template-columns:1fr}.zz-ind ol{grid-template-columns:1fr}.zz-ind .zz-steps{padding:32px 22px}}
+.zz-gal{--amber:#F2B705;--mute:rgba(232,237,244,.68);color:#E8EDF4;padding:72px 24px;box-sizing:border-box;
+margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important;width:auto !important;max-width:none !important;border-top:1px solid rgba(255,255,255,.06)}
+.zz-gal *{box-sizing:border-box;font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal;text-transform:none}
+.row__container:has(.zz-gal){padding-top:0 !important;padding-bottom:0 !important}
+.zz-gal .zz-in{max-width:1180px;margin:0 auto}
+.zz-gal .zz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.zz-gal .zz-eb{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.14em !important;text-transform:uppercase !important;color:var(--amber);margin:0 0 10px}
+.zz-gal .zz-eb::before{content:"";width:26px;height:3px;background:var(--amber)}
+.zz-gal h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0;text-transform:uppercase !important;color:#fff}
+.zz-gal .zz-sub{font-size:16px;color:var(--mute);max-width:420px;margin:0;line-height:1.5}
+.zz-gal .zz-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+.zz-gal .zz-t{position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;background:#0E1A2B;border:1px solid rgba(255,255,255,.08);padding:0;margin:0}
+.zz-gal .zz-t.w2{grid-column:span 2}
+.zz-gal .zz-t.h2{grid-row:span 2}
+.zz-gal .zz-t img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease, filter .4s;filter:saturate(.9)}
+.zz-gal .zz-t:hover img{transform:scale(1.06);filter:saturate(1.05)}
+.zz-gal .zz-t::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,13,24,.85),rgba(7,13,24,0) 55%);pointer-events:none}
+.zz-gal .zz-cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-weight:600;font-size:15px;color:#fff;text-align:left;line-height:1.3}
+.zz-gal .zz-cap small{display:block;font-weight:500;font-size:12px;color:var(--amber);text-transform:uppercase !important;letter-spacing:.1em !important;margin-bottom:3px}
+.zz-gal .zz-t:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* lightbox */
+.zz-lb{position:fixed;inset:0;z-index:2147483000;background:rgba(4,8,15,.94);display:none;align-items:center;justify-content:center;padding:60px 70px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.zz-lb.on{display:flex}
+.zz-lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.zz-lb .zz-lc{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#E8EDF4;font:500 15px 'Barlow',sans-serif}
+.zz-lb button{position:absolute;border:0;background:rgba(255,255,255,.1);color:#fff;width:48px;height:48px;border-radius:50%;font-size:24px;cursor:pointer;display:grid;place-items:center;line-height:1}
+.zz-lb button:hover{background:#F2B705;color:#0B2545}
+.zz-lb .zz-x{top:16px;right:16px}
+.zz-lb .zz-pv{left:14px;top:50%;margin-top:-24px}
+.zz-lb .zz-nx{right:14px;top:50%;margin-top:-24px}
+@media (max-width:900px){.zz-gal .zz-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}}
+@media (max-width:520px){.zz-gal{padding:52px 16px}.zz-gal .zz-grid{grid-auto-rows:140px;gap:8px}.zz-gal .zz-t.h2{grid-row:span 1}.zz-lb{padding:56px 10px}.zz-lb .zz-pv,.zz-lb .zz-nx{top:auto;bottom:56px;margin:0}}
+.zz-faq{--navy:#0B2545;--amber:#F2B705;--line:#D8E0EA;--soft:#F3F6FA;--ink:#0D1B2A;--mute:#5B6B7F;font-family:'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--soft);padding:72px 24px;box-sizing:border-box}
+.zz-faq *{box-sizing:border-box}
+.zz-faq .zz-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start}
+.zz-faq .zz-eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#A87E00;margin:0 0 10px}
+.zz-faq .zz-eyebrow::before{content:"";width:26px;height:3px;background:var(--amber)}
+.zz-faq h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 14px;text-transform:uppercase;color:var(--navy)}
+.zz-faq .zz-side p{font-size:16.5px;color:var(--mute);line-height:1.55;margin:0 0 20px}
+.zz-faq .zz-side a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:2px solid var(--amber)}
+.zz-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;transition:box-shadow .2s}
+.zz-faq details[open]{box-shadow:0 10px 28px rgba(11,37,69,.08);border-color:transparent}
+.zz-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-weight:600;font-size:17px;color:var(--navy)}
+.zz-faq summary::-webkit-details-marker{display:none}
+.zz-faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:20px;font-weight:500;transition:transform .25s, background .2s}
+.zz-faq details[open] summary::after{transform:rotate(45deg);background:var(--amber)}
+.zz-faq .zz-a{padding:0 22px 20px;font-size:15.5px;line-height:1.6;color:var(--mute)}
+@media (max-width:860px){.zz-faq .zz-in{grid-template-columns:1fr;gap:24px}}
+@media (max-width:520px){.zz-faq{padding:52px 16px}}
+.zz-cta{--navy:#0B2545;--amber:#F2B705;font-family:'Barlow',system-ui,sans-serif;background:var(--amber);color:var(--navy);padding:56px 24px;box-sizing:border-box;position:relative;overflow:hidden}
+.zz-cta *{box-sizing:border-box}
+.zz-cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 26px,rgba(11,37,69,.06) 26px 52px)}
+.zz-cta .zz-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px;position:relative;flex-wrap:wrap}
+.zz-cta h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(30px,4.4vw,50px);line-height:1;margin:0 0 8px;text-transform:uppercase;color:var(--navy)}
+.zz-cta p{margin:0;font-size:18px;font-weight:500}
+.zz-cta .zz-ar{display:block;font-family:Tahoma,'Segoe UI',sans-serif;font-size:17px;margin-top:6px;opacity:.8}
+.zz-cta .zz-btns{display:flex;gap:12px;flex-wrap:wrap}
+.zz-cta a{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s}
+.zz-cta a:hover{transform:translateY(-2px)}
+.zz-cta .zz-p{background:var(--navy);color:#fff}
+.zz-cta .zz-s{background:#fff;color:var(--navy)}
+.zz-cta svg{width:20px;height:20px;fill:currentColor}
+@media (max-width:560px){.zz-cta .zz-btns,.zz-cta a{width:100%;justify-content:center}}
+
+/* ===== animations & effects ===== */
+
+@property --zza{syntax:'<angle>';initial-value:0deg;inherits:false}
+
+/* ---------- 1. fuel-level scroll bar ---------- */
+.zz-prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:99995;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#F2B705,#FF7A1A);box-shadow:0 0 12px rgba(255,140,30,.7)}
+
+/* ---------- 2. sticky glass header ---------- */
+.zz-sticky{position:sticky !important;top:0;z-index:9000}
+.zz-sticky .row{transition:background-color .35s ease,box-shadow .35s ease}
+.zz-sticky.zz-stuck .row{background:rgba(5,10,19,.86) !important;box-shadow:0 1px 0 rgba(242,183,5,.35),0 12px 30px -12px rgba(0,0,0,.6)}
+
+/* ---------- 3. tanker truck driving across the hero ---------- */
+.zz-fx .zz-hero .zz-in{padding-bottom:140px}
+.zz-fx .zz-hero .zz-bars{display:none}
+.zz-road{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:1;pointer-events:none;overflow:hidden}
+.zz-road::before{content:"";position:absolute;left:0;right:0;bottom:20px;height:2px;
+  background:repeating-linear-gradient(90deg,rgba(242,183,5,.55) 0 34px,transparent 34px 70px);animation:zzLane 1.6s linear infinite}
+.zz-road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;background:linear-gradient(0deg,rgba(242,183,5,.06),transparent)}
+@keyframes zzLane{to{background-position:-70px 0}}
+.zz-truck{position:absolute;bottom:22px;left:0;width:230px;height:auto;overflow:visible;animation:zzDrive 18s linear infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+@keyframes zzDrive{0%{transform:translateX(-300px)}100%{transform:translateX(calc(100vw + 60px))}}
+.zz-truck .zz-wh{transform-box:fill-box;transform-origin:center;animation:zzWheel .5s linear infinite}
+@keyframes zzWheel{to{transform:rotate(360deg)}}
+.zz-truck .zz-bounce{animation:zzBounce .9s ease-in-out infinite}
+@keyframes zzBounce{50%{transform:translateY(-1.2px)}}
+.zz-truck .zz-beam{animation:zzBeam 3s ease-in-out infinite}
+@keyframes zzBeam{50%{opacity:.6}}
+
+/* ---------- 4. moving ticker band ---------- */
+.zz-marq{position:relative;overflow:hidden;border-top:1px solid rgba(242,183,5,.25);border-bottom:1px solid rgba(242,183,5,.25);
+  background:linear-gradient(90deg,rgba(242,183,5,.08),rgba(255,122,26,.05));padding:16px 0;
+  margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.zz-mt{display:flex;width:max-content;animation:zzMarq 38s linear infinite}
+.zz-marq:hover .zz-mt{animation-play-state:paused}
+.zz-mt span{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800;font-size:clamp(20px,2.4vw,30px);letter-spacing:.04em !important;
+  text-transform:uppercase !important;white-space:nowrap;padding:0 22px;color:#fff;display:inline-flex;align-items:center;gap:22px}
+.zz-mt span.o{color:transparent;-webkit-text-stroke:1px rgba(242,183,5,.85)}
+.zz-mt span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#F2B705,#FF7A1A);display:inline-block}
+@keyframes zzMarq{to{transform:translateX(-50%)}}
+
+/* ---------- 5. slide-in on scroll ---------- */
+.zz-fx .zz-rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,.84,.24,1),transform .9s cubic-bezier(.16,.84,.24,1),clip-path 1.1s cubic-bezier(.16,.84,.24,1);transition-delay:var(--d,0s)}
+.zz-fx .zz-rv.zz-iv{opacity:1;transform:none}
+.zz-fx .zz-rv.zz-clip{opacity:1;transform:none;clip-path:inset(0 0 100% 0 round 14px)}
+.zz-fx .zz-rv.zz-clip.zz-iv{clip-path:inset(0 0 0 0 round 14px)}
+.zz-fx .zz-rv.zz-left{transform:translateX(-40px)}
+.zz-fx .zz-rv.zz-left.zz-iv{transform:none}
+/* eyebrow bar grows */
+.zz-fx :is(.zz-eyebrow,.zz-eb).zz-rv::before{width:0;transition:width .9s cubic-bezier(.16,.84,.24,1) .25s}
+.zz-fx :is(.zz-eyebrow,.zz-eb).zz-iv::before{width:26px}
+
+/* ---------- 6. 3D tilt cards ---------- */
+.zz-tilt{transform-style:preserve-3d;will-change:transform}
+.zz-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;z-index:2;
+  background:radial-gradient(400px circle at var(--gx,50%) var(--gy,50%),rgba(255,214,120,.16),transparent 45%)}
+.zz-tilt:hover .zz-glare{opacity:1}
+
+/* ---------- 7. shining buttons ---------- */
+.zz-shine{position:relative;overflow:hidden;isolation:isolate}
+.zz-shine::before{content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:zzShine 4.5s ease-in-out infinite}
+@keyframes zzShine{0%,60%{left:-80%}100%{left:140%}}
+
+/* ---------- 8. glowing animated borders on result cards ---------- */
+.zz-fx .zz-gen .zz-res{position:relative}
+.zz-fx :is(.zz-q .zz-sum,.zz-gen .zz-res)::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--zza),transparent 0 55%,rgba(242,183,5,.9) 70%,#FF7A1A 80%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:zzSpin 5s linear infinite}
+@keyframes zzSpin{to{--zza:360deg}}
+/* total "pops" when it changes */
+.zz-pop{animation:zzPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes zzPop{40%{transform:scale(1.08);text-shadow:0 0 24px rgba(242,183,5,.8)}}
+#zzOutTot,#zgTotal{display:inline-block;transform-origin:right center}
+#zgTotal{transform-origin:left center}
+
+/* ---------- 9. cursor spotlight ---------- */
+.zz-spot{position:fixed;left:0;top:0;width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(242,183,5,.075),rgba(255,122,26,.03) 40%,transparent 68%);will-change:transform;opacity:0;transition:opacity .6s}
+.zz-spot.on{opacity:1}
+
+/* ---------- 10. fuel-gauge back-to-top ---------- */
+.zz-top{position:fixed;left:20px;bottom:24px;z-index:99980;width:54px;height:54px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:rgba(7,13,24,.85);box-shadow:0 8px 24px rgba(0,0,0,.4);display:grid;place-items:center;
+  opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .35s}
+.zz-top.on{opacity:1;transform:none;pointer-events:auto}
+.zz-top svg{position:absolute;inset:0;width:54px;height:54px;transform:rotate(-90deg)}
+.zz-top circle{fill:none;stroke-width:3}
+.zz-top .bg{stroke:rgba(255,255,255,.12)}
+.zz-top .fg{stroke:url(#zzTopGrad);stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8;transition:stroke-dashoffset .15s linear}
+.zz-top b{position:relative;color:#F2B705;font:800 18px/1 'Barlow',sans-serif}
+.zz-top:hover b{color:#fff}
+
+/* ---------- phones & reduced motion ---------- */
+@media (max-width:760px){
+  .zz-top{display:none}
+  .zz-truck{width:170px;animation-duration:13s}
+  .zz-fx .zz-hero .zz-in{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){
+  .zz-truck,.zz-road::before,.zz-mt,.zz-shine::before,.zz-fx :is(.zz-q .zz-sum,.zz-gen .zz-res)::before{animation:none !important}
+  .zz-truck{transform:translateX(30vw)}
+}
+
+</style>
+<script>
+(function(){
+  if (window.__zzHome) return; window.__zzHome = true;
+  var HTML = "<section class=\"zz-hero\" aria-label=\"ZamZam Fuel diesel delivery\">\n  <div class=\"zz-slides\" aria-hidden=\"true\">\n    <div class=\"zz-slide on\" style=\"background-image:url(https://files.saasuae.gositebuilder.com/a2/fb/a2fb6891-0529-4f4e-9439-09da2d3b4e50.jpg)\"><\/div>\n    <div class=\"zz-slide\" data-bg=\"https://files.saasuae.gositebuilder.com/5c/03/5c03a129-28a5-41be-82fc-432079729236.jpg\"><\/div>\n    <div class=\"zz-slide\" data-bg=\"https://files.saasuae.gositebuilder.com/b8/8a/b88ad119-b898-4d4a-b8bb-750606c2ec7c.jpg\"><\/div>\n    <div class=\"zz-slide\" data-bg=\"https://files.saasuae.gositebuilder.com/6c/a4/6ca41d17-eff2-49d7-a9e3-43bf9df45404.jpg\"><\/div>\n  <\/div>\n  <div class=\"zz-shade\"><\/div>\n\n  <div class=\"zz-in\">\n    <p class=\"zz-eb zz-anim\">Diesel supply \u00b7 Based in Dubai<\/p>\n    <h1 class=\"zz-anim\" style=\"animation-delay:.1s\">Diesel delivered<br><span>to your site.<\/span><\/h1>\n    <p class=\"zz-lead zz-anim\" style=\"animation-delay:.2s\">10 ppm ultra-low sulphur diesel for construction sites, generators, fleets and factories \u2014 on time, metered, with a delivery order for every drop.<\/p>\n\n    <div class=\"zz-ctas zz-anim\" style=\"animation-delay:.3s\">\n      <a class=\"zz-btn zz-p\" href=\"#zz-order\">Get an instant quote \u2192<\/a>\n      <a class=\"zz-btn zz-s\" href=\"https://wa.me/971545252988?text=Hello%20ZamZam%20Fuel%2C%20I%20need%20a%20diesel%20delivery%20quote.\" target=\"_blank\" rel=\"noopener\">\n        <svg viewBox=\"0 0 32 32\"><path d=\"M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.27-1.6a12.1 12.1 0 0 0 3.77.6C22.68 28 28 22.62 28 16.01 28 9.4 22.68 3 16.04 3zm5.38 15.6c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.18 5.06 4.46 2.97 1.28 2.97.85 3.5.8.57-.06 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z\"/><\/svg>\n        WhatsApp us\n      <\/a>\n    <\/div>\n\n    <div class=\"zz-row zz-anim\" style=\"animation-delay:.4s\">\n      <a class=\"zz-price\" href=\"https://wa.me/971545252988?text=Hello%20ZamZam%20Fuel%2C%20please%20send%20today's%20diesel%20rate.\" target=\"_blank\" rel=\"noopener\">\n        <span class=\"zz-dot\" aria-hidden=\"true\"><\/span>\n        <div>\n          <div class=\"zz-pl\">Today's diesel rate \u00b7 cash &amp; credit<\/div>\n          <div class=\"zz-pv\">Ask us <small>on WhatsApp \u2192<\/small><\/div>\n        <\/div>\n      <\/a>\n      <a class=\"zz-price zz-gr\" href=\"https://www.google.com/maps/place/ZAMZAM+FUEL+SUPPLY+SERVICES+LLC/@25.1710561,55.3652045,17z/data=!4m8!3m7!1s0x3e5f67db0bbe40a7:0xba43a88c02c6702c!8m2!3d25.1710561!4d55.3652045!9m1!1b1!16s%2Fg%2F11ghfvxvb_\" target=\"_blank\" rel=\"noopener\" aria-label=\"Rated 4.9 out of 5 on Google from 9 reviews. Read our reviews.\">\n        <div>\n          <div class=\"zz-pl\"><span class=\"zz-st\" aria-hidden=\"true\">★★★★★<\/span>9 reviews<\/div>\n          <div class=\"zz-pv\">4.9 <small>on Google →<\/small><\/div>\n        <\/div>\n      <\/a>\n      <div class=\"zz-chips\">\n        <span class=\"zz-chip\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12l5 5L20 7\"/><\/svg>10 ppm ULSD<\/span>\n        <span class=\"zz-chip\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12l5 5L20 7\"/><\/svg>Same-day delivery<\/span>\n        <span class=\"zz-chip\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12l5 5L20 7\"/><\/svg>36 tankers \u00b7 Since 2008<\/span>\n      <\/div>\n    <\/div>\n  <\/div>\n  <div class=\"zz-bars\" role=\"tablist\" aria-label=\"Photos\"><\/div>\n<\/section><section class=\"zz-stats\" aria-label=\"Why ZamZam Fuel\">\n  <div class=\"zz-in\">\n    <p class=\"zz-eyebrow\">Diesel supply \u00b7 Dubai<\/p>\n    <h2>Your site never stops. <span>Neither does our fleet.<\/span><\/h2>\n\n    <div class=\"zz-grid\">\n            <div class=\"zz-s\"><div class=\"zz-n\"><span data-to=\"10\">0<\/span><small>ppm<\/small><\/div><div class=\"zz-l\">Ultra-low sulphur diesel<\/div><\/div>\n      <div class=\"zz-s\"><div class=\"zz-n\"><span data-to=\"18\" data-since=\"2008\">0<\/span><small>yrs<\/small><\/div><div class=\"zz-l\">Supplying UAE businesses<\/div><\/div>\n      <div class=\"zz-s\"><div class=\"zz-n\"><span data-to=\"36\">0<\/span><\/div><div class=\"zz-l\">Tankers in our delivery fleet<\/div><\/div>\n      <div class=\"zz-s\"><div class=\"zz-n\"><span data-to=\"100\">0<\/span><small>%<\/small><\/div><div class=\"zz-l\">Metered deliveries<\/div><\/div>\n    <\/div>\n\n    <div class=\"zz-badges\">\n      <span class=\"zz-b\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12l5 5L20 7\"/><\/svg>Delivery order with every drop<\/span>\n      <span class=\"zz-b\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12l5 5L20 7\"/><\/svg>VAT invoices<\/span>\n      <span class=\"zz-b\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12l5 5L20 7\"/><\/svg>Same-day delivery<\/span>\n      <span class=\"zz-b\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12l5 5L20 7\"/><\/svg>Based in Ras Al Khor, Dubai<\/span>\n    <\/div>\n  <\/div>\n<\/section><div id=\"zz-order-slot\"><\/div><section class=\"zz-gen\" id=\"zz-generator\" aria-label=\"Generator fuel calculator\">\n  <div class=\"zz-in\">\n    <p class=\"zz-eb\">Generator fuel calculator<\/p>\n    <h2>How much diesel does your generator need?<\/h2>\n    <p class=\"zz-sub\">Enter your generator size and running time. We'll estimate the litres \u2014 then order it in one tap.<\/p>\n\n    <div class=\"zz-wrap\">\n      <div class=\"zz-card\">\n        <div class=\"zz-f\">\n          <div class=\"zz-lh\"><span class=\"zz-lab\">Generator size<\/span><span class=\"zz-val\"><span id=\"zgKva\">100<\/span><small>kVA<\/small><\/span><\/div>\n          <input type=\"range\" id=\"zgKvaR\" min=\"10\" max=\"2000\" step=\"10\" value=\"100\" aria-label=\"Generator size in kVA\">\n          <div class=\"zz-chips\" id=\"zgKvaC\"><\/div>\n        <\/div>\n        <div class=\"zz-f\">\n          <div class=\"zz-lh\"><span class=\"zz-lab\">Average load<\/span><span class=\"zz-val\"><span id=\"zgLoad\">75<\/span><small>%<\/small><\/span><\/div>\n          <input type=\"range\" id=\"zgLoadR\" min=\"25\" max=\"100\" step=\"5\" value=\"75\" aria-label=\"Average load percent\">\n          <div class=\"zz-ticks\"><span>Light<\/span><span>Typical site<\/span><span>Full power<\/span><\/div>\n        <\/div>\n        <div class=\"zz-f\">\n          <div class=\"zz-lh\"><span class=\"zz-lab\">Running hours per day<\/span><span class=\"zz-val\"><span id=\"zgHrs\">12<\/span><small>h<\/small><\/span><\/div>\n          <input type=\"range\" id=\"zgHrsR\" min=\"1\" max=\"24\" step=\"1\" value=\"12\" aria-label=\"Hours per day\">\n        <\/div>\n        <div class=\"zz-f\">\n          <div class=\"zz-lh\"><span class=\"zz-lab\">For how many days?<\/span><\/div>\n          <div class=\"zz-num\"><input type=\"number\" id=\"zgDays\" min=\"1\" max=\"365\" value=\"7\" inputmode=\"numeric\" aria-label=\"Number of days\"><\/div>\n          <div class=\"zz-chips\" id=\"zgDaysC\"><\/div>\n        <\/div>\n      <\/div>\n\n      <div class=\"zz-card zz-res\" aria-live=\"polite\">\n        <h3>Diesel you'll need<\/h3>\n        <div class=\"zz-big\"><span id=\"zgTotal\">0<\/span><small>litres<\/small><\/div>\n        <div class=\"zz-bl\" id=\"zgTotalSub\">\u2248 0 gallons for the period<\/div>\n        <div class=\"zz-grid\">\n          <div class=\"zz-m\"><b id=\"zgPerH\">0 L<\/b><span>per hour<\/span><\/div>\n          <div class=\"zz-m\"><b id=\"zgPerD\">0 L<\/b><span>per day<\/span><\/div>\n          <div class=\"zz-m\"><b id=\"zgMonth\">0 L<\/b><span>per 30 days<\/span><\/div>\n          <div class=\"zz-m\"><b id=\"zgDeliv\">0<\/b><span>suggested deliveries<\/span><\/div>\n        <\/div>\n        <div class=\"zz-gauge\"><i id=\"zgGauge\"><\/i><\/div>\n        <div class=\"zz-gl\" id=\"zgGaugeL\">Fuel efficiency at this load<\/div>\n        <div class=\"zz-acts\">\n          <a class=\"zz-b zz-wa\" id=\"zgWa\" href=\"#\" target=\"_blank\" rel=\"noopener\">Order this on WhatsApp<\/a>\n          <button type=\"button\" class=\"zz-b zz-use\" id=\"zgUse\">Use in quote calculator \u2191<\/button>\n        <\/div>\n        <p class=\"zz-note\">Estimate based on typical diesel generator consumption. Real use depends on engine model, age and conditions.<\/p>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/section><section class=\"zz-ind\" id=\"zz-services\" aria-label=\"Industries we serve\">\n  <div class=\"zz-in\">\n    <p class=\"zz-eyebrow\">Who we fuel<\/p>\n    <h2>Diesel for every kind of operation<\/h2>\n    <p class=\"zz-sub\">From a single backup generator to a full construction fleet \u2014 delivered to your site, metered, and documented.<\/p>\n\n    <div class=\"zz-grid\">\n      <div class=\"zz-c\"><div class=\"zz-ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6\"/><\/svg><\/div>\n        <h3>Construction sites<\/h3><p>Excavators, cranes, loaders and site generators refilled on schedule so the work never pauses.<\/p><\/div>\n      <div class=\"zz-c\"><div class=\"zz-ic\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M13 9l-3 4h4l-3 4\"/><\/svg><\/div>\n        <h3>Generators &amp; backup power<\/h3><p>Hospitals, data rooms, towers, events and villas \u2014 keep standby tanks topped up before you need them.<\/p><\/div>\n      <div class=\"zz-c\"><div class=\"zz-ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M2 16V7h11v9M13 10h4l4 4v2h-8\"/><circle cx=\"6.5\" cy=\"17.5\" r=\"1.8\"/><circle cx=\"16.5\" cy=\"17.5\" r=\"1.8\"/><\/svg><\/div>\n        <h3>Transport &amp; fleets<\/h3><p>On-site fuelling for trucks, buses and logistics yards. No detours to the station, no lost driver hours.<\/p><\/div>\n      <div class=\"zz-c\"><div class=\"zz-ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 21V10l5 3V10l5 3V6l8 4v11z\"/><path d=\"M7 17h2M12 17h2M17 17h1\"/><\/svg><\/div>\n        <h3>Factories &amp; plants<\/h3><p>Boilers, furnaces and production equipment supplied on a regular contract with predictable invoicing.<\/p><\/div>\n      <div class=\"zz-c\"><div class=\"zz-ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3v6M8 7l4 2 4-2M5 21c0-4 3-7 7-7s7 3 7 7\"/><path d=\"M3 21h18\"/><\/svg><\/div>\n        <h3>Farms &amp; agriculture<\/h3><p>Tractors, water pumps and irrigation gensets fuelled where they work.<\/p><\/div>\n      <div class=\"zz-c\"><div class=\"zz-ic\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 4h10v16H4zM14 9h3l3 3v6a2 2 0 0 1-4 0v-4h-2\"/><path d=\"M7 8h4\"/><\/svg><\/div>\n        <h3>Tank fills &amp; storage<\/h3><p>Bulk deliveries into your above-ground or underground tanks, with a delivery order for every drop.<\/p><\/div>\n    <\/div>\n\n    <div class=\"zz-steps\">\n      <p class=\"zz-eyebrow\" style=\"color:#F2B705\">How it works<\/p>\n      <h2>From message to full tank<\/h2>\n      <ol>\n        <li><b>Request<\/b><span>Use the quote tool, WhatsApp, or call. Tell us quantity and site.<\/span><\/li>\n        <li><b>Confirm<\/b><span>We confirm today's rate and delivery slot \u2014 same-day delivery available.<\/span><\/li>\n        <li><b>Deliver<\/b><span>Our tanker fills your equipment or tank on site, safely.<\/span><\/li>\n        <li><b>Document<\/b><span>You get a signed delivery order and VAT invoice for your records.<\/span><\/li>\n      <\/ol>\n      <a class=\"zz-go\" href=\"#zz-order\">Get an instant estimate \u2192<\/a>\n    <\/div>\n  <\/div>\n<\/section><section class=\"zz-gal\" id=\"zz-fleet\" aria-label=\"Fleet and operations gallery\">\n  <div class=\"zz-in\">\n    <div class=\"zz-head\">\n      <div><p class=\"zz-eb\">Our fleet &amp; operations<\/p><h2>Built to keep you running<\/h2><\/div>\n      <p class=\"zz-sub\">Tankers ready at our Ras Al Khor yard and fuel delivered where the work happens.<\/p>\n    <\/div>\n    <div class=\"zz-grid\" id=\"zzGalGrid\"><\/div>\n  <\/div>\n<\/section><section class=\"zz-faq\" id=\"zz-faq\" aria-label=\"Frequently asked questions\">\n  <div class=\"zz-in\">\n    <div class=\"zz-side\">\n      <p class=\"zz-eyebrow\">FAQ<\/p>\n      <h2>Questions before you order<\/h2>\n      <p>Can't find your answer? Message us on <a href=\"https://wa.me/971545252988\" target=\"_blank\" rel=\"noopener\">WhatsApp<\/a> or call <a href=\"tel:+97143236339\">+971 4 323 6339<\/a>.<\/p>\n    <\/div>\n    <div>\n      <details open><summary>What is the minimum order for delivery?<\/summary>\n        <div class=\"zz-a\">Our minimum delivery is 500 litres (about 110 gallons). For smaller top-ups, call us and we'll try to combine it with a nearby route. <\/div><\/details>\n      <details><summary>Which areas do you deliver to?<\/summary>\n        <div class=\"zz-a\">Our 36 tankers deliver anywhere in Dubai from our base in Ras Al Khor Industrial Area 2. Customers from other emirates can send their own tankers to load at our yard.<\/div><\/details>\n      <details><summary>What quality of diesel do you supply?<\/summary>\n        <div class=\"zz-a\">We supply 10 ppm ultra-low sulphur diesel \u2014 cleaner burning, better for modern engines and generators, and kinder to filters and injectors.<\/div><\/details>\n      <details><summary>How quickly can you deliver?<\/summary>\n        <div class=\"zz-a\">Same-day delivery is available \u2014 order in the morning and we can usually deliver the same day. Contract customers get fixed delivery slots, and emergency refills are available on request.<\/div><\/details>\n      <details><summary>How is diesel priced?<\/summary>\n        <div class=\"zz-a\">Our rates follow the international market and can change daily, so there is no fixed price list. Cash and credit customers have different rates, and bulk or contract orders get better rates. Message us on WhatsApp or call for today's rate. Every invoice includes 5% VAT.<\/div><\/details>\n      <details><summary>What documents do I get?<\/summary>\n        <div class=\"zz-a\">Every delivery comes with a signed delivery order showing date, vehicle and quantity, followed by a VAT invoice \u2014 easy for your accounts and audits.<\/div><\/details>\n      <details><summary>Do you offer monthly contracts and credit?<\/summary>\n        <div class=\"zz-a\">Yes. Businesses with regular consumption can set up a supply contract with scheduled deliveries and monthly invoicing. Ask us for terms. <\/div><\/details>\n    <\/div>\n  <\/div>\n<\/section><section class=\"zz-cta\" aria-label=\"Order diesel\">\n  <div class=\"zz-in\">\n    <div>\n      <h2>Running low? We're on the way.<\/h2>\n      <p>Diesel delivered to your site anywhere in Dubai.<span class=\"zz-ar\" lang=\"ar\" dir=\"rtl\">\u062a\u0648\u0635\u064a\u0644 \u0627\u0644\u062f\u064a\u0632\u0644 \u0625\u0644\u0649 \u0645\u0648\u0642\u0639\u0643 \u0641\u064a \u062c\u0645\u064a\u0639 \u0623\u0646\u062d\u0627\u0621 \u062f\u0628\u064a<\/span><\/p>\n    <\/div>\n    <div class=\"zz-btns\">\n      <a class=\"zz-p\" href=\"https://wa.me/971545252988?text=Hello%20ZamZam%20Fuel%2C%20I%20need%20diesel%20delivered.\" target=\"_blank\" rel=\"noopener\"><svg viewBox=\"0 0 32 32\"><path d=\"M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.27-1.6a12.1 12.1 0 0 0 3.77.6C22.68 28 28 22.62 28 16.01 28 9.4 22.68 3 16.04 3zm5.38 15.6c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.18 5.06 4.46 2.97 1.28 2.97.85 3.5.8.57-.06 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z\"/><\/svg>WhatsApp order<\/a>\n      <a class=\"zz-s\" href=\"tel:+97143236339\"><svg viewBox=\"0 0 24 24\"><path d=\"M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z\"/><\/svg>+971 4 323 6339<\/a>\n    <\/div>\n  <\/div>\n<\/section>";
+  var JS = [["js", "\n(function(){\n  var h = document.currentScript ? document.currentScript.previousElementSibling : document.querySelector('.zz-hero');\n  if (!h || !h.classList.contains('zz-hero')) h = document.querySelector('.zz-hero');\n\n  var slides = h.querySelectorAll('.zz-slide'), bars = h.querySelector('.zz-bars'), i = 0, timer;\n  // load the other photos after the page is ready (faster first load)\n  function loadRest(){ slides.forEach(function(s){ var u = s.getAttribute('data-bg'); if (u) s.style.backgroundImage = 'url(' + u + ')'; }); }\n  var started = false;\n  function start(){ if (started) return; started = true; loadRest(); if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) restart(); }\n  ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function(e){ window.addEventListener(e, start, { once: true, passive: true }); });\n  setTimeout(start, 9000);\n  slides.forEach(function(s, n){\n    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (n+1));\n    if (!n) b.className = 'on';\n    b.onclick = function(){ start(); go(n); restart(); };\n    bars.appendChild(b);\n  });\n  function go(n){\n    slides[i].classList.remove('on'); bars.children[i].classList.remove('on');\n    i = n; slides[i].classList.add('on'); bars.children[i].classList.add('on');\n  }\n  function restart(){ clearInterval(timer); timer = setInterval(function(){ go((i+1) % slides.length); }, 7000); }\n})();\n"], ["js", "\n(function(){\n  var els=document.querySelectorAll('.zz-stats [data-to]');\n  els.forEach(function(e){var s=e.getAttribute('data-since');if(s)e.setAttribute('data-to',new Date().getFullYear()-s);});\n  function run(el){\n    var to=+el.getAttribute('data-to'),t0=null,d=1400;\n    function step(t){t0=t0||t;var p=Math.min((t-t0)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}\n    requestAnimationFrame(step);\n  }\n  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.textContent=e.getAttribute('data-to')});return;}\n  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target);}})},{threshold:.4});\n  els.forEach(function(e){io.observe(e)});\n})();\n"], ["js", "\n(function(){\n  var CONFIG = {\n    VAT: 0.05,\n    MIN_ORDER_LITRES: 500,      // your minimum delivery\n    BULK_FROM_LITRES: 5000,     // above this, mention bulk rates\n    WHATSAPP: '971545252988',   // digits only\n    EMIRATES: [],\n    DEFAULT_UNIT: 'G',          // 'G' gallons or 'L' litres\n    DEFAULT_QTY_LITRES: 2000\n  };\n\n  var MARKUP = `<section class=\"zz-q\" id=\"zz-order\" aria-label=\"Diesel quote calculator\"><div class=\"zz-in\"><p class=\"zz-eyebrow\">Instant estimate<\/p><h2>Order diesel in 60 seconds<\/h2><p class=\"zz-sub\">Set your quantity and enter the rate we quoted you to see your total. No rate yet? Ask us \u2014 we reply with today's rate.<\/p><div class=\"zz-wrap\"><div class=\"zz-card\"><div class=\"zz-f\"><span class=\"zz-lab\" id=\"zzQtyLab\">Quantity<\/span><div class=\"zz-qty\"><input type=\"number\" id=\"zzQty\" min=\"0\" step=\"50\" inputmode=\"numeric\" aria-labelledby=\"zzQtyLab\"><div class=\"zz-seg\" role=\"group\" aria-label=\"Unit\"><button type=\"button\" data-u=\"L\" aria-pressed=\"false\">Litres<\/button><button type=\"button\" data-u=\"G\" aria-pressed=\"true\">Gallons<\/button><\/div><\/div><input type=\"range\" id=\"zzRange\" min=\"0\" max=\"10000\" step=\"50\" aria-label=\"Quantity slider\"><div class=\"zz-presets\" id=\"zzPresets\"><\/div><\/div><div class=\"zz-f\"><label for=\"zzRate\">Your rate (AED)<\/label><div class=\"zz-rate\"><div class=\"zz-rin\"><span>AED<\/span><input type=\"text\" id=\"zzRate\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"Enter rate\"><\/div><div class=\"zz-seg zz-rseg\" role=\"group\" aria-label=\"Rate unit\"><button type=\"button\" data-r=\"L\" aria-pressed=\"false\">per litre<\/button><button type=\"button\" data-r=\"G\" aria-pressed=\"true\">per gallon<\/button><\/div><\/div><p class=\"zz-hint\" id=\"zzHint\"><\/p><div class=\"zz-pay\"><b>Payment<\/b><div class=\"zz-chips\" id=\"zzPay\"><button type=\"button\" aria-pressed=\"true\">Cash<\/button><button type=\"button\" aria-pressed=\"false\">Credit<\/button><\/div><\/div><p class=\"zz-help\">Rates follow the international market and change daily \u2014 cash and credit rates differ. <a id=\"zzAsk\" href=\"#\" target=\"_blank\" rel=\"noopener\">Ask today's rate on WhatsApp<\/a> or <a href=\"tel:+97143236339\">call us<\/a>.<\/p><\/div><div class=\"zz-f\"><span class=\"zz-lab\">What's it for?<\/span><div class=\"zz-chips\" id=\"zzUse\"><button type=\"button\" aria-pressed=\"true\">Generator<\/button><button type=\"button\" aria-pressed=\"false\">Construction site<\/button><button type=\"button\" aria-pressed=\"false\">Truck / fleet<\/button><button type=\"button\" aria-pressed=\"false\">Factory / plant<\/button><button type=\"button\" aria-pressed=\"false\">Other<\/button><\/div><\/div><div class=\"zz-row\"><div class=\"zz-f\"><label for=\"zzEm\">City<\/label><input type=\"text\" id=\"zzEm\" placeholder=\"e.g. Dubai\"><\/div><div class=\"zz-f\"><label for=\"zzDate\">Delivery date<\/label><input type=\"date\" id=\"zzDate\"><\/div><\/div><div class=\"zz-row\"><div class=\"zz-f\"><label for=\"zzLoc\">Site / area<\/label><input type=\"text\" id=\"zzLoc\" placeholder=\"e.g. Al Quoz 3, warehouse 12\"><\/div><div class=\"zz-f\"><label for=\"zzCo\">Company name<\/label><input type=\"text\" id=\"zzCo\" placeholder=\"Optional\"><\/div><\/div><\/div><aside class=\"zz-card zz-sum\" aria-live=\"polite\"><h3>Your estimate<\/h3><div class=\"zz-line\"><span>Quantity<\/span><b id=\"zzOutQty\">\u2014<\/b><\/div><div class=\"zz-line\"><span>Rate<\/span><b id=\"zzOutRate\">\u2014<\/b><\/div><div class=\"zz-line\"><span>Subtotal<\/span><b id=\"zzOutSub\">\u2014<\/b><\/div><div class=\"zz-line\"><span>VAT 5%<\/span><b id=\"zzOutVat\">\u2014<\/b><\/div><div class=\"zz-total\"><span>Estimated total<\/span><b id=\"zzOutTot\">\u2014<\/b><\/div><p class=\"zz-note\" id=\"zzNote\"><\/p><a class=\"zz-btn zz-wa\" id=\"zzSend\" href=\"#\" target=\"_blank\" rel=\"noopener\"><svg viewBox=\"0 0 32 32\"><path d=\"M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.27-1.6a12.1 12.1 0 0 0 3.77.6C22.68 28 28 22.62 28 16.01 28 9.4 22.68 3 16.04 3zm5.38 15.6c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.18 5.06 4.46 2.97 1.28 2.97.85 3.5.8.57-.06 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z\"/><\/svg> <span id=\"zzSendTxt\">Send order on WhatsApp<\/span> <\/a><p class=\"zz-warn\" id=\"zzWarn\"><\/p><a class=\"zz-btn zz-call\" id=\"zzCall\" href=\"tel:+97143236339\">Prefer to talk? Call +971 4 323 6339<\/a><\/aside><\/div><\/div><\/section>`;\n\n  function findTarget(){\n    var slot=document.getElementById('zz-order-slot');\n    if(slot) return {el:slot, mode:'inside'};\n    var stats=document.querySelector('section.zz-stats');\n    if(stats) return {el:stats, mode:'after'};\n    var hs=document.querySelectorAll('h1,h2,h3');\n    for(var i=0;i<hs.length;i++){\n      if(/Diesel Delivered/i.test(hs[i].textContent)){\n        var el=hs[i], W=window.innerWidth*0.9;\n        while(el.parentElement && el.parentElement!==document.body && el.getBoundingClientRect().width<W) el=el.parentElement;\n        return {el:el, mode:'before'};\n      }\n    }\n    return null;\n  }\n\n  var tries=0;\n  function mount(){\n    if(document.getElementById('zz-order')) return;\n    var t=findTarget();\n    if(!t){ if(++tries<20) setTimeout(mount,300); return; }\n    var box=document.createElement('div'); box.innerHTML=MARKUP;\n    var node=box.firstChild;\n    if(t.mode==='inside') t.el.appendChild(node);\n    else if(t.mode==='after') t.el.parentNode.insertBefore(node,t.el.nextSibling);\n    else t.el.parentNode.insertBefore(node,t.el);\n    init();\n  }\n\n  function init(){\n  \n  \n  \n\n  var GAL = 4.54609; // 1 imperial gallon = 4.54609 litres\n  var $ = function(id){return document.getElementById(id)};\n  var unit = CONFIG.DEFAULT_UNIT, litres = CONFIG.DEFAULT_QTY_LITRES, use = 'Generator', rUnit = 'G', pay = 'Cash';\n  var qty=$('zzQty'), range=$('zzRange'), segBtns=document.querySelectorAll('.zz-q .zz-qty .zz-seg button'), rBtns=document.querySelectorAll('.zz-q .zz-rseg button');\n  function rate(){ var v=parseFloat(String($('zzRate').value).replace(',','.')); return v>0 ? v : 0; }\n  function perLitre(){ var r=rate(); return rUnit==='G' ? r/GAL : r; }\n\n  CONFIG.EMIRATES.forEach(function(e){var o=document.createElement('option');o.textContent=e;$('zzEm').appendChild(o)});\n  var d=new Date(); var iso=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);\n  $('zzDate').value=iso;\n  $('zzDate').min=iso;\n\n  function toUnit(l){return unit==='G'? l/GAL : l}\n  function toL(v){return unit==='G'? v*GAL : v}\n  function fmt(n,dp){return n.toLocaleString('en-US',{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0})}\n  function uName(){return unit==='G'?'gal':'L'}\n\n  function presets(){\n    var box=$('zzPresets'); box.innerHTML='';\n    var list = unit==='G' ? [200,500,1000,2000] : [1000,2000,5000,10000];\n    list.forEach(function(v){\n      var b=document.createElement('button'); b.type='button'; b.textContent=fmt(v)+' '+uName();\n      b.onclick=function(){litres=toL(v);sync(true)}; box.appendChild(b);\n    });\n    range.max = unit==='G'? 2500 : 11000;\n    range.step = unit==='G'? 10 : 50;\n    qty.step = range.step;\n  }\n\n  function sync(setInput){\n    var v=Math.round(toUnit(litres));\n    if(setInput) qty.value=v;\n    range.value=Math.min(v,+range.max);\n    var r=rate(), pl=perLitre(), sub=litres*pl, vat=sub*CONFIG.VAT, tot=sub+vat;\n    $('zzOutQty').textContent = fmt(litres)+' L  \u00b7  '+fmt(litres/GAL)+' gal';\n    var T=$('zzOutTot');\n    if(r){\n      $('zzOutRate').textContent='AED '+fmt(r,2)+(rUnit==='G'?' / gal':' / L')+' \u00b7 '+pay;\n      $('zzOutSub').textContent='AED '+fmt(sub,2);\n      $('zzOutVat').textContent='AED '+fmt(vat,2);\n      T.textContent='AED '+fmt(tot); T.className='';\n      $('zzSendTxt').textContent='Send order on WhatsApp';\n    } else {\n      $('zzOutRate').textContent='Enter your rate';\n      $('zzOutSub').textContent='\u2014'; $('zzOutVat').textContent='\u2014';\n      T.textContent='Ask for rate'; T.className='zz-ask';\n      $('zzSendTxt').textContent=\"Ask today's rate & order on WhatsApp\";\n    }\n    var note = r ? 'Estimate using the rate you entered. Rates move daily with the market \u2014 final rate confirmed on order.'\n                 : 'Enter the rate we quoted you to see the total. Rates change daily and differ for cash and credit.';\n    if(litres>=CONFIG.BULK_FROM_LITRES) note += ' Large order \u2014 bulk rates available.';\n    $('zzNote').textContent=note;\n    var h=$('zzHint');\n    if(r && ((rUnit==='L' && r>9) || (rUnit==='G' && r<8))){ h.style.display='block'; h.textContent='Please check: is this rate per '+(rUnit==='L'?'gallon':'litre')+'? Switch the unit if so.'; }\n    else h.style.display='none';\n    var w=$('zzWarn');\n    if(litres>0 && litres<CONFIG.MIN_ORDER_LITRES){w.style.display='block';w.textContent='Minimum delivery is '+fmt(CONFIG.MIN_ORDER_LITRES)+' L ('+fmt(CONFIG.MIN_ORDER_LITRES/GAL)+' gal).';}\n    else w.style.display='none';\n    buildLink(tot,r);\n  }\n\n  function buildLink(tot,r){\n    var lines=[\n      'New diesel order \u2014 zamzamfuel.ae',\n      'Quantity: '+fmt(litres)+' L ('+fmt(litres/GAL)+' gal)',\n      'For: '+use,\n      'City: '+($('zzEm').value||'-'),\n      'Site: '+($('zzLoc').value||'-'),\n      'Company: '+($('zzCo').value||'-'),\n      'Date: '+($('zzDate').value||'-')\n    ];\n    lines.push('Payment: '+pay);\n    if(r) lines.push('Rate entered: AED '+fmt(r,2)+(rUnit==='G'?' per gallon':' per litre')+' \u2192 est. AED '+fmt(tot)+' incl. VAT');\n    else lines.push('Please send me today\\'s rate.');\n    $('zzSend').href='https://wa.me/'+CONFIG.WHATSAPP+'?text='+encodeURIComponent(lines.join('\\n'));\n    $('zzAsk').href='https://wa.me/'+CONFIG.WHATSAPP+'?text='+encodeURIComponent('Hello ZamZam Fuel, please send today\\'s diesel rate ('+pay+') for about '+fmt(litres/GAL)+' gallons'+($('zzEm').value?' in '+$('zzEm').value:'')+'.');\n  }\n\n  qty.addEventListener('input',function(){litres=Math.max(0,toL(+qty.value||0));sync(false)});\n  range.addEventListener('input',function(){litres=toL(+range.value);sync(true)});\n  segBtns.forEach(function(b){b.addEventListener('click',function(){\n    unit=b.getAttribute('data-u');\n    segBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});\n    presets(); sync(true);\n  })});\n  document.querySelectorAll('#zzUse button').forEach(function(b){b.addEventListener('click',function(){\n    use=b.textContent;\n    document.querySelectorAll('#zzUse button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});\n    sync(false);\n  })});\n  ['zzEm','zzLoc','zzCo','zzDate','zzRate'].forEach(function(i){$(i).addEventListener('input',function(){sync(false)})});\n  rBtns.forEach(function(b){b.addEventListener('click',function(){\n    rUnit=b.getAttribute('data-r');\n    rBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});\n    sync(false);\n  })});\n  document.querySelectorAll('#zzPay button').forEach(function(b){b.addEventListener('click',function(){\n    pay=b.textContent;\n    document.querySelectorAll('#zzPay button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});\n    sync(false);\n  })});\n\n  $('zzSend').addEventListener('click',function(e){\n    var loc=$('zzLoc');\n    if(litres<CONFIG.MIN_ORDER_LITRES||!loc.value.trim()){\n      e.preventDefault();\n      if(!loc.value.trim()){loc.classList.add('zz-err');loc.focus();var w=$('zzWarn');w.style.display='block';w.textContent='Please enter your site / area so we can send your order.';setTimeout(function(){loc.classList.remove('zz-err')},2000);}\n      return;\n    }\n    if(typeof gtag==='function') gtag('event','generate_lead',{method:'quote_calculator',has_rate:!!rate()});\n  });\n\n  segBtns.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-u')===unit)});\n  presets(); sync(true);\n}\n\n  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();\n})();\n"], ["js", "\n(function(){\n  var WHATSAPP = '971545252988';\n  var TRUCK_LOAD_L = 5000;      // how much one delivery usually carries (for \"suggested deliveries\")\n  var GAL = 4.54609, PF = 0.8;\n  var $ = function(id){ return document.getElementById(id); };\n  var kva = 100, load = 75, hrs = 12, days = 7;\n\n  function chips(box, list, unit, cb, cur){\n    list.forEach(function(v){\n      var b = document.createElement('button'); b.type = 'button'; b.textContent = v + (v === 1 && unit === ' days' ? ' day' : unit); b.setAttribute('aria-pressed', v === cur);\n      b.onclick = function(){ [].forEach.call(box.children, function(x){ x.setAttribute('aria-pressed', x === b); }); cb(v); };\n      box.appendChild(b);\n    });\n  }\n  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }\n\n  // litres per hour \u2248 kW \u00d7 (0.036 + 0.244 \u00d7 load)  \u2014 fitted to standard diesel genset consumption charts\n  function calc(){\n    var kw = kva * PF, l = load / 100;\n    var perH = kw * (0.036 + 0.244 * l), perD = perH * hrs, total = perD * days;\n    var eff = (kw * l) / perH;  // kWh produced per litre\n    $('zgKva').textContent = kva; $('zgLoad').textContent = load; $('zgHrs').textContent = hrs;\n    $('zgTotal').textContent = fmt(total);\n    $('zgTotalSub').textContent = '\u2248 ' + fmt(total / GAL) + ' gallons for ' + days + (days === 1 ? ' day' : ' days');\n    $('zgPerH').textContent = perH.toFixed(perH < 10 ? 1 : 0) + ' L';\n    $('zgPerD').textContent = fmt(perD) + ' L';\n    $('zgMonth').textContent = fmt(perD * 30) + ' L';\n    $('zgDeliv').textContent = Math.max(1, Math.ceil(total / TRUCK_LOAD_L));\n    var pct = Math.min(100, Math.max(5, (eff - 1.5) / (3.6 - 1.5) * 100));\n    $('zgGauge').style.width = pct + '%';\n    $('zgGaugeL').textContent = 'Fuel efficiency at this load: ' + eff.toFixed(1) + ' kWh per litre' + (load < 40 ? ' \u2014 light loads waste fuel' : '');\n    var msg = ['Generator diesel order \u2014 zamzamfuel.ae',\n      'Generator: ' + kva + ' kVA at ~' + load + '% load',\n      'Running: ' + hrs + ' h/day for ' + days + ' days',\n      'Estimated need: ' + fmt(total) + ' L (' + fmt(total / GAL) + ' gal)',\n      'Site / area: ',\n      'Please send today\\'s rate.'];\n    $('zgWa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg.join('\\n'));\n    $('zgWa').textContent = 'Order ' + fmt(total) + ' L on WhatsApp';\n    return total;\n  }\n\n  $('zgKvaR').addEventListener('input', function(e){ kva = +e.target.value; [].forEach.call($('zgKvaC').children, function(x){ x.setAttribute('aria-pressed', false); }); calc(); });\n  $('zgLoadR').addEventListener('input', function(e){ load = +e.target.value; calc(); });\n  $('zgHrsR').addEventListener('input', function(e){ hrs = +e.target.value; calc(); });\n  $('zgDays').addEventListener('input', function(e){ days = Math.max(1, Math.min(365, +e.target.value || 1)); [].forEach.call($('zgDaysC').children, function(x){ x.setAttribute('aria-pressed', false); }); calc(); });\n  chips($('zgKvaC'), [20, 50, 100, 250, 500, 1000], ' kVA', function(v){ kva = v; $('zgKvaR').value = v; calc(); }, 100);\n  chips($('zgDaysC'), [1, 7, 30], ' days', function(v){ days = v; $('zgDays').value = v; calc(); }, 7);\n\n  // send the litres to the quote calculator (if it's on the page)\n  $('zgUse').addEventListener('click', function(){\n    var total = Math.round(calc());\n    var q = document.getElementById('zzQty'), lb = document.querySelector('.zz-q .zz-seg button[data-u=\"L\"]');\n    if (!q) { window.location.href = '/#zz-order'; return; }\n    if (lb) lb.click();\n    q.value = total; q.dispatchEvent(new Event('input', { bubbles: true }));\n    var use = document.querySelectorAll('#zzUse button');\n    if (use[0]) use[0].click();  // \"Generator\"\n    document.getElementById('zz-order').scrollIntoView({ behavior: 'smooth', block: 'start' });\n  });\n  $('zgWa').addEventListener('click', function(){ if (typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'generator_calculator' }); });\n\n  calc();\n})();\n"], ["js", "\n(function(){\n  var B = 'https://files.saasuae.gositebuilder.com/';\n  /* PHOTOS \u2014 size: 'w2' = wide, 'h2' = tall, '' = normal */\n  var PHOTOS = [\n    { src: B+'a2/fb/a2fb6891-0529-4f4e-9439-09da2d3b4e50.jpg', tag: 'Our yard', cap: 'Tanker fleet at our Ras Al Khor yard', size: 'w2 h2' },\n    { src: B+'0c/3d/0c3dbefb-cc4c-4533-a8d9-49bf5d48ecfa.jpg', tag: 'Storage', cap: '120,000-litre diesel storage tank', size: 'h2' },\n    { src: B+'32/0c/320c2d5f-4831-4c04-8e73-29a44f2cc833.jpg', tag: 'Our yard', cap: 'Our fleet at sunset', size: 'h2' },\n    { src: B+'6c/a4/6ca41d17-eff2-49d7-a9e3-43bf9df45404.jpg', tag: 'Our yard', cap: 'Tanker fleet ready at Ras Al Khor', size: 'w2' },\n    { src: B+'5c/03/5c03a129-28a5-41be-82fc-432079729236.jpg', tag: 'Our depot', cap: 'Diesel storage in Ras Al Khor', size: '' },\n    { src: B+'b8/8a/b88ad119-b898-4d4a-b8bb-750606c2ec7c.jpg', tag: 'Storage', cap: '22,000-gallon diesel tank', size: '' },\n    { src: B+'e5/91/e5916aa9-96c7-4373-a5a2-11be19c1000b.jpg', tag: 'Our yard', cap: 'Diesel storage tank on site', size: '' },\n    { src: B+'ea/ba/eaba61b0-c26d-444d-98dd-797281f9d387.jpg', tag: 'Safety', cap: 'Fire safety equipment on site', size: '' },\n    { src: B+'79/44/794436f7-9748-4003-b133-1890f0c7267d.jpg', tag: 'Equipment', cap: 'Diesel pump and flow meter', size: 'w2' },\n    { src: B+'6b/45/6b45a29e-3990-41a6-bbe6-d610c56b329d.jpg', tag: 'Fleet', cap: 'Tankers for every order size', size: '' },\n    { src: B+'63/21/632161af-6969-4c64-8d23-d5b82cfbbb90.jpg', tag: 'Fleet', cap: 'Delivery trucks lined up for dispatch', size: '' },\n    { src: B+'5e/0c/5e0ce693-bb95-4746-822b-5b3af017170c.jpg', tag: 'Bulk supply', cap: 'Bulk diesel, ready to roll', size: 'w2' },\n    { src: B+'3b/32/3b326c6a-c7f1-4d42-a5b4-dbcfff8e67d3.jpg', tag: 'On the road', cap: 'Delivering to your site', size: 'w2' },\n    { src: B+'e9/f8/e9f8dd2f-20b6-48bc-95a4-9cc7a68bca5d.jpg', tag: 'Construction', cap: 'Keeping site machinery fuelled', size: 'w2' },\n    { src: B+'3e/f3/3ef3acf5-77ef-4598-8205-181da42f2545.jpg', tag: 'Heavy equipment', cap: 'Diesel for excavators & loaders', size: 'w2' },\n    { src: B+'f2/71/f27197a8-005e-48d2-bac1-2b017a83d702.jpg', tag: 'On-site', cap: 'Direct fuelling into your equipment', size: 'w2' }\n  ];\n\n  var grid = document.getElementById('zzGalGrid');\n  PHOTOS.forEach(function(p, i){\n    var b = document.createElement('button');\n    b.type = 'button'; b.className = 'zz-t ' + (p.size || '');\n    b.setAttribute('aria-label', 'Open photo: ' + p.cap);\n    b.innerHTML = '<img loading=\"lazy\" decoding=\"async\" alt=\"' + p.cap.replace(/\"/g,'&quot;') + '\" src=\"' + p.src + '\"><span class=\"zz-cap\"><small>' + p.tag + '<\/small>' + p.cap + '<\/span>';\n    b.onclick = function(){ open(i); };\n    grid.appendChild(b);\n  });\n\n  var lb = document.createElement('div'); lb.className = 'zz-lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Photo viewer');\n  lb.innerHTML = '<img alt=\"\"><div class=\"zz-lc\"><\/div><button class=\"zz-x\" aria-label=\"Close\">\u00d7<\/button><button class=\"zz-pv\" aria-label=\"Previous\">\u2039<\/button><button class=\"zz-nx\" aria-label=\"Next\">\u203a<\/button>';\n  document.body.appendChild(lb);\n  var cur = 0, im = lb.querySelector('img'), lc = lb.querySelector('.zz-lc'), lastFocus = null;\n  function show(i){ cur = (i + PHOTOS.length) % PHOTOS.length; im.src = PHOTOS[cur].src; im.alt = PHOTOS[cur].cap; lc.textContent = PHOTOS[cur].cap + '  \u00b7  ' + (cur+1) + ' / ' + PHOTOS.length; }\n  function open(i){ lastFocus = document.activeElement; show(i); lb.classList.add('on'); document.documentElement.style.overflow = 'hidden'; lb.querySelector('.zz-x').focus(); }\n  function close(){ lb.classList.remove('on'); document.documentElement.style.overflow = ''; if (lastFocus) lastFocus.focus(); }\n  lb.querySelector('.zz-x').onclick = close;\n  lb.querySelector('.zz-pv').onclick = function(e){ e.stopPropagation(); show(cur - 1); };\n  lb.querySelector('.zz-nx').onclick = function(e){ e.stopPropagation(); show(cur + 1); };\n  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });\n  document.addEventListener('keydown', function(e){\n    if (!lb.classList.contains('on')) return;\n    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);\n  });\n  var sx = null;\n  lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive: true });\n  lb.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });\n})();\n"], ["application/ld+json", "\n{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[\n{\"@type\":\"Question\",\"name\":\"What is the minimum order for diesel delivery?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our minimum delivery is 500 litres (about 110 gallons).\"}},\n{\"@type\":\"Question\",\"name\":\"Which areas do you deliver diesel to?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Our 36 tankers deliver anywhere in Dubai from our base in Ras Al Khor Industrial Area 2. Customers from other emirates can send their own tankers to load at our yard.\"}},\n{\"@type\":\"Question\",\"name\":\"What quality of diesel do you supply?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"We supply 10 ppm ultra-low sulphur diesel.\"}},\n{\"@type\":\"Question\",\"name\":\"How quickly can you deliver diesel?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Same-day delivery is available. Orders placed in the morning can usually be delivered the same day.\"}},\n{\"@type\":\"Question\",\"name\":\"How is diesel priced?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Rates follow the international market and can change daily. Cash and credit rates differ, and bulk or contract orders get better rates. Contact us for today's rate. Invoices include 5% VAT.\"}},\n{\"@type\":\"Question\",\"name\":\"What documents do I get with a diesel delivery?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Every delivery comes with a signed delivery order and a VAT invoice.\"}},\n{\"@type\":\"Question\",\"name\":\"Do you offer monthly diesel supply contracts?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Businesses with regular consumption can set up a supply contract with scheduled deliveries and monthly invoicing.\"}}\n]}\n"]];
+
+  function build(){
+    if (document.querySelector('.zz-home')) return;
+    var rows = document.querySelectorAll('.row');
+    // the real header = the row with the logo / menu (a banner row can sit above it)
+    var navEl = document.querySelector('.bk-extendednavigation, .bk-branding');
+    var header = (navEl && navEl.closest('.row')) || rows[0];
+    // remove the old sections that were pasted into Embeds earlier
+    [].forEach.call(document.querySelectorAll('.embed-content'), function(e){
+      if (/zz-|ZAMZAM FUEL/.test(e.innerHTML)) {
+        var row = e.closest('.row'); if (row && row !== header && row.parentNode) row.parentNode.removeChild(row);
+      }
+    });
+    [].forEach.call(document.querySelectorAll('section.zz-stats,section.zz-q,section.zz-ind,section.zz-faq,section.zz-cta,section.zz-hero,section.zz-gen,section.zz-gal'), function(s){ s.parentNode && s.parentNode.removeChild(s); });
+
+    document.documentElement.classList.add('zz-home-on');
+    if (header) header.classList.add('zz-head-row');
+    var box = document.createElement('div'); box.className = 'zz-home'; box.innerHTML = window.innerWidth <= 760 ? HTML.replace('a2/fb/a2fb6891-0529-4f4e-9439-09da2d3b4e50.jpg', 'ff/b6/ffb601a7-a790-4168-9e74-12712e4c4b7c.jpg') : HTML; /* smaller top photo on phones */
+    var anchor = header ? (header.closest('.bk-zone') || header) : null;
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    else document.body.insertBefore(box, document.body.firstChild);
+
+    /* SEO: the H1 typed in the site builder (in the page itself, so Google and SEO tools see it) becomes the big hero headline.
+       It keeps the hero's look and wording; only one H1 stays on the page. */
+    (function(){
+      var mine = box.querySelector('h1');
+      var own = [].filter.call(document.querySelectorAll('h1'), function(h){ return !box.contains(h) && !h.closest('.zz-foot'); })[0];
+      if (!mine || !own) return;
+      own.className = mine.className; own.setAttribute('style', mine.getAttribute('style') || ''); own.innerHTML = mine.innerHTML;
+      mine.parentNode.replaceChild(own, mine);
+    })();
+
+    JS.forEach(function(p){
+      var s = document.createElement('script');
+      if (p[0] !== 'js') s.type = p[0];
+      s.text = p[1];
+      box.appendChild(s);
+    });
+    // keep the closing "Running low?" band as the very last section, after any native text you add
+    var cta = box.querySelector('section.zz-cta');
+    var textZones = [].filter.call(document.querySelectorAll('.zz-home ~ .bk-zone'), function(z){
+      return [].some.call(z.querySelectorAll('.row.row--style-light'), function(r){
+        return getComputedStyle(r).display !== 'none' && !r.querySelector('.bk-embed') && (r.innerText || '').trim();
+      });
+    });
+    if (cta && textZones.length) { var last = textZones[textZones.length - 1]; last.parentNode.insertBefore(cta, last.nextSibling); }
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function(){ t.scrollIntoView(); }, 200); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+</script>
+<script>
+/* ===== animations & effects ===== */
+(function(){
+  if (window.__zzFx) return; window.__zzFx = true;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function ready(fn){
+    var n = 0;
+    (function wait(){
+      if (document.querySelector('.zz-home .zz-hero') && document.querySelector('#zz-order .zz-sum')) return fn();
+      if (++n < 100) setTimeout(wait, 100);
+    })();
+  }
+
+  ready(function(){
+    var root = document.documentElement, home = document.querySelector('.zz-home'), hero = home.querySelector('.zz-hero');
+    if (!reduce) root.classList.add('zz-fx');
+
+    /* 1. fuel-level bar */
+    var prog = document.createElement('div'); prog.className = 'zz-prog'; document.body.appendChild(prog);
+
+    /* 2. sticky header */
+    var headRow = document.querySelector('.zz-head-row') || document.querySelector('.row');
+    var headZone = headRow && (headRow.closest('.bk-zone') || headRow);
+    if (headZone && headZone.parentNode === document.body) headZone.classList.add('zz-sticky');
+    else if (headRow) headRow.classList.add('zz-sticky');
+
+    /* 3. tanker on the road */
+    var road = document.createElement('div'); road.className = 'zz-road'; road.setAttribute('aria-hidden', 'true');
+    road.innerHTML =
+      '<svg class="zz-truck" viewBox="0 0 240 80">' +
+        '<defs><linearGradient id="zzTank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD15A"/><stop offset=".55" stop-color="#F2B705"/><stop offset="1" stop-color="#B98400"/><\/linearGradient>' +
+        '<linearGradient id="zzBeamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/><\/linearGradient><\/defs>' +
+        '<polygon class="zz-beam" points="228,47 330,30 330,66" fill="url(#zzBeamG)"/>' +
+        '<g class="zz-bounce">' +
+          '<rect x="10" y="17" width="150" height="38" rx="19" fill="url(#zzTank)"/>' +
+          '<rect x="10" y="33" width="150" height="5" fill="#0B2545" opacity=".85"/>' +
+          '<text x="85" y="30" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="10" fill="#0B2545" letter-spacing="1.5">ZAMZAM FUEL<\/text>' +
+          '<text x="85" y="50" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-weight="700" font-size="7" fill="#0B2545" opacity=".8">DIESEL · 10 PPM<\/text>' +
+          '<rect x="66" y="12" width="34" height="5" rx="2" fill="#C99A00"/>' +
+          '<path d="M165 56V24q0-6 6-6h28q6 0 10 8l12 18q4 4 4 10v2z" fill="#F4F6F9"/>' +
+          '<path d="M174 24h24q4 0 7 6l8 12h-39z" fill="#16304F"/>' +
+          '<rect x="222" y="44" width="5" height="5" rx="1.5" fill="#FFE7A0"/>' +
+          '<rect x="6" y="55" width="222" height="6" rx="2" fill="#20262E"/>' +
+        '<\/g>' +
+        '<g fill="#0D1117" stroke="#3A4250" stroke-width="2">' +
+          [36, 62, 138, 204].map(function(x){ return '<g class="zz-wh"><circle cx="' + x + '" cy="63" r="9"/><path d="M' + (x-6) + ' 63h12M' + x + ' 57v12" stroke="#7A8494" stroke-width="1.6"/><\/g>'; }).join('') +
+        '<\/g>' +
+      '<\/svg>';
+    hero.appendChild(road);
+
+    /* 4. ticker band after the hero */
+    var words = ['10 ppm ultra-low sulphur', 'Same-day delivery', '36 tankers', 'Emergency delivery', 'Cash & credit rates', 'Since 2008', 'Generators · Sites · Fleets'];
+    var line = words.map(function(w, i){ return '<span' + (i % 2 ? ' class="o"' : '') + '>' + w + '<\/span>'; }).join('');
+    var marq = document.createElement('div'); marq.className = 'zz-marq'; marq.setAttribute('aria-hidden', 'true');
+    marq.innerHTML = '<div class="zz-mt">' + line + line + '<\/div>';
+    hero.parentNode.insertBefore(marq, hero.nextSibling);
+
+    /* 5. slide-in on scroll */
+    var groups = [
+      ['.zz-stats .zz-eyebrow, .zz-stats h2', ''], ['.zz-stats .zz-s', ''], ['.zz-stats .zz-b', ''],
+      ['.zz-q .zz-eyebrow, .zz-q h2, .zz-q .zz-sub', ''], ['.zz-q .zz-card', ''],
+      ['.zz-gen .zz-eb, .zz-gen h2, .zz-gen .zz-sub', ''], ['.zz-gen .zz-card', ''],
+      ['.zz-ind > .zz-in > .zz-eyebrow, .zz-ind > .zz-in > h2, .zz-ind > .zz-in > .zz-sub', ''], ['.zz-ind .zz-c', ''],
+      ['.zz-ind .zz-steps', ''], ['.zz-ind .zz-steps li', ''],
+      ['.zz-gal .zz-head > *', 'zz-left'], ['.zz-gal .zz-t', 'zz-clip'],
+      ['.zz-faq .zz-side', 'zz-left'], ['.zz-faq details', ''],
+      ['.zz-cta .zz-in > *', '']
+    ];
+    var io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        (e.target.__zzItems || [e.target]).forEach(function(x){ x.classList.add('zz-iv'); });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+    if (io) groups.forEach(function(g){
+      [].forEach.call(home.querySelectorAll(g[0]), function(el, i){
+        el.classList.add('zz-rv'); if (g[1]) el.classList.add(g[1]);
+        el.style.setProperty('--d', ((i % 6) * 0.09) + 's');
+        el.addEventListener('transitionend', function done(ev){
+          if (ev.target !== el || !el.classList.contains('zz-iv')) return;
+          if (ev.propertyName !== 'opacity' && ev.propertyName !== 'clip-path') return;
+          el.removeEventListener('transitionend', done);
+          setTimeout(function(){ el.classList.remove('zz-rv', 'zz-iv', 'zz-left', 'zz-clip'); el.style.removeProperty('--d'); }, 400);
+        });
+        if (g[1] === 'zz-clip') {          // clipped items can't be seen by the observer: watch their container
+          var box = el.parentNode; if (!box.__zzItems) { box.__zzItems = []; io.observe(box); } box.__zzItems.push(el);
+        } else io.observe(el);
+      });
+    });
+
+    if (!reduce && finePointer){
+      /* 6. 3D tilt cards */
+      [].forEach.call(home.querySelectorAll('.zz-ind .zz-c, .zz-gal .zz-t, .zz-stats .zz-s'), function(c){
+        c.classList.add('zz-tilt');
+        if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+        var gl = document.createElement('span'); gl.className = 'zz-glare'; c.appendChild(gl);
+        c.addEventListener('mousemove', function(e){
+          var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          c.style.transition = 'transform .08s';
+          c.style.transform = 'perspective(900px) rotateX(' + ((.5 - y) * 8).toFixed(2) + 'deg) rotateY(' + ((x - .5) * 10).toFixed(2) + 'deg) translateZ(0)';
+          c.style.setProperty('--gx', (x * 100) + '%'); c.style.setProperty('--gy', (y * 100) + '%');
+        });
+        c.addEventListener('mouseleave', function(){ c.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; c.style.transform = ''; });
+      });
+
+      /* 7a. magnetic buttons */
+      [].forEach.call(home.querySelectorAll('.zz-hero .zz-btn, .zz-cta a, .zz-ind .zz-go, #zzSend, #zgWa'), function(b){
+        b.addEventListener('mousemove', function(e){
+          var r = b.getBoundingClientRect();
+          b.style.transform = 'translate(' + ((e.clientX - r.left - r.width/2) * .18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height/2) * .25).toFixed(1) + 'px)';
+        });
+        b.addEventListener('mouseleave', function(){ b.style.transform = ''; });
+      });
+
+      /* 9. cursor spotlight */
+      var spot = document.createElement('div'); spot.className = 'zz-spot'; document.body.appendChild(spot);
+      var mx = innerWidth/2, my = innerHeight/2, sx = mx, sy = my;
+      document.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; spot.classList.add('on'); }, { passive: true });
+      (function follow(){ sx += (mx - sx) * .12; sy += (my - sy) * .12; spot.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)'; requestAnimationFrame(follow); })();
+    }
+
+    /* 7b. shining buttons */
+    if (!reduce) [].forEach.call(home.querySelectorAll('.zz-hero .zz-p, .zz-cta .zz-p, .zz-ind .zz-go, #zzSend, #zgWa'), function(b){ b.classList.add('zz-shine'); });
+
+    /* 8. totals pop when they change */
+    if (!reduce && 'MutationObserver' in window) ['zzOutTot', 'zgTotal'].forEach(function(id){
+      var el = document.getElementById(id); if (!el) return; var last = el.textContent, t;
+      new MutationObserver(function(){
+        if (el.textContent === last) return; last = el.textContent;
+        clearTimeout(t); el.classList.remove('zz-pop'); void el.offsetWidth; el.classList.add('zz-pop');
+        t = setTimeout(function(){ el.classList.remove('zz-pop'); }, 500);
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+
+    /* 10. fuel-gauge back to top */
+    var top = document.createElement('button'); top.type = 'button'; top.className = 'zz-top'; top.setAttribute('aria-label', 'Back to top');
+    top.innerHTML = '<svg viewBox="0 0 54 54"><defs><linearGradient id="zzTopGrad"><stop offset="0" stop-color="#F2B705"/><stop offset="1" stop-color="#FF7A1A"/><\/linearGradient><\/defs><circle class="bg" cx="27" cy="27" r="24"/><circle class="fg" cx="27" cy="27" r="24"/><\/svg><b>↑<\/b>';
+    top.onclick = function(){ window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+    document.body.appendChild(top);
+    var fg = top.querySelector('.fg');
+
+    /* scroll: progress, sticky shadow, hero parallax, gauge */
+    var slides = hero.querySelector('.zz-slides'), heroIn = hero.querySelector('.zz-in'), ticking = false;
+    function onScroll(){
+      ticking = false;
+      var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, y / max) : 0;
+      prog.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      fg.style.strokeDashoffset = (150.8 * (1 - p)).toFixed(1);
+      top.classList.toggle('on', y > 700);
+      if (headZone) (headZone.classList.contains('zz-sticky') ? headZone : headRow).classList.toggle('zz-stuck', y > 20);
+      if (!reduce && y < innerHeight * 1.2){
+        if (slides) slides.style.transform = 'translateY(' + (y * .28).toFixed(1) + 'px)';
+        if (heroIn) { heroIn.style.transform = 'translateY(' + (y * .12).toFixed(1) + 'px)'; heroIn.style.opacity = Math.max(0, 1 - y / 750).toFixed(3); }
+      }
+    }
+    window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+  });
+})();
+</script>
