@@ -747,3 +747,153 @@ html.zz-ar body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) :is(p,li,span,a,
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
 })();
 </script>
+
+<style id="zz-faq-css">
+/* ---------- premium FAQ ---------- */
+html body section.zz-faq.zz-fq{position:relative;padding:104px 24px !important;overflow:hidden;
+  background:radial-gradient(720px 400px at 8% 18%,rgba(242,183,5,.075),transparent 70%),radial-gradient(820px 460px at 96% 92%,rgba(255,122,26,.06),transparent 70%) !important}
+html body .zz-fq .zz-in{grid-template-columns:minmax(0,.92fr) minmax(0,1.5fr) !important;gap:72px !important;align-items:start !important}
+html body .zz-fq .zz-side{position:sticky;top:110px}
+html body .zz-fq .zz-side h2{font-size:clamp(36px,4.4vw,56px) !important;line-height:.98 !important;letter-spacing:.005em;margin:0 0 18px !important;color:#fff !important}
+html body .zz-fq .zz-side h2 span{background:linear-gradient(90deg,#F2B705,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html body .zz-fq .zz-side > p{font-size:16.5px !important;line-height:1.65 !important;color:rgba(232,237,244,.68) !important;margin:0 0 30px !important;max-width:410px}
+
+/* contact card */
+.zz-fq-card{position:relative;border-radius:20px;padding:22px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.zz-fq-card::before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,#F2B705,#FF7A1A)}
+.zz-fq-who{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.zz-fq-ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#F2B705,#FF7A1A);box-shadow:0 10px 26px -8px rgba(242,183,5,.55)}
+.zz-fq-ic svg{width:24px;height:24px;fill:none;stroke:#0B1220;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .zz-fq .zz-fq-who b{display:block;color:#fff;font-size:17px;font-weight:700;line-height:1.25}
+html body .zz-fq .zz-fq-who span{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13.5px;color:rgba(232,237,244,.66)}
+.zz-fq-who span i{flex:none;width:8px;height:8px;border-radius:50%;background:#2FD27A;box-shadow:0 0 0 0 rgba(47,210,122,.6);animation:zzFqPulse 2s infinite}
+@keyframes zzFqPulse{0%{box-shadow:0 0 0 0 rgba(47,210,122,.55)}70%{box-shadow:0 0 0 8px rgba(47,210,122,0)}100%{box-shadow:0 0 0 0 rgba(47,210,122,0)}}
+.zz-fq-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .zz-fq .zz-side .zz-fq-btns a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:13px;font-weight:700;font-size:15px;text-decoration:none !important;border-bottom:0 !important;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
+.zz-fq-btns a svg{width:18px;height:18px;flex:none}
+html body .zz-fq .zz-side a.zz-fq-wa{background:#F2B705;color:#0B1220 !important;box-shadow:0 10px 24px -12px rgba(242,183,5,.8)}
+.zz-fq-wa svg{fill:#0B1220}
+html body .zz-fq .zz-side a.zz-fq-wa:hover{background:#FFC61A;transform:translateY(-1px)}
+html body .zz-fq .zz-side a.zz-fq-call{background:rgba(255,255,255,.05);color:#fff !important;border:1px solid rgba(255,255,255,.16) !important}
+.zz-fq-call svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .zz-fq .zz-side a.zz-fq-call:hover{border-color:rgba(242,183,5,.6) !important;transform:translateY(-1px)}
+html body .zz-fq .zz-fq-note{display:flex;align-items:center;gap:8px;margin:16px 0 0 !important;font-size:13px !important;color:rgba(232,237,244,.55) !important}
+.zz-fq-note svg{width:15px;height:15px;flex:none;fill:none;stroke:#F2B705;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* accordion */
+.zz-fq-list{display:flex;flex-direction:column;gap:12px}
+html body .zz-fq details{position:relative;margin:0 !important;border-radius:16px !important;overflow:hidden;
+  background:rgba(255,255,255,.035) !important;border:1px solid rgba(255,255,255,.08) !important;box-shadow:none !important;
+  transition:border-color .3s,background .3s,box-shadow .3s,opacity .6s,transform .6s}
+html body .zz-fq details:hover{border-color:rgba(255,255,255,.18) !important;background:rgba(255,255,255,.05) !important}
+html body .zz-fq details.zz-fq-on{background:linear-gradient(180deg,rgba(242,183,5,.085),rgba(255,255,255,.025)) !important;border-color:rgba(242,183,5,.38) !important;box-shadow:0 22px 46px -26px rgba(242,183,5,.45) !important}
+html body .zz-fq details::before{content:"";position:absolute;inset-inline-start:0;top:20px;bottom:20px;width:3px;border-radius:3px;background:linear-gradient(#F2B705,#FF7A1A);opacity:0;transition:opacity .3s}
+html body .zz-fq details.zz-fq-on::before{opacity:1}
+html body .zz-fq summary{display:grid !important;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:22px 24px !important;margin:0 !important;font-size:17.5px !important;font-weight:600 !important;line-height:1.35;color:#fff !important;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+html body .zz-fq summary::after{content:none !important;display:none !important}
+html body .zz-fq summary::-webkit-details-marker{display:none}
+html body .zz-fq summary:focus-visible{outline:2px solid #F2B705;outline-offset:-2px;border-radius:16px}
+.zz-fq-n{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:rgba(242,183,5,.6);min-width:24px;transition:color .3s}
+details.zz-fq-on .zz-fq-n{color:#F2B705}
+.zz-fq-q{min-width:0}
+.zz-fq-x{position:relative;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s}
+.zz-fq-x::before,.zz-fq-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:#fff;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+.zz-fq-x::after{transform:rotate(90deg)}
+summary:hover .zz-fq-x{border-color:rgba(242,183,5,.6)}
+details.zz-fq-on .zz-fq-x{transform:rotate(180deg);background:#F2B705;border-color:#F2B705}
+details.zz-fq-on .zz-fq-x::before,details.zz-fq-on .zz-fq-x::after{background:#0B1220}
+details.zz-fq-on .zz-fq-x::after{transform:rotate(0deg)}
+html body .zz-fq .zz-a{padding:0 !important;overflow:hidden}
+html body .zz-fq .zz-fq-ai{padding-block:0 24px;padding-inline:66px 78px;font-size:16px;line-height:1.7;color:rgba(232,237,244,.74)}
+html body .zz-fq .zz-fq-ai a{color:#F2B705;font-weight:600;text-decoration:none}
+html.zz-ar body .zz-fq :is(h2,p,span,b,a,summary,div){font-family:'Cairo','Barlow',system-ui,sans-serif !important;letter-spacing:0 !important}
+html.zz-ar body .zz-fq .zz-fq-n{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important}
+@media (max-width:900px){
+  html body section.zz-faq.zz-fq{padding:72px 20px !important}
+  html body .zz-fq .zz-in{grid-template-columns:1fr !important;gap:36px !important}
+  html body .zz-fq .zz-side{position:static}
+  html body .zz-fq .zz-side > p{max-width:none}
+}
+@media (max-width:520px){
+  html body section.zz-faq.zz-fq{padding:60px 16px !important}
+  html body .zz-fq summary{gap:12px;padding:18px 16px !important;font-size:16px !important}
+  .zz-fq-x{width:32px;height:32px}
+  html body .zz-fq .zz-fq-ai{padding-inline:52px 16px;padding-block:0 20px;font-size:15.5px}
+  .zz-fq-card{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){.zz-fq-x,.zz-fq-x::before,.zz-fq-x::after{transition:none}.zz-fq-who span i{animation:none}}
+</style>
+<script>
+(function(){
+  var tries = 0;
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function go(){
+    var s = document.querySelector('section.zz-faq');
+    if (!s) { if (++tries < 60) setTimeout(go, 100); return; }
+    if (s.classList.contains('zz-fq')) return;
+    s.classList.add('zz-fq');
+    var ar = document.documentElement.classList.contains('zz-ar') || /[؀-ۿ]/.test(s.textContent.slice(0, 300));
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var T = ar ? {
+      p: 'إجابات واضحة عن التوصيل والأسعار والمستندات. لم تجد إجابتك؟ فريقنا جاهز لمساعدتك برسالة واحدة.',
+      who: 'تحدّث مع فريقنا', hrs: 'الساحة مفتوحة يومياً · 6 ص – 9 م', wa: 'واتساب', call: 'اتصل بنا', note: 'نرد بالعربية والإنجليزية'
+    } : {
+      p: 'Straight answers on delivery, pricing and paperwork. Can’t find yours? Our team is one message away.',
+      who: 'Talk to our team', hrs: 'Yard open daily · 6 AM – 9 PM', wa: 'WhatsApp', call: 'Call us', note: 'We reply in English and Arabic'
+    };
+
+    /* left column */
+    var side = s.querySelector('.zz-side');
+    if (side) {
+      var h2 = side.querySelector('h2');
+      if (h2) { var w = h2.textContent.trim().split(/\s+/); if (w.length > 2) { var k = w.length - 2; h2.innerHTML = esc(w.slice(0, k).join(' ')) + ' <span>' + esc(w.slice(k).join(' ')) + '</span>'; } }
+      var p = side.querySelector('p:not(.zz-eyebrow):not(.zz-eb)'); if (p) p.textContent = T.p;
+      var card = document.createElement('div'); card.className = 'zz-fq-card';
+      card.innerHTML =
+        '<div class="zz-fq-who"><div class="zz-fq-ic"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><path d="M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"/><path d="M17 18c0 1.7-1.8 3-5 3"/></svg></div>' +
+        '<div><b>' + T.who + '</b><span><i></i>' + T.hrs + '</span></div></div>' +
+        '<div class="zz-fq-btns">' +
+          '<a class="zz-fq-wa" href="https://wa.me/971545252988" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.27-1.6a12.1 12.1 0 0 0 3.77.6C22.68 28 28 22.62 28 16.01 28 9.4 22.68 3 16.04 3zm5.38 15.6c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.18 5.06 4.46 2.97 1.28 2.97.85 3.5.8.57-.06 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>' + T.wa + '</a>' +
+          '<a class="zz-fq-call" href="tel:+97143236339"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>' + T.call + '</a>' +
+        '</div>' +
+        '<p class="zz-fq-note"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>' + T.note + '</p>';
+      (p || h2 || side.lastChild).insertAdjacentElement('afterend', card);
+    }
+
+    /* accordion */
+    var items = [].slice.call(s.querySelectorAll('details'));
+    if (items[0] && items[0].parentNode) items[0].parentNode.classList.add('zz-fq-list');
+    items.forEach(function(d, i){
+      var sum = d.querySelector('summary'), a = d.querySelector('.zz-a');
+      if (!sum || !a) return;
+      var q = sum.textContent.trim();
+      sum.innerHTML = '<span class="zz-fq-n">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="zz-fq-q">' + esc(q) + '</span><span class="zz-fq-x" aria-hidden="true"></span>';
+      a.innerHTML = '<div class="zz-fq-ai">' + a.innerHTML + '</div>';
+      if (d.open) d.classList.add('zz-fq-on');
+      sum.addEventListener('click', function(e){
+        e.preventDefault();
+        if (d.__busy) return;
+        if (d.open) close(d); else { items.forEach(function(o){ if (o !== d && o.open) close(o); }); open(d); }
+      });
+    });
+    function anim(a, from, to, done){
+      if (reduce || !a.animate) { done && done(); return; }
+      var x = a.animate([{ height: from + 'px', opacity: from ? 1 : 0 }, { height: to + 'px', opacity: to ? 1 : 0 }], { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      x.onfinish = function(){ done && done(); };
+    }
+    function open(d){
+      var a = d.querySelector('.zz-a'); d.__busy = true;
+      d.open = true; d.classList.add('zz-fq-on');
+      anim(a, 0, a.scrollHeight, function(){ d.__busy = false; });
+    }
+    function close(d){
+      var a = d.querySelector('.zz-a'); d.__busy = true;
+      d.classList.remove('zz-fq-on');
+      anim(a, a.scrollHeight, 0, function(){ d.open = false; d.__busy = false; });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
