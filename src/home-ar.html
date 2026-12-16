@@ -626,6 +626,7 @@ margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important
 
 
 
+
 <!-- ===== about block: turns the builder text (typed for Google) into a designed "About ZamZam Fuel" section ===== -->
 <style id="zz-about-css">
 .zz-about{--navy:#0B2545;--deep:#06172E;--amber:#F2B705;--orange:#FF7A1A;font-family:'Barlow',system-ui,sans-serif;color:#fff;padding:72px 24px;position:relative;overflow:hidden;box-sizing:border-box;background:radial-gradient(900px 420px at 85% 0%,rgba(242,183,5,.10),transparent 60%),radial-gradient(700px 380px at 0% 100%,rgba(255,122,26,.08),transparent 60%),linear-gradient(180deg,#050b16 0%,#081426 100%)}
@@ -659,6 +660,20 @@ html.zz-ar .zz-about :is(p,span,a,div,article){font-family:'Cairo','Barlow',syst
 @media (max-width:900px){.zz-about .zab-top{grid-template-columns:1fr;gap:24px}.zz-about .zab-cards{grid-template-columns:1fr 1fr}.zz-about .zab-card:last-child:nth-child(3n+1){grid-column:auto}.zz-about .zab-card:last-child:nth-child(2n+1){grid-column:1/-1}}
 @media (max-width:620px){.zz-about{padding:52px 18px}.zz-about .zab-cards{grid-template-columns:1fr}.zz-about .zab-fact b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.zz-about .zab-card{transition:none}.zz-about .zab-card:hover{transform:none}}
+/* extra builder text (typed in the builder for Google) styled as an article */
+.zz-prose-row{background:linear-gradient(180deg,#081426 0%,#050b16 100%) !important;padding:64px 24px 72px !important}
+.zz-prose-row .row__container{max-width:860px !important;margin:0 auto !important}
+.zz-prose-row :is(p,li,span,a,div){font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal !important;text-transform:none !important;text-align:start !important}
+.zz-prose-row h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800 !important;font-size:clamp(30px,4vw,44px) !important;line-height:1.05 !important;color:#fff !important;text-transform:uppercase !important;letter-spacing:.01em !important;margin:0 0 18px !important;text-align:start !important}
+.zz-prose-row h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:700 !important;font-size:22px !important;color:#F2B705 !important;text-transform:uppercase !important;letter-spacing:.04em !important;margin:34px 0 10px !important;padding-top:22px !important;border-top:1px solid rgba(255,255,255,.10) !important;text-align:start !important}
+.zz-prose-row p{font-size:17px !important;line-height:1.75 !important;color:rgba(255,255,255,.80) !important;margin:0 0 14px !important}
+.zz-prose-row ul,.zz-prose-row ol{margin:0 0 14px !important;padding:0 !important;list-style:none !important}
+.zz-prose-row li{position:relative;font-size:17px !important;line-height:1.7 !important;color:rgba(255,255,255,.80) !important;padding-inline-start:28px !important;margin:0 0 8px !important}
+.zz-prose-row li::before{content:"";position:absolute;inset-inline-start:4px;top:.62em;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#F2B705,#FF7A1A);transform:rotate(45deg)}
+.zz-prose-row a{color:#F2B705 !important;font-weight:600 !important;text-decoration:none !important}
+.zz-prose-row strong,.zz-prose-row b{color:#fff !important}
+html.zz-ar .zz-prose-row :is(p,li,span,a,div,h2,h3){font-family:'Cairo','Barlow',system-ui,sans-serif !important;letter-spacing:0 !important}
+@media (max-width:620px){.zz-prose-row{padding:48px 18px 56px !important}.zz-prose-row p,.zz-prose-row li{font-size:16px !important}}
 </style>
 <script>
 (function(){
@@ -714,6 +729,15 @@ html.zz-ar .zz-about :is(p,span,a,div,article){font-family:'Cairo','Barlow',syst
     wid.parentNode.removeChild(wid);
     if (!row.textContent.trim() && !row.querySelector('img,iframe,video,form,a')) row.parentNode.removeChild(row);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+
+  /* any other builder text block with headings (extra content for Google) gets the article look */
+  function prose(){
+    [].forEach.call(document.querySelectorAll('.bk-zone .row h2'), function(h){
+      if (h.closest('[class*="zz-"]') || h.closest('header') || h.closest('.bk-extendednavigation,.bk-branding')) return;
+      var row = h.closest('.row'); if (row && !row.classList.contains('zz-prose-row')) row.classList.add('zz-prose-row');
+    });
+  }
+  function all(){ run(); prose(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
 })();
 </script>

@@ -154,6 +154,11 @@ html body .zz-foot ul.zf-ct a,html body .zz-foot ul.zf-ct span.v{font-size:15px 
 html body .zz-foot ul.zf-ct a:hover{color:var(--amber) !important}
 html body .zz-foot ul.zf-ct small{display:block;font-size:12px !important;color:rgba(232,237,244,.5) !important;letter-spacing:.06em !important}
 /* bottom bar */
+html body .zz-foot nav.zz-share{position:relative;margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+html body .zz-foot nav.zz-share .zz-share-t{font-size:14px !important;font-weight:600 !important;color:rgba(232,237,244,.7) !important;margin-inline-end:4px}
+html body .zz-foot nav.zz-share a{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16) !important;background:rgba(255,255,255,.04);font-size:14px !important;font-weight:600 !important;color:#E8EDF4 !important;text-decoration:none !important;transition:border-color .2s,color .2s}
+html body .zz-foot nav.zz-share a:hover{border-color:var(--amber) !important;color:var(--amber) !important}
+html body .zz-foot nav.zz-share + .zf-bot{margin-top:28px}
 .zf-bot{position:relative;margin-top:96px;padding:20px 0 24px;border-top:1px solid var(--line) !important;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 html body .zz-foot .zf-bot span{font-size:14px !important;color:rgba(232,237,244,.55) !important}
 .zf-pol{display:flex;flex-wrap:wrap;gap:4px 20px}
@@ -295,6 +300,26 @@ html body .zz-foot[dir=rtl] .zf-b svg.ar{transform:scaleX(-1)}
     rows.forEach(function(r){ if (r !== oldFoot && isEmptyRow(r)) r.style.display = 'none'; });
     tilt(foot);
     altText(); setTimeout(altText, 2500);
+    share(foot);
+  }
+
+  /* share links: written in the page itself (for SEO tools), shown in the footer with this page's address */
+  function share(foot){
+    var nav = document.querySelector('nav.zz-share'), bot = foot.querySelector('.zf-bot');
+    if (!nav || !bot) return;
+    var ar = document.documentElement.classList.contains('zz-ar');
+    var url = encodeURIComponent(location.origin + location.pathname);
+    [].forEach.call(nav.querySelectorAll('a[data-share]'), function(a){
+      var k = a.getAttribute('data-share');
+      if (k === 'wa') a.href = 'https://wa.me/?text=' + url;
+      if (k === 'fb') a.href = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+      if (k === 'x')  a.href = 'https://x.com/intent/post?url=' + url;
+      if (k === 'li') a.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
+    });
+    var lbl = nav.querySelector('.zz-share-t'); if (lbl && ar) lbl.textContent = 'شارك:';
+    var g = nav.querySelector('[data-share="g"]'); if (g && ar) g.textContent = 'تقييماتنا على Google';
+    bot.parentNode.insertBefore(nav, bot);
+    nav.hidden = false;
   }
 
   /* SEO and accessibility: every photo without a description gets one from the section it sits in */
@@ -1573,6 +1598,8 @@ html.zz-ar .zz-fill-tank{direction:ltr}
     /* the tank sits after the calculators, just above the services cards */
     ind.parentNode.insertBefore(s, ind);
     document.documentElement.classList.add('zz-fill-on');
+    /* SEO: drop the hidden original so its heading is not on the page twice */
+    if (steps.parentNode) steps.parentNode.removeChild(steps);
 
     /* moving photo wall above the gallery */
     var gal = document.querySelector('.zz-gal');
