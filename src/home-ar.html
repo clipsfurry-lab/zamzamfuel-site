@@ -433,6 +433,7 @@ margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important
     /* SEO: the H1 typed in the site builder (in the page itself, so Google and SEO tools see it) becomes the big hero headline.
        It keeps the hero's look and wording; only one H1 stays on the page. */
     (function(){
+      if (document.body.classList.contains('site-iframe')) return; /* site builder editor: leave the builder H1 where it is */
       var mine = box.querySelector('h1');
       var own = [].filter.call(document.querySelectorAll('h1'), function(h){ return !box.contains(h) && !h.closest('.zz-foot'); })[0];
       if (!mine || !own) return;
@@ -692,6 +693,7 @@ html.zz-ar body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) :is(p,li,span,a,
   }
   function run(){
     if (document.querySelector('.zz-about')) return;
+    if (document.body && document.body.classList.contains('site-iframe')) return; /* site builder editor: keep the plain text block editable */
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, hit = null;
     while ((n = w.nextNode())) { if (FIND.test(n.nodeValue) && !n.parentElement.closest('.zz-home,.zz-foot,script,style')) { hit = n; break; } }
     if (!hit) return;
