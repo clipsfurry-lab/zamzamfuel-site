@@ -99,7 +99,7 @@ html.zz-ar body .zz-fq .zz-fq-n{font-family:'Barlow Condensed','Arial Narrow',sa
     if (side) {
       var h2 = side.querySelector('h2');
       if (h2) { var w = h2.textContent.trim().split(/\s+/); if (w.length > 2) { var k = w.length - 2; h2.innerHTML = esc(w.slice(0, k).join(' ')) + ' <span>' + esc(w.slice(k).join(' ')) + '</span>'; } }
-      var p = side.querySelector('p'); if (p) p.textContent = T.p;
+      var p = side.querySelector('p:not(.zz-eyebrow):not(.zz-eb)'); if (p) p.textContent = T.p;
       var card = document.createElement('div'); card.className = 'zz-fq-card';
       card.innerHTML =
         '<div class="zz-fq-who"><div class="zz-fq-ic"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><path d="M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"/><path d="M17 18c0 1.7-1.8 3-5 3"/></svg></div>' +
