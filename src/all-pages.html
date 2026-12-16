@@ -5,6 +5,24 @@
   Contains: new header + menu, floating WhatsApp/Call buttons, new footer, policy page design.
 -->
 <!-- ===== scripts ===== -->
+<style id="zz-prose-css">
+/* extra builder text (typed in the builder for Google) styled as an article */
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost){background:linear-gradient(180deg,#081426 0%,#050b16 100%) !important;padding:32px 24px 64px !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) .row__container{max-width:900px !important;margin:0 auto !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) .js-text-content{display:block;max-width:860px !important;margin:0 auto !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) :is(h2,h3,p,ul,ol){max-width:none !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) :is(p,li,span,a,div){font-family:'Barlow',system-ui,sans-serif !important;letter-spacing:normal !important;text-transform:none !important;text-align:start !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800 !important;font-size:clamp(30px,4vw,44px) !important;line-height:1.05 !important;color:#fff !important;text-transform:uppercase !important;letter-spacing:.01em !important;margin:0 0 18px !important;text-align:start !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:700 !important;font-size:22px !important;color:#F2B705 !important;text-transform:uppercase !important;letter-spacing:.04em !important;margin:34px 0 10px !important;padding-top:22px !important;border-top:1px solid rgba(255,255,255,.10) !important;text-align:start !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) p{font-size:17px !important;line-height:1.75 !important;color:rgba(255,255,255,.80) !important;margin:0 0 14px !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) ul,html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) ol{margin:0 0 14px !important;padding:0 !important;list-style:none !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) li{position:relative;font-size:17px !important;line-height:1.7 !important;color:rgba(255,255,255,.80) !important;padding-inline-start:28px !important;margin:0 0 8px !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) li::before{content:"";position:absolute;inset-inline-start:4px;top:.62em;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#F2B705,#FF7A1A);transform:rotate(45deg)}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) a{color:#F2B705 !important;font-weight:600 !important;text-decoration:none !important}
+html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) strong,html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) b{color:#fff !important}
+html.zz-ar body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) :is(p,li,span,a,div,h2,h3){font-family:'Cairo','Barlow',system-ui,sans-serif !important;letter-spacing:0 !important}
+@media (max-width:620px){html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost){padding:48px 18px 56px !important}html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) p,html body .bk-zone .row:is(.zz-prose-row,#zz-prose-boost) li{font-size:16px !important}}
+</style>
 <style>
   .zzf-fab{position:fixed;right:20px;bottom:24px;z-index:99990;display:flex;flex-direction:column;gap:12px;font-family:'Barlow',system-ui,sans-serif}
   .zzf-fab a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s ease, box-shadow .2s ease}
@@ -1384,8 +1402,25 @@ html.zz-ar .zz-sv-prog{transform-origin:100% 50%}
       var mine = box.querySelector('h1');
       var own = [].filter.call(document.querySelectorAll('h1'), function(h){ return !box.contains(h) && !h.closest('.zz-foot'); })[0];
       if (!mine || !own) return;
+      var src = own.closest('.js-widget');
       own.className = mine.className; own.setAttribute('style', mine.getAttribute('style') || ''); own.innerHTML = mine.innerHTML;
       mine.parentNode.replaceChild(own, mine);
+      /* the builder text under that H1 repeats this page's content for Google and AI search.
+         Anything the designed page already shows is taken out of view, so nothing appears twice;
+         any extra text stays and gets the article style. */
+      if (!src || box.contains(src)) return;
+      var norm = function(s){ return (s || '').toLowerCase().replace(/[^0-9a-z\u0600-\u06ff]+/g, ''); };
+      var shown = norm(box.textContent);
+      [].slice.call(src.querySelectorAll('h1,h2,h3,h4,p,li')).forEach(function(el){
+        var n = norm(el.textContent);
+        if (n.length > 2 && shown.indexOf(n) > -1 && el.parentNode) el.parentNode.removeChild(el);
+      });
+      [].forEach.call(src.querySelectorAll('ul,ol'), function(l){ if (!l.querySelector('li')) l.parentNode.removeChild(l); });
+      var row = src.closest('.row');
+      if (!(src.textContent || '').trim()) {
+        src.parentNode.removeChild(src);
+        if (row && !(row.textContent || '').trim() && !row.querySelector('img,iframe,video,form')) row.parentNode.removeChild(row);
+      } else if (row) row.classList.add('zz-prose-row');
     })();
     /* the closing band goes after any native text added on the page */
     var band = document.createElement('div'); band.innerHTML = cta; band = band.firstChild;
