@@ -574,6 +574,7 @@ margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important
 
 
 
+
 <!-- ===== about block: turns the builder text (typed for Google) into a designed "About ZamZam Fuel" section ===== -->
 <style id="zz-about-css">
 .zz-about{--navy:#0B2545;--deep:#06172E;--amber:#F2B705;--orange:#FF7A1A;font-family:'Barlow',system-ui,sans-serif;color:#fff;padding:72px 24px;position:relative;overflow:hidden;box-sizing:border-box;background:radial-gradient(900px 420px at 85% 0%,rgba(242,183,5,.10),transparent 60%),radial-gradient(700px 380px at 0% 100%,rgba(255,122,26,.08),transparent 60%),linear-gradient(180deg,#050b16 0%,#081426 100%)}
@@ -595,7 +596,7 @@ margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important
 .zz-about .zab-card h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase !important;color:#fff;margin:0 0 10px;display:flex;align-items:center;gap:10px}
 .zz-about .zab-card h3 i{font-style:normal;font-size:13px;font-weight:700;color:#06172E;background:var(--amber);border-radius:6px;padding:3px 7px;letter-spacing:0}
 .zz-about .zab-card p{margin:0;font-size:16px;line-height:1.65;color:rgba(255,255,255,.80);text-align:start}
-.zz-about .zab-card a{color:var(--amber);text-decoration:none;font-weight:600;white-space:nowrap}
+.zz-about .zab-card a{unicode-bidi:isolate;color:var(--amber);text-decoration:none;font-weight:600;white-space:nowrap}
 .zz-about .zab-card a:hover{text-decoration:underline}
 html.zz-ar .zz-about{direction:rtl;font-family:'Cairo','Barlow',system-ui,sans-serif}
 html.zz-ar .zz-about h2,html.zz-ar .zz-about .zab-card h3{font-family:'Cairo','Barlow Condensed',sans-serif !important;letter-spacing:0}
@@ -615,8 +616,8 @@ html.zz-ar .zz-about :is(p,span,a,div,article){font-family:'Cairo','Barlow',syst
   function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function links(s){
     return esc(s)
-      .replace(/\+971 54 525 2988/g, '<a href="https://wa.me/971545252988">+971 54 525 2988</a>')
-      .replace(/\+971 4 323 6339/g, '<a href="tel:+97143236339">+971 4 323 6339</a>')
+      .replace(/\+971 54 525 2988/g, '<a dir="ltr" href="https://wa.me/971545252988">+971 54 525 2988</a>')
+      .replace(/\+971 4 323 6339/g, '<a dir="ltr" href="tel:+97143236339">+971 4 323 6339</a>')
       .replace(/zamzamfuel\.ae\/e-invoice/g, '<a href="/e-invoice">zamzamfuel.ae/e-invoice</a>');
   }
   function run(){
