@@ -571,3 +571,97 @@ margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important
   });
 })();
 </script>
+
+
+
+<!-- ===== about block: turns the builder text (typed for Google) into a designed "About ZamZam Fuel" section ===== -->
+<style id="zz-about-css">
+.zz-about{--navy:#0B2545;--deep:#06172E;--amber:#F2B705;--orange:#FF7A1A;font-family:'Barlow',system-ui,sans-serif;color:#fff;padding:72px 24px;position:relative;overflow:hidden;box-sizing:border-box;background:radial-gradient(900px 420px at 85% 0%,rgba(242,183,5,.10),transparent 60%),radial-gradient(700px 380px at 0% 100%,rgba(255,122,26,.08),transparent 60%),linear-gradient(180deg,#050b16 0%,#081426 100%)}
+.zz-about *{box-sizing:border-box}
+.zz-about .zab-in{max-width:1180px;margin:0 auto;position:relative}
+.zz-about .zab-top{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:36px}
+.zz-about .zab-eb{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--amber);margin:0 0 12px}
+.zz-about .zab-eb::before{content:"";width:26px;height:3px;background:var(--amber)}
+.zz-about h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800;font-size:clamp(32px,4.4vw,52px);line-height:1.02;margin:0;color:#fff;text-transform:uppercase !important;letter-spacing:.01em}
+.zz-about h2 span{background:linear-gradient(90deg,#F2B705,#FF7A1A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zz-about .zab-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.zz-about .zab-fact{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.035);backdrop-filter:blur(6px)}
+.zz-about .zab-fact b{display:block;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:28px;line-height:1;color:var(--amber)}
+.zz-about .zab-fact span{display:block;margin-top:4px;font-size:14px;color:rgba(255,255,255,.72)}
+.zz-about .zab-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.zz-about .zab-card{position:relative;margin:0;padding:24px 22px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));transition:transform .25s ease,border-color .25s ease}
+.zz-about .zab-card::before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--amber),var(--orange))}
+.zz-about .zab-card:hover{transform:translateY(-3px);border-color:rgba(242,183,5,.45)}
+.zz-about .zab-card h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase !important;color:#fff;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.zz-about .zab-card h3 i{font-style:normal;font-size:13px;font-weight:700;color:#06172E;background:var(--amber);border-radius:6px;padding:3px 7px;letter-spacing:0}
+.zz-about .zab-card p{margin:0;font-size:16px;line-height:1.65;color:rgba(255,255,255,.80);text-align:start}
+.zz-about .zab-card a{color:var(--amber);text-decoration:none;font-weight:600;white-space:nowrap}
+.zz-about .zab-card a:hover{text-decoration:underline}
+html.zz-ar .zz-about{direction:rtl;font-family:'Cairo','Barlow',system-ui,sans-serif}
+html.zz-ar .zz-about h2,html.zz-ar .zz-about .zab-card h3{font-family:'Cairo','Barlow Condensed',sans-serif !important;letter-spacing:0}
+html.zz-ar .zz-about .zab-eb{letter-spacing:0}
+.zz-about :is(p,span,a,b,div,article){font-family:'Barlow',system-ui,sans-serif !important}
+.zz-about .zab-fact b{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important}
+.zz-about .zab-card:last-child:nth-child(3n+1){grid-column:1/-1}
+html.zz-ar .zz-about :is(p,span,a,div,article){font-family:'Cairo','Barlow',system-ui,sans-serif !important}
+@media (max-width:900px){.zz-about .zab-top{grid-template-columns:1fr;gap:24px}.zz-about .zab-cards{grid-template-columns:1fr 1fr}.zz-about .zab-card:last-child:nth-child(3n+1){grid-column:auto}.zz-about .zab-card:last-child:nth-child(2n+1){grid-column:1/-1}}
+@media (max-width:620px){.zz-about{padding:52px 18px}.zz-about .zab-cards{grid-template-columns:1fr}.zz-about .zab-fact b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.zz-about .zab-card{transition:none}.zz-about .zab-card:hover{transform:none}}
+</style>
+<script>
+(function(){
+  if (window.__zzAbout) return; window.__zzAbout = true;
+  var FIND = /Supply Services LLC is a diesel supplier|زمزم لخدمات توريد الوقود/;
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function links(s){
+    return esc(s)
+      .replace(/\+971 54 525 2988/g, '<a href="https://wa.me/971545252988">+971 54 525 2988</a>')
+      .replace(/\+971 4 323 6339/g, '<a href="tel:+97143236339">+971 4 323 6339</a>')
+      .replace(/zamzamfuel\.ae\/e-invoice/g, '<a href="/e-invoice">zamzamfuel.ae/e-invoice</a>');
+  }
+  function run(){
+    if (document.querySelector('.zz-about')) return;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, hit = null;
+    while ((n = w.nextNode())) { if (FIND.test(n.nodeValue) && !n.parentElement.closest('.zz-home,.zz-foot,script,style')) { hit = n; break; } }
+    if (!hit) return;
+    var el = hit.parentElement, row = el.closest('.row') || el.closest('.widget'), parts = [];
+    var box = el.parentElement;
+    if (el.tagName === 'P' && box && box.querySelectorAll(':scope > p').length > 1) {
+      [].forEach.call(box.querySelectorAll(':scope > p'), function(p){ var t = p.textContent.trim(); if (t) parts.push(t); });
+    } else {
+      el.innerHTML.split(/<br\s*\/?>/i).forEach(function(h){ var d = document.createElement('div'); d.innerHTML = h; var t = d.textContent.trim(); if (t) parts.push(t); });
+    }
+    if (parts.length < 2 || !row) return;
+    var ar = /[؀-ۿ]/.test(parts[0]);
+    var T = ar ? [
+      [/منذ عام 2008|ذ\.م\.م/, 'من نحن'], [/10 ppm/, 'الديزل لدينا'], [/تشمل خدماتنا/, 'خدماتنا'],
+      [/الإمارات الأخرى/, 'داخل دبي ومن الإمارات'], [/أسعار/, 'الأسعار اليومية'], [/6 صباحاً|مفتوحة/, 'ساعات العمل'], [/جميع مناطق|الفوترة/, 'المناطق والفوترة الإلكترونية']
+    ] : [
+      [/since 2008|LLC/, 'Who we are'], [/10 ppm/, 'Our diesel'], [/services include/i, 'Our services'],
+      [/other emirates/, 'Dubai & other emirates'], [/rates/i, 'Daily rates'], [/6 AM|open every day/, 'Yard hours'], [/every area|e-invoicing/, 'Areas & e-invoicing']
+    ];
+    var cards = parts.map(function(t, i){
+      var title = ''; for (var k = 0; k < T.length; k++) { if (T[k][0].test(t)) { title = T[k][1]; T.splice(k, 1); break; } }
+      var num = (i + 1 < 10 ? '0' : '') + (i + 1);
+      return '<article class="zab-card' + '' + '">' + (title ? '<h3><i>' + num + '</i>' + title + '</h3>' : '') + '<p>' + links(t) + '</p></article>';
+    }).join('');
+    var head = ar
+      ? '<p class="zab-eb">عن زمزم للوقود</p><h2 id="zz-about-h">مورد الديزل في دبي <span>منذ 2008</span></h2>'
+      : '<p class="zab-eb">About ZamZam Fuel</p><h2 id="zz-about-h">Dubai diesel supplier <span>since 2008</span></h2>';
+    var facts = ar
+      ? [['2008', 'نورد الديزل منذ'], ['36', 'صهريجاً في أسطولنا'], ['10 ppm', 'ديزل منخفض الكبريت'], ['6 ص – 9 م', 'الساحة مفتوحة يومياً']]
+      : [['2008', 'Supplying diesel since'], ['36', 'Tankers in our own fleet'], ['10 ppm', 'Ultra-low sulphur diesel'], ['6 AM–9 PM', 'Yard open every day']];
+    var sec = document.createElement('section');
+    sec.className = 'zz-about'; sec.setAttribute('aria-labelledby', 'zz-about-h');
+    sec.innerHTML = '<div class="zab-in"><div class="zab-top"><div>' + head + '</div><div class="zab-facts">' +
+      facts.map(function(f){ return '<div class="zab-fact"><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') +
+      '</div></div><div class="zab-cards">' + cards + '</div></div>';
+    row.parentNode.insertBefore(sec, row);
+    /* the same text now lives in the cards: drop the plain builder block (and its row if nothing else is left) */
+    var wid = el.closest('.js-widget') || el;
+    wid.parentNode.removeChild(wid);
+    if (!row.textContent.trim() && !row.querySelector('img,iframe,video,form,a')) row.parentNode.removeChild(row);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
